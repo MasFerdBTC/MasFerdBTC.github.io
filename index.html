@@ -891,39 +891,138 @@ document.querySelectorAll("[data-decode]").forEach((el,index)=>{
   setTimeout(()=>decode(el,el.dataset.decode,2200),500+index*400);
 });
 
-/* SATOSHI ARCHIVE */
+
+/* SATOSHI ARCHIVE — 48 RECORDS
+   Disusun berdasarkan konteks pemikiran, bukan kronologi tanggal.
+   Terjemahan/parafrasa; bukan seluruhnya kutipan verbatim.
+*/
+
 const messages=[
-{label:"31 OKTOBER 2008 // THE GENESIS IDEA",text:"Saya sedang mengembangkan sistem uang elektronik baru yang sepenuhnya peer-to-peer, tanpa pihak ketiga yang tepercaya.",date:"31 OKTOBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"01 NOVEMBER 2008 // THE MAIN PROPERTIES",text:"Sifat utamanya: pengeluaran ganda dicegah melalui jaringan peer-to-peer. Tidak ada bank penerbit atau pihak tepercaya lainnya. Peserta dapat bersifat anonim.",date:"01 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"06 NOVEMBER 2008 // PEER-TO-PEER NETWORKS",text:"Pemerintah pandai memenggal jaringan yang dikendalikan secara terpusat seperti Napster. Namun, jaringan peer-to-peer murni seperti Gnutella dan Tor tampaknya mampu bertahan.",date:"06 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"08 NOVEMBER 2008 // MONEY SUPPLY",text:"Jika pasokan uang meningkat seiring dengan bertambahnya jumlah orang yang menggunakannya, harga akan tetap stabil. Jika tidak, akan terjadi deflasi dan pemegang awal akan melihat nilai uang mereka meningkat.",date:"08 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"14 NOVEMBER 2008 // CODE OVER WORDS",text:"Gagasan ini sangat menarik dari sudut pandang libertarian jika kita bisa menjelaskannya dengan tepat. Namun, saya lebih mahir dalam kode daripada kata-kata.",date:"14 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"17 NOVEMBER 2008 // THE SOURCE CODE",text:"Saya percaya telah menyelesaikan berbagai detail kecil selama satu setengah tahun terakhir ketika mengerjakannya melalui kode. Ada banyak sekali detail. Kode sumber akan segera dirilis.",date:"17 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"09 JANUARI 2009 // 21 MILLION",text:"Total peredaran akan menjadi 21.000.000 koin. Koin akan didistribusikan kepada node jaringan ketika mereka membuat blok, dengan jumlah yang dipotong setengah setiap empat tahun.",date:"09 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"16 JANUARI 2009 // A POSSIBILITY",text:"Mungkin masuk akal untuk memiliki sedikit Bitcoin, untuk berjaga-jaga jika gagasan ini benar-benar diterima.",date:"16 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"17 JANUARI 2009 // SELF-FULFILLING PROPHECY",text:"Jika cukup banyak orang berpikir dengan cara yang sama, hal itu bisa menjadi ramalan yang terpenuhi dengan sendirinya. Setelah sistem mulai berjalan, akan ada begitu banyak penerapan yang memungkinkan.",date:"17 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"11 FEBRUARI 2009 // TRUSTLESS MONEY",text:"Akar masalah mata uang konvensional adalah seluruh kepercayaan yang dibutuhkan agar sistem itu bisa berjalan.",date:"11 FEBRUARI 2009",source:"P2P FOUNDATION"},
-{label:"18 FEBRUARI 2009 // DISTRIBUTED DATABASE",text:"Bitcoin adalah basis data terdistribusi global, dengan penambahan data berdasarkan persetujuan mayoritas dan seperangkat aturan yang mereka ikuti.",date:"18 FEBRUARI 2009",source:"P2P FOUNDATION"},
-{label:"10 DESEMBER 2009 // OPEN SOURCE",text:"Dengan menjadi open source, siapa pun dapat memeriksa kode secara mandiri. Jika kode bersifat tertutup, tidak seorang pun dapat memverifikasi keamanannya.",date:"10 DESEMBER 2009",source:"BITCOINTALK FORUM"},
-{label:"14 FEBRUARI 2010 // TRANSACTION FEES",text:"Dalam beberapa dekade, ketika imbalan blok menjadi terlalu kecil, biaya transaksi akan menjadi kompensasi utama bagi node.",date:"14 FEBRUARI 2010",source:"BITCOINTALK FORUM"},
-{label:"21 FEBRUARI 2010 // MARKET ECONOMICS",text:"Harga suatu komoditas cenderung bergerak menuju biaya produksinya. Jika harga berada di bawah biaya, produksi akan melambat.",date:"21 FEBRUARI 2010",source:"BITCOINTALK FORUM"},
-{label:"21 JUNI 2010 // LOST COINS",text:"Koin yang hilang hanya membuat koin milik orang lain sedikit lebih berharga. Anggap saja itu sebagai donasi untuk semua orang.",date:"21 JUNI 2010",source:"BITCOINTALK FORUM"},
-{label:"05 JULI 2010 // THE LIMITS OF WORDS",text:"Menulis deskripsi tentang hal ini untuk khalayak umum sangatlah sulit. Tidak ada sesuatu yang bisa dijadikan pembanding.",date:"05 JULI 2010",source:"BITCOINTALK FORUM"},
-{label:"29 JULI 2010 // NO TIME TO CONVINCE",text:"Jika Anda tidak percaya kepada saya atau tidak memahaminya, saya tidak punya waktu untuk mencoba meyakinkan Anda. Maaf.",date:"29 JULI 2010",source:"BITCOINTALK FORUM"},
-{label:"07 AGUSTUS 2010 // ENERGY & UTILITY",text:"Kegunaan pertukaran yang dimungkinkan oleh Bitcoin akan jauh melampaui biaya listrik yang digunakan. Karena itu, tidak memiliki Bitcoin justru akan menjadi pemborosan bersih.",date:"07 AGUSTUS 2010",source:"BITCOINTALK FORUM"},
-{label:"27 AGUSTUS 2010 // DIGITAL SCARCITY",text:"Bitcoin tidak memiliki dividen atau potensi dividen di masa depan, sehingga tidak seperti saham. Bitcoin lebih menyerupai barang koleksi atau komoditas.",date:"27 AGUSTUS 2010",source:"BITCOINTALK FORUM"},
-{label:"23 OKTOBER 2010 // PRIVACY",text:"Sangat tidak bijaksana jika pesan teks biasa disimpan secara permanen agar dapat dilihat semua orang. Itu hanya menunggu waktu sebelum menjadi masalah.",date:"23 OKTOBER 2010",source:"BITCOINTALK FORUM"},
-{label:"11 DESEMBER 2010 // THE HORNET’S NEST",text:"Akan lebih baik jika perhatian ini datang dalam konteks lain. WikiLeaks telah membangunkan sarang lebah, dan seluruh kerumunan kini bergerak menuju kita.",date:"11 DESEMBER 2010",source:"BITCOINTALK FORUM"},
-{label:"12 DESEMBER 2010 // THE LAST PUBLIC POST",text:"Saya telah menambahkan beberapa batasan DoS dan menghapus safe mode. Versi 0.3.19 telah dirilis.",date:"12 DESEMBER 2010",source:"BITCOINTALK FORUM"},
-{label:"23 APRIL 2011 // MOVED ON",text:"Saya telah beralih ke hal-hal lain. Proyek ini berada di tangan yang tepat bersama Gavin dan semua orang.",date:"23 APRIL 2011",source:"PRIVATE EMAIL — PUBLISHED BY RECIPIENT"},
-{label:"31 OKTOBER 2008 // PEER-TO-PEER ELECTRONIC CASH",text:"Sistem uang elektronik yang sepenuhnya peer-to-peer akan memungkinkan pembayaran online dikirim langsung dari satu pihak ke pihak lain tanpa melalui lembaga keuangan.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER"},
-{label:"03 NOVEMBER 2008 // SIMPLIFIED PAYMENT VERIFICATION",text:"Jauh sebelum jaringan mencapai ukuran sebesar itu, pengguna dapat dengan aman menggunakan Simplified Payment Verification untuk memeriksa pengeluaran ganda. Cara ini hanya membutuhkan rantai header blok.",date:"03 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"09 JANUARI 2009 // BITCOIN V0.1 RELEASE",text:"Mengumumkan rilis pertama Bitcoin, sistem uang elektronik baru yang menggunakan jaringan peer-to-peer untuk mencegah pengeluaran ganda. Sistem ini sepenuhnya terdesentralisasi, tanpa server atau otoritas pusat.",date:"09 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
-{label:"10 JANUARI 2009 // THE SYSTEM IS DECENTRALIZED",text:"Sistem ini sepenuhnya terdesentralisasi, tanpa server atau pihak tepercaya. Infrastruktur jaringan dapat mendukung berbagai transaksi escrow dan kontrak, tetapi untuk saat ini fokusnya adalah dasar-dasar uang dan transaksi.",date:"10 JANUARI 2009",source:"PRIVATE EMAIL TO WEI DAI"},
-{label:"25 NOVEMBER 2009 // ANONYMITY & PSEUDONYMITY",text:"Kemungkinan untuk menjadi anonim atau menggunakan nama samaran bergantung pada keputusan Anda untuk tidak mengungkapkan informasi identitas apa pun yang berkaitan dengan alamat Bitcoin yang digunakan.",date:"25 NOVEMBER 2009",source:"BITCOINTALK FORUM"},
-{label:"17 JUNI 2010 // THE NATURE OF BITCOIN",text:"Sifat Bitcoin adalah bahwa setelah versi 0.1 dirilis, desain intinya telah ditetapkan untuk sisa masa hidupnya.",date:"17 JUNI 2010",source:"BITCOINTALK FORUM"},
-{label:"17 JUNI 2010 // FUTURE TRANSACTION TYPES",text:"Desain ini mendukung beragam jenis transaksi yang telah saya rancang sejak bertahun-tahun lalu: transaksi escrow, kontrak berjaminan, arbitrase pihak ketiga, tanda tangan multipihak, dan sebagainya.",date:"17 JUNI 2010",source:"BITCOINTALK FORUM"}
+
+/* =====================================================
+   I. THE PHILOSOPHY — PEMIKIRAN DAN SIKAP
+===================================================== */
+
+{label:"THE PHILOSOPHY // CODE OVER WORDS",text:"Gagasan ini sangat menarik dari sudut pandang libertarian jika kita bisa menjelaskannya dengan tepat. Namun, saya lebih mahir dalam kode daripada kata-kata.",date:"14 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE PHILOSOPHY // THE LIMITS OF WORDS",text:"Menulis deskripsi tentang hal ini untuk khalayak umum sangatlah sulit. Tidak ada sesuatu yang bisa dijadikan pembanding.",date:"05 JULI 2010",source:"BITCOINTALK FORUM"},
+
+{label:"THE PHILOSOPHY // NO TIME TO CONVINCE",text:"Jika Anda tidak percaya kepada saya atau tidak memahaminya, saya tidak punya waktu untuk mencoba meyakinkan Anda. Maaf.",date:"29 JULI 2010",source:"BITCOINTALK FORUM"},
+
+{label:"THE PHILOSOPHY // A POSSIBILITY",text:"Mungkin masuk akal untuk memiliki sedikit Bitcoin, untuk berjaga-jaga jika gagasan ini benar-benar diterima.",date:"16 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE PHILOSOPHY // MOVED ON",text:"Saya telah beralih ke hal-hal lain. Proyek ini berada di tangan yang tepat bersama Gavin dan semua orang.",date:"23 APRIL 2011",source:"PRIVATE EMAIL — PUBLISHED BY RECIPIENT"},
+
+/* =====================================================
+   II. THE VISION — GAGASAN DAN TUJUAN BITCOIN
+===================================================== */
+
+{label:"THE VISION // THE GENESIS IDEA",text:"Saya sedang mengembangkan sistem uang elektronik baru yang sepenuhnya peer-to-peer, tanpa pihak ketiga yang tepercaya.",date:"31 OKTOBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE VISION // PEER-TO-PEER ELECTRONIC CASH",text:"Sistem uang elektronik yang sepenuhnya peer-to-peer akan memungkinkan pembayaran online dikirim langsung dari satu pihak ke pihak lain tanpa melalui lembaga keuangan.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER"},
+
+{label:"THE VISION // CRYPTOGRAPHIC PROOF",text:"Yang dibutuhkan adalah sistem pembayaran elektronik berdasarkan bukti kriptografi, bukan kepercayaan, yang memungkinkan dua pihak bertransaksi langsung tanpa membutuhkan pihak ketiga tepercaya.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE VISION // IRREVERSIBLE TRANSACTIONS",text:"Transaksi yang secara komputasi sangat sulit untuk dibatalkan dapat melindungi penjual dari penipuan. Mekanisme escrow tetap dapat digunakan untuk melindungi pembeli.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE VISION // THE MAIN PROPERTIES",text:"Sifat utamanya: pengeluaran ganda dicegah melalui jaringan peer-to-peer. Tidak ada bank penerbit atau pihak tepercaya lainnya. Peserta dapat bersifat anonim.",date:"01 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE VISION // PEER-TO-PEER NETWORKS",text:"Pemerintah pandai memenggal jaringan yang dikendalikan secara terpusat seperti Napster. Namun, jaringan peer-to-peer murni seperti Gnutella dan Tor tampaknya mampu bertahan.",date:"06 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE VISION // SELF-FULFILLING PROPHECY",text:"Jika cukup banyak orang berpikir dengan cara yang sama, hal itu bisa menjadi ramalan yang terpenuhi dengan sendirinya. Setelah sistem mulai berjalan, akan ada begitu banyak penerapan yang memungkinkan.",date:"17 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE VISION // BITCOIN V0.1 RELEASE",text:"Mengumumkan rilis pertama Bitcoin, sistem uang elektronik baru yang menggunakan jaringan peer-to-peer untuk mencegah pengeluaran ganda. Sistem ini sepenuhnya terdesentralisasi, tanpa server atau otoritas pusat.",date:"09 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE VISION // THE SYSTEM IS DECENTRALIZED",text:"Sistem ini sepenuhnya terdesentralisasi, tanpa server atau pihak tepercaya. Infrastruktur jaringan dapat mendukung berbagai transaksi escrow dan kontrak, tetapi untuk saat ini fokusnya adalah dasar-dasar uang dan transaksi.",date:"10 JANUARI 2009",source:"PRIVATE EMAIL TO WEI DAI"},
+
+/* =====================================================
+   III. THE MONETARY SYSTEM — UANG, SUPLAI, INSENTIF
+===================================================== */
+
+{label:"THE MONETARY SYSTEM // MONEY SUPPLY",text:"Jika pasokan uang meningkat seiring dengan bertambahnya jumlah orang yang menggunakannya, harga akan tetap stabil. Jika tidak, akan terjadi deflasi dan pemegang awal akan melihat nilai uang mereka meningkat.",date:"08 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE MONETARY SYSTEM // 21 MILLION",text:"Total peredaran akan menjadi 21.000.000 koin. Koin akan didistribusikan kepada node jaringan ketika mereka membuat blok, dengan jumlah yang dipotong setengah setiap empat tahun.",date:"09 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE MONETARY SYSTEM // MARKET ECONOMICS",text:"Harga suatu komoditas cenderung bergerak menuju biaya produksinya. Jika harga berada di bawah biaya, produksi akan melambat.",date:"21 FEBRUARI 2010",source:"BITCOINTALK FORUM"},
+
+{label:"THE MONETARY SYSTEM // MINING INCENTIVE",text:"Transaksi pertama dalam sebuah blok merupakan transaksi khusus yang menciptakan koin baru untuk pemilik blok. Ini memberikan insentif bagi node untuk mendukung jaringan sekaligus menjadi cara mendistribusikan koin ke dalam peredaran.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE MONETARY SYSTEM // INCENTIVE ALIGNMENT",text:"Insentif dapat membantu mendorong node untuk tetap jujur. Penyerang yang memiliki kekuatan komputasi besar harus memilih antara merusak sistem atau menggunakan kekuatannya untuk menghasilkan koin baru.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE MONETARY SYSTEM // DIFFICULTY ADJUSTMENT",text:"Untuk mengimbangi peningkatan kecepatan perangkat keras dan perubahan minat dalam menjalankan node, tingkat kesulitan proof-of-work disesuaikan agar rata-rata jumlah blok per jam tetap sesuai target. Jika blok dihasilkan terlalu cepat, tingkat kesulitan meningkat.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE MONETARY SYSTEM // TRANSACTION FEES",text:"Dalam beberapa dekade, ketika imbalan blok menjadi terlalu kecil, biaya transaksi akan menjadi kompensasi utama bagi node.",date:"14 FEBRUARI 2010",source:"BITCOINTALK FORUM"},
+
+{label:"THE MONETARY SYSTEM // TRANSACTION FEE ALTERNATIVE",text:"Insentif bagi node yang menemukan proof-of-work dapat berasal dari total biaya transaksi dalam blok. Dengan demikian, biaya transaksi dapat menjadi sumber imbalan bagi node.",date:"10 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST // PARAFRASE"},
+
+{label:"THE MONETARY SYSTEM // LOST COINS",text:"Koin yang hilang hanya membuat koin milik orang lain sedikit lebih berharga. Anggap saja itu sebagai donasi untuk semua orang.",date:"21 JUNI 2010",source:"BITCOINTALK FORUM"},
+
+{label:"THE MONETARY SYSTEM // ENERGY & UTILITY",text:"Kegunaan pertukaran yang dimungkinkan oleh Bitcoin akan jauh melampaui biaya listrik yang digunakan. Karena itu, tidak memiliki Bitcoin justru akan menjadi pemborosan bersih.",date:"07 AGUSTUS 2010",source:"BITCOINTALK FORUM"},
+
+{label:"THE MONETARY SYSTEM // DIGITAL SCARCITY",text:"Bitcoin tidak memiliki dividen atau potensi dividen di masa depan, sehingga tidak seperti saham. Bitcoin lebih menyerupai barang koleksi atau komoditas.",date:"27 AGUSTUS 2010",source:"BITCOINTALK FORUM"},
+
+/* =====================================================
+   IV. THE PROTOCOL — CARA KERJA JARINGAN
+===================================================== */
+
+{label:"THE PROTOCOL // DISTRIBUTED DATABASE",text:"Bitcoin adalah basis data terdistribusi global, dengan penambahan data berdasarkan persetujuan mayoritas dan seperangkat aturan yang mereka ikuti.",date:"18 FEBRUARI 2009",source:"P2P FOUNDATION"},
+
+{label:"THE PROTOCOL // GLOBAL SYNCHRONIZATION",text:"Rantai proof-of-work merupakan solusi untuk masalah sinkronisasi dan untuk mengetahui pandangan global yang dibagikan oleh jaringan tanpa harus mempercayai siapa pun.",date:"09 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST // PARAFRASE"},
+
+{label:"THE PROTOCOL // GLOBAL TRANSACTION HISTORY",text:"Ketika sebuah transaksi telah di-hash ke dalam rantai dan berada beberapa blok di belakang, transaksi tersebut tertanam semakin kuat dalam sejarah global jaringan.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE PROTOCOL // ONE CPU ONE VOTE",text:"Proof-of-work pada dasarnya adalah satu CPU satu suara. Keputusan mayoritas diwakili oleh rantai terpanjang, yaitu rantai dengan akumulasi pekerjaan komputasi terbesar.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE PROTOCOL // BLOCKCHAIN FORK RESOLUTION",text:"Ketika dua blok berbeda ditemukan hampir bersamaan, node dapat menyimpan keduanya tetapi hanya bekerja pada blok yang pertama diterima. Blok berikutnya akan menentukan cabang mana yang menjadi lebih panjang dan menyelesaikan persaingan tersebut.",date:"09 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST // PARAFRASE"},
+
+{label:"THE PROTOCOL // TRANSACTION VALIDATION",text:"Node menerima blok hanya jika seluruh transaksi di dalamnya valid dan belum pernah dibelanjakan. Node kemudian menunjukkan penerimaannya dengan bekerja membuat blok berikutnya.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE PROTOCOL // SIMPLIFIED PAYMENT VERIFICATION",text:"Pengguna dapat memeriksa pembayaran tanpa harus menjalankan seluruh node jaringan. Mereka dapat menyimpan header blok dari rantai proof-of-work dan menggunakan Merkle branch untuk menghubungkan transaksi dengan bloknya.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE PROTOCOL // SIMPLIFIED VERIFICATION",text:"Jauh sebelum jaringan mencapai ukuran sebesar itu, pengguna dapat menggunakan Simplified Payment Verification untuk memeriksa pengeluaran ganda. Cara ini hanya membutuhkan rantai header blok.",date:"03 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE PROTOCOL // OPEN SOURCE",text:"Dengan menjadi open source, siapa pun dapat memeriksa kode secara mandiri. Jika kode bersifat tertutup, tidak seorang pun dapat memverifikasi keamanannya.",date:"10 DESEMBER 2009",source:"BITCOINTALK FORUM"},
+
+{label:"THE PROTOCOL // THE SOURCE CODE",text:"Saya percaya telah menyelesaikan berbagai detail kecil selama satu setengah tahun terakhir ketika mengerjakannya melalui kode. Ada banyak sekali detail. Kode sumber akan segera dirilis.",date:"17 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
+
+{label:"THE PROTOCOL // THE NATURE OF BITCOIN",text:"Sifat Bitcoin adalah bahwa setelah versi 0.1 dirilis, desain intinya telah ditetapkan untuk sisa masa hidupnya.",date:"17 JUNI 2010",source:"BITCOINTALK FORUM"},
+
+{label:"THE PROTOCOL // FUTURE TRANSACTION TYPES",text:"Desain ini mendukung beragam jenis transaksi yang telah saya rancang sejak bertahun-tahun lalu: transaksi escrow, kontrak berjaminan, arbitrase pihak ketiga, tanda tangan multipihak, dan sebagainya.",date:"17 JUNI 2010",source:"BITCOINTALK FORUM"},
+
+/* =====================================================
+   V. THE SECURITY — KEAMANAN DAN PENGELUARAN GANDA
+===================================================== */
+
+{label:"THE SECURITY // INVALID TRANSACTIONS",text:"Bahkan jika penyerang berhasil menghasilkan rantai alternatif, hal itu tidak memberinya kebebasan untuk menciptakan nilai dari udara atau mengambil uang yang bukan miliknya. Node tidak akan menerima transaksi yang tidak valid.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE SECURITY // REWRITING HISTORY",text:"Penyerang harus kembali ke blok tempat transaksinya berada, mengerjakan ulang blok tersebut dan seluruh blok setelahnya, sambil mengejar blok baru yang terus ditambahkan oleh jaringan. Ia sedang mencoba menulis ulang sejarah.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE SECURITY // DOUBLE-SPEND RESOLUTION",text:"Ketika terdapat beberapa versi transaksi yang membelanjakan koin yang sama, hanya satu yang akan menjadi valid. Jaringan akan menyelesaikan kemungkinan konflik tersebut melalui proses konfirmasi blok.",date:"10 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST // PARAFRASE"},
+
+{label:"THE SECURITY // INVALID BLOCK REJECTION",text:"Jika sebuah blok memuat transaksi yang tidak valid atau koin yang sudah dibelanjakan, node tidak akan menerimanya. Aturan validasi tetap berlaku meskipun ada pihak yang menghasilkan proof-of-work.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+/* =====================================================
+   VI. THE PRIVACY — IDENTITAS DAN KERAHASIAAN
+===================================================== */
+
+{label:"THE PRIVACY // ANONYMITY & PSEUDONYMITY",text:"Kemungkinan untuk menjadi anonim atau menggunakan nama samaran bergantung pada keputusan Anda untuk tidak mengungkapkan informasi identitas apa pun yang berkaitan dengan alamat Bitcoin yang digunakan.",date:"25 NOVEMBER 2009",source:"BITCOINTALK FORUM"},
+
+{label:"THE PRIVACY // ONE-TIME KEY PAIR",text:"Sepasang kunci baru dapat digunakan untuk setiap transaksi agar hubungan antara transaksi yang berbeda tidak mudah terlihat.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE PRIVACY // ADDRESS REUSE",text:"Untuk mendapatkan privasi yang lebih baik, sebaiknya alamat Bitcoin tidak digunakan berulang kali. Penggunaan alamat yang berbeda dapat membantu mengurangi keterkaitan antartransaksi.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
+
+{label:"THE PRIVACY // PUBLIC TRANSACTION DATA",text:"Sangat tidak bijaksana jika pesan teks biasa disimpan secara permanen agar dapat dilihat semua orang. Itu hanya menunggu waktu sebelum menjadi masalah.",date:"23 OKTOBER 2010",source:"BITCOINTALK FORUM"},
+
+/* =====================================================
+   VII. THE NETWORK — JEJAK SEJARAH DAN PERKEMBANGAN
+===================================================== */
+
+{label:"THE NETWORK // THE HORNET’S NEST",text:"Akan lebih baik jika perhatian ini datang dalam konteks lain. WikiLeaks telah membangunkan sarang lebah, dan seluruh kerumunan kini bergerak menuju kita.",date:"11 DESEMBER 2010",source:"BITCOINTALK FORUM"},
+
+{label:"THE NETWORK // THE LAST PUBLIC POST",text:"Saya telah menambahkan beberapa batasan DoS dan menghapus safe mode. Versi 0.3.19 telah dirilis.",date:"12 DESEMBER 2010",source:"BITCOINTALK FORUM"}
+
 ];
+
 
 let current=0,typingToken=0,audioOn=false;
 const quoteEl=$("quote"),labelEl=$("quoteLabel"),dateEl=$("quoteDate");
