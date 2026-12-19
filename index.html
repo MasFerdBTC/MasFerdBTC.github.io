@@ -312,12 +312,12 @@ button{touch-action:manipulation}
 .genesis-uptime strong{color:var(--o);font-weight:700}
 .genesis-uptime .up-dot{width:6px;height:6px;border-radius:50%;background:var(--g);display:inline-block;animation:blink 1.6s infinite}
 .viz-bars{
-  display:flex;justify-content:center;align-items:flex-end;gap:4px;
-  height:32px;max-width:340px;margin:14px auto 4px;padding:4px 8px;
+  display:flex;justify-content:center;align-items:flex-end;gap:3px;
+  height:26px;max-width:220px;margin:12px auto 6px;padding:2px 4px;
   border-bottom:1px solid rgba(var(--accent-rgb),.22)
 }
 .viz-bar{
-  flex:1;min-width:6px;height:4px;border-radius:2px 2px 0 0;
+  flex:1;min-width:5px;height:4px;border-radius:2px 2px 0 0;
   background:linear-gradient(to top,var(--g),var(--o));
   opacity:.85;transition:height .07s linear
 }
@@ -344,17 +344,24 @@ button:hover,select:hover{border-color:var(--g);background:rgba(var(--accent-rgb
 button:active{transform:scale(.97)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--o);outline-offset:3px}
 
-/* AUDIO */
-.audio-panel{margin:28px auto 0;padding:19px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(2,5,6,.98)}
-.audio-heading{color:var(--o);font-size:11px;letter-spacing:2px;margin-bottom:13px}
-.audio-status{color:#a8b9ae;font-size:10px;letter-spacing:.8px;margin-top:10px;line-height:1.8}
+/* AUDIO — MINIMALIST */
+.audio-panel{
+  max-width:440px;margin:26px auto 0;padding:14px 16px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(2,5,6,.92);
+  display:flex;flex-direction:column;align-items:center;gap:8px
+}
+.audio-top{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px
+}
+.audio-heading{color:var(--o);font-size:10.5px;letter-spacing:1.6px;margin:0;text-align:left}
+.audio-status{color:#a8b9ae;font-size:9.5px;letter-spacing:.8px;margin:0;line-height:1.5}
 .audio-status strong{color:var(--g)}
-.music-picker{display:flex;flex-direction:column;gap:9px;width:100%;max-width:390px;margin:15px auto 0}
-.music-picker label{color:#b0beb5;font-size:10px;letter-spacing:2px}
-.music-picker select{width:100%;text-align:center;min-height:39px}
-.volume-control{display:flex;justify-content:center;align-items:center;gap:11px;max-width:340px;margin:16px auto 0;color:var(--g);font-size:10px;letter-spacing:1px}
-.volume-control input{width:min(150px,40vw);accent-color:var(--g);cursor:pointer}
-#volumeValue{min-width:35px;color:var(--o);text-align:right}
+.volume-control{
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  width:100%;max-width:260px;margin:2px auto 0;color:var(--g);font-size:9.5px;letter-spacing:1px
+}
+.volume-control input{flex:1;min-width:90px;accent-color:var(--g);cursor:pointer}
+#volumeValue{min-width:32px;color:var(--o);text-align:right}
 .hint{margin-top:20px;color:#aabbb0;font-size:10px;letter-spacing:.8px;line-height:2}
 .secret-signal{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:19px;
@@ -442,7 +449,7 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   .controls{gap:6px}.controls button{min-height:34px;padding:8px 9px;font-size:9px}
   .color-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
   .color-option{min-height:43px;font-size:9px}
-  .matrix-panel,.audio-panel{padding:15px 10px}
+  .matrix-panel,.audio-panel{padding:14px 12px}
   .hint{max-width:340px;margin-left:auto;margin-right:auto}
   #matrix{opacity:1}
 }
@@ -644,34 +651,18 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   <br>CTRL + K COMMAND CONSOLE &nbsp; | &nbsp; ESC CLOSE
 </div>
 
-<!-- AUDIO PANEL -->
-<section class="audio-panel">
-  <div class="audio-heading">◈ AUDIO SYSTEM // MUSIC CONTROL</div>
-  <div class="controls" style="margin-top:0">
+<!-- AUDIO PANEL (MINIMALIST — SINGLE TRACK) -->
+<section class="audio-panel" aria-label="Audio control">
+  <div class="audio-top">
+    <div class="audio-heading">◈ GENESIS SYMPHONY</div>
     <button id="sound" type="button" aria-pressed="false">[ MUSIC: OFF ]</button>
   </div>
   <div class="viz-bars" id="vizBars" aria-hidden="true"><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div></div>
   <div class="audio-status" id="audioStatus" aria-live="polite">
-    AUDIO ENGINE: <strong>INITIALIZING</strong>
-    <br>Browser autoplay restrictions may require your first interaction.
-  </div>
-  <div class="music-picker">
-    <label for="musicStyle">SELECT AUDIO ENVIRONMENT</label>
-    <select id="musicStyle">
-      <option value="symphony" selected>10 — GENESIS SYMPHONY (INSTRUMENTAL)</option>
-      <option value="acid">01 — ACID HOUSE</option>
-      <option value="dnb">02 — DRUM &amp; BASS</option>
-      <option value="retrowave">03 — OUTRUN RETROWAVE</option>
-      <option value="chiptune">04 — 8-BIT CHIPTUNE</option>
-      <option value="trap">05 — CYBER TRAP</option>
-      <option value="dub">06 — DUB TECHNO</option>
-      <option value="bossa">07 — NEON BOSSA NOVA</option>
-      <option value="metal">08 — INDUSTRIAL METAL</option>
-      <option value="trance">09 — UPLIFTING TRANCE</option>
-    </select>
+    AUDIO: <strong>INITIALIZING</strong>
   </div>
   <div class="volume-control">
-    <span>VOLUME</span>
+    <span>VOL</span>
     <input type="range" id="volume" min="0" max="100" value="100" aria-label="Volume">
     <span id="volumeValue">100%</span>
   </div>
@@ -870,7 +861,6 @@ let lastMatrixFrame=0;
 const matrixChars="010110101101₿$#<>/{}[]();:=+-*";
 
 function resizeMatrix(){
-  // Use DPR 1 for crisp, zero-stutter canvas fill-rate across all devices
   matrixWidth=window.innerWidth;
   matrixHeight=window.innerHeight;
   matrixFont=matrixWidth<600?18:20;
@@ -896,7 +886,6 @@ function drawMatrix(timestamp){
     return;
   }
 
-  // Smooth ~30 FPS cap (33ms) — fluid without taxing CPU/GPU
   if(timestamp-lastMatrixFrame<33){
     matrixFrame=requestAnimationFrame(drawMatrix);
     return;
@@ -905,7 +894,6 @@ function drawMatrix(timestamp){
 
   const theme=themes[matrixColor];
 
-  // Lower fade alpha = richer, longer, more visible code rain trails
   ctx.fillStyle="rgba(0,0,0,.085)";
   ctx.fillRect(0,0,matrixWidth,matrixHeight);
 
@@ -1058,7 +1046,6 @@ function bootSequence(){
     bootIndex++;
     if(!bootSkipped)bootTimer=setTimeout(bootSequence,prefersReducedMotion?20:240);
   }else{
-    // Matrix baru diaktifkan setelah overlay loading benar-benar menghilang.
     setTimeout(()=>{
       $("boot").classList.add("hide");
       setTimeout(startMatrixRain,850);
@@ -1103,135 +1090,55 @@ document.querySelectorAll("[data-decode]").forEach((el,index)=>{
 });
 
 
-/* SATOSHI ARCHIVE — 48 RECORDS
-   Disusun berdasarkan konteks pemikiran, bukan kronologi tanggal.
-   Terjemahan/parafrasa; bukan seluruhnya kutipan verbatim.
-*/
-
+/* SATOSHI ARCHIVE — 47 RECORDS */
 const messages=[
-
-/* =====================================================
-   I. THE PHILOSOPHY — PEMIKIRAN DAN SIKAP
-===================================================== */
-
 {label:"THE PHILOSOPHY // CODE OVER WORDS",text:"Gagasan ini sangat menarik dari sudut pandang libertarian jika kita bisa menjelaskannya dengan tepat. Namun, saya lebih mahir dalam kode daripada kata-kata.",date:"14 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE PHILOSOPHY // THE LIMITS OF WORDS",text:"Menulis deskripsi tentang hal ini untuk khalayak umum sangatlah sulit. Tidak ada sesuatu yang bisa dijadikan pembanding.",date:"05 JULI 2010",source:"BITCOINTALK FORUM"},
-
 {label:"THE PHILOSOPHY // NO TIME TO CONVINCE",text:"Jika Anda tidak percaya kepada saya atau tidak memahaminya, saya tidak punya waktu untuk mencoba meyakinkan Anda. Maaf.",date:"29 JULI 2010",source:"BITCOINTALK FORUM"},
-
 {label:"THE PHILOSOPHY // A POSSIBILITY",text:"Mungkin masuk akal untuk memiliki sedikit Bitcoin, untuk berjaga-jaga jika gagasan ini benar-benar diterima.",date:"16 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE PHILOSOPHY // MOVED ON",text:"Saya telah beralih ke hal-hal lain. Proyek ini berada di tangan yang tepat bersama Gavin dan semua orang.",date:"23 APRIL 2011",source:"PRIVATE EMAIL — PUBLISHED BY RECIPIENT"},
-
-/* =====================================================
-   II. THE VISION — GAGASAN DAN TUJUAN BITCOIN
-===================================================== */
-
 {label:"THE VISION // THE GENESIS IDEA",text:"Saya sedang mengembangkan sistem uang elektronik baru yang sepenuhnya peer-to-peer, tanpa pihak ketiga yang tepercaya.",date:"31 OKTOBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE VISION // PEER-TO-PEER ELECTRONIC CASH",text:"Sistem uang elektronik yang sepenuhnya peer-to-peer akan memungkinkan pembayaran online dikirim langsung dari satu pihak ke pihak lain tanpa melalui lembaga keuangan.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER"},
-
 {label:"THE VISION // CRYPTOGRAPHIC PROOF",text:"Yang dibutuhkan adalah sistem pembayaran elektronik berdasarkan bukti kriptografi, bukan kepercayaan, yang memungkinkan dua pihak bertransaksi langsung tanpa membutuhkan pihak ketiga tepercaya.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE VISION // IRREVERSIBLE TRANSACTIONS",text:"Transaksi yang secara komputasi sangat sulit untuk dibatalkan dapat melindungi penjual dari penipuan. Mekanisme escrow tetap dapat digunakan untuk melindungi pembeli.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE VISION // THE MAIN PROPERTIES",text:"Sifat utamanya: pengeluaran ganda dicegah melalui jaringan peer-to-peer. Tidak ada bank penerbit atau pihak tepercaya lainnya. Peserta dapat bersifat anonim.",date:"01 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE VISION // PEER-TO-PEER NETWORKS",text:"Pemerintah pandai memenggal jaringan yang dikendalikan secara terpusat seperti Napster. Namun, jaringan peer-to-peer murni seperti Gnutella dan Tor tampaknya mampu bertahan.",date:"06 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE VISION // SELF-FULFILLING PROPHECY",text:"Jika cukup banyak orang berpikir dengan cara yang sama, hal itu bisa menjadi ramalan yang terpenuhi dengan sendirinya. Setelah sistem mulai berjalan, akan ada begitu banyak penerapan yang memungkinkan.",date:"17 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE VISION // BITCOIN V0.1 RELEASE",text:"Mengumumkan rilis pertama Bitcoin, sistem uang elektronik baru yang menggunakan jaringan peer-to-peer untuk mencegah pengeluaran ganda. Sistem ini sepenuhnya terdesentralisasi, tanpa server atau otoritas pusat.",date:"09 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE VISION // THE SYSTEM IS DECENTRALIZED",text:"Sistem ini sepenuhnya terdesentralisasi, tanpa server atau pihak tepercaya. Infrastruktur jaringan dapat mendukung berbagai transaksi escrow dan kontrak, tetapi untuk saat ini fokusnya adalah dasar-dasar uang dan transaksi.",date:"10 JANUARI 2009",source:"PRIVATE EMAIL TO WEI DAI"},
-
-/* =====================================================
-   III. THE MONETARY SYSTEM — UANG, SUPLAI, INSENTIF
-===================================================== */
-
 {label:"THE MONETARY SYSTEM // MONEY SUPPLY",text:"Jika pasokan uang meningkat seiring dengan bertambahnya jumlah orang yang menggunakannya, harga akan tetap stabil. Jika tidak, akan terjadi deflasi dan pemegang awal akan melihat nilai uang mereka meningkat.",date:"08 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE MONETARY SYSTEM // 21 MILLION",text:"Total peredaran akan menjadi 21.000.000 koin. Koin akan didistribusikan kepada node jaringan ketika mereka membuat blok, dengan jumlah yang dipotong setengah setiap empat tahun.",date:"09 JANUARI 2009",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE MONETARY SYSTEM // MARKET ECONOMICS",text:"Harga suatu komoditas cenderung bergerak menuju biaya produksinya. Jika harga berada di bawah biaya, produksi akan melambat.",date:"21 FEBRUARI 2010",source:"BITCOINTALK FORUM"},
-
 {label:"THE MONETARY SYSTEM // MINING INCENTIVE",text:"Transaksi pertama dalam sebuah blok merupakan transaksi khusus yang menciptakan koin baru untuk pemilik blok. Ini memberikan insentif bagi node untuk mendukung jaringan sekaligus menjadi cara mendistribusikan koin ke dalam peredaran.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE MONETARY SYSTEM // INCENTIVE ALIGNMENT",text:"Insentif dapat membantu mendorong node untuk tetap jujur. Penyerang yang memiliki kekuatan komputasi besar harus memilih antara merusak sistem atau menggunakan kekuatannya untuk menghasilkan koin baru.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE MONETARY SYSTEM // DIFFICULTY ADJUSTMENT",text:"Untuk mengimbangi peningkatan kecepatan perangkat keras dan perubahan minat dalam menjalankan node, tingkat kesulitan proof-of-work disesuaikan agar rata-rata jumlah blok per jam tetap sesuai target. Jika blok dihasilkan terlalu cepat, tingkat kesulitan meningkat.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE MONETARY SYSTEM // TRANSACTION FEES",text:"Dalam beberapa dekade, ketika imbalan blok menjadi terlalu kecil, biaya transaksi akan menjadi kompensasi utama bagi node.",date:"14 FEBRUARI 2010",source:"BITCOINTALK FORUM"},
-
 {label:"THE MONETARY SYSTEM // TRANSACTION FEE ALTERNATIVE",text:"Insentif bagi node yang menemukan proof-of-work dapat berasal dari total biaya transaksi dalam blok. Dengan demikian, biaya transaksi dapat menjadi sumber imbalan bagi node.",date:"10 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST // PARAFRASE"},
-
 {label:"THE MONETARY SYSTEM // LOST COINS",text:"Koin yang hilang hanya membuat koin milik orang lain sedikit lebih berharga. Anggap saja itu sebagai donasi untuk semua orang.",date:"21 JUNI 2010",source:"BITCOINTALK FORUM"},
-
 {label:"THE MONETARY SYSTEM // ENERGY & UTILITY",text:"Kegunaan pertukaran yang dimungkinkan oleh Bitcoin akan jauh melampaui biaya listrik yang digunakan. Karena itu, tidak memiliki Bitcoin justru akan menjadi pemborosan bersih.",date:"07 AGUSTUS 2010",source:"BITCOINTALK FORUM"},
-
 {label:"THE MONETARY SYSTEM // DIGITAL SCARCITY",text:"Bitcoin tidak memiliki dividen atau potensi dividen di masa depan, sehingga tidak seperti saham. Bitcoin lebih menyerupai barang koleksi atau komoditas.",date:"27 AGUSTUS 2010",source:"BITCOINTALK FORUM"},
-
-/* =====================================================
-   IV. THE PROTOCOL — CARA KERJA JARINGAN
-===================================================== */
-
 {label:"THE PROTOCOL // DISTRIBUTED DATABASE",text:"Bitcoin adalah basis data terdistribusi global, dengan penambahan data berdasarkan persetujuan mayoritas dan seperangkat aturan yang mereka ikuti.",date:"18 FEBRUARI 2009",source:"P2P FOUNDATION"},
-
 {label:"THE PROTOCOL // GLOBAL SYNCHRONIZATION",text:"Rantai proof-of-work merupakan solusi untuk masalah sinkronisasi dan untuk mengetahui pandangan global yang dibagikan oleh jaringan tanpa harus mempercayai siapa pun.",date:"09 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST // PARAFRASE"},
-
 {label:"THE PROTOCOL // GLOBAL TRANSACTION HISTORY",text:"Ketika sebuah transaksi telah di-hash ke dalam rantai dan berada beberapa blok di belakang, transaksi tersebut tertanam semakin kuat dalam sejarah global jaringan.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE PROTOCOL // ONE CPU ONE VOTE",text:"Proof-of-work pada dasarnya adalah satu CPU satu suara. Keputusan mayoritas diwakili oleh rantai terpanjang, yaitu rantai dengan akumulasi pekerjaan komputasi terbesar.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE PROTOCOL // BLOCKCHAIN FORK RESOLUTION",text:"Ketika dua blok berbeda ditemukan hampir bersamaan, node dapat menyimpan keduanya tetapi hanya bekerja pada blok yang pertama diterima. Blok berikutnya akan menentukan cabang mana yang menjadi lebih panjang dan menyelesaikan persaingan tersebut.",date:"09 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST // PARAFRASE"},
-
 {label:"THE PROTOCOL // TRANSACTION VALIDATION",text:"Node menerima blok hanya jika seluruh transaksi di dalamnya valid dan belum pernah dibelanjakan. Node kemudian menunjukkan penerimaannya dengan bekerja membuat blok berikutnya.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE PROTOCOL // SIMPLIFIED PAYMENT VERIFICATION",text:"Pengguna dapat memeriksa pembayaran tanpa harus menjalankan seluruh node jaringan. Mereka dapat menyimpan header blok dari rantai proof-of-work dan menggunakan Merkle branch untuk menghubungkan transaksi dengan bloknya.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE PROTOCOL // SIMPLIFIED VERIFICATION",text:"Jauh sebelum jaringan mencapai ukuran sebesar itu, pengguna dapat menggunakan Simplified Payment Verification untuk memeriksa pengeluaran ganda. Cara ini hanya membutuhkan rantai header blok.",date:"03 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE PROTOCOL // OPEN SOURCE",text:"Dengan menjadi open source, siapa pun dapat memeriksa kode secara mandiri. Jika kode bersifat tertutup, tidak seorang pun dapat memverifikasi keamanannya.",date:"10 DESEMBER 2009",source:"BITCOINTALK FORUM"},
-
 {label:"THE PROTOCOL // THE SOURCE CODE",text:"Saya percaya telah menyelesaikan berbagai detail kecil selama satu setengah tahun terakhir ketika mengerjakannya melalui kode. Ada banyak sekali detail. Kode sumber akan segera dirilis.",date:"17 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
-
 {label:"THE PROTOCOL // THE NATURE OF BITCOIN",text:"Sifat Bitcoin adalah bahwa setelah versi 0.1 dirilis, desain intinya telah ditetapkan untuk sisa masa hidupnya.",date:"17 JUNI 2010",source:"BITCOINTALK FORUM"},
-
 {label:"THE PROTOCOL // FUTURE TRANSACTION TYPES",text:"Desain ini mendukung beragam jenis transaksi yang telah saya rancang sejak bertahun-tahun lalu: transaksi escrow, kontrak berjaminan, arbitrase pihak ketiga, tanda tangan multipihak, dan sebagainya.",date:"17 JUNI 2010",source:"BITCOINTALK FORUM"},
-
-/* =====================================================
-   V. THE SECURITY — KEAMANAN DAN PENGELUARAN GANDA
-===================================================== */
-
 {label:"THE SECURITY // INVALID TRANSACTIONS",text:"Bahkan jika penyerang berhasil menghasilkan rantai alternatif, hal itu tidak memberinya kebebasan untuk menciptakan nilai dari udara atau mengambil uang yang bukan miliknya. Node tidak akan menerima transaksi yang tidak valid.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE SECURITY // REWRITING HISTORY",text:"Penyerang harus kembali ke blok tempat transaksinya berada, mengerjakan ulang blok tersebut dan seluruh blok setelahnya, sambil mengejar blok baru yang terus ditambahkan oleh jaringan. Ia sedang mencoba menulis ulang sejarah.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE SECURITY // DOUBLE-SPEND RESOLUTION",text:"Ketika terdapat beberapa versi transaksi yang membelanjakan koin yang sama, hanya satu yang akan menjadi valid. Jaringan akan menyelesaikan kemungkinan konflik tersebut melalui proses konfirmasi blok.",date:"10 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST // PARAFRASE"},
-
 {label:"THE SECURITY // INVALID BLOCK REJECTION",text:"Jika sebuah blok memuat transaksi yang tidak valid atau koin yang sudah dibelanjakan, node tidak akan menerimanya. Aturan validasi tetap berlaku meskipun ada pihak yang menghasilkan proof-of-work.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
-/* =====================================================
-   VI. THE PRIVACY — IDENTITAS DAN KERAHASIAAN
-===================================================== */
-
 {label:"THE PRIVACY // ANONYMITY & PSEUDONYMITY",text:"Kemungkinan untuk menjadi anonim atau menggunakan nama samaran bergantung pada keputusan Anda untuk tidak mengungkapkan informasi identitas apa pun yang berkaitan dengan alamat Bitcoin yang digunakan.",date:"25 NOVEMBER 2009",source:"BITCOINTALK FORUM"},
-
 {label:"THE PRIVACY // ONE-TIME KEY PAIR",text:"Sepasang kunci baru dapat digunakan untuk setiap transaksi agar hubungan antara transaksi yang berbeda tidak mudah terlihat.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE PRIVACY // ADDRESS REUSE",text:"Untuk mendapatkan privasi yang lebih baik, sebaiknya alamat Bitcoin tidak digunakan berulang kali. Penggunaan alamat yang berbeda dapat membantu mengurangi keterkaitan antartransaksi.",date:"31 OKTOBER 2008",source:"BITCOIN WHITEPAPER // PARAFRASE"},
-
 {label:"THE PRIVACY // PUBLIC TRANSACTION DATA",text:"Sangat tidak bijaksana jika pesan teks biasa disimpan secara permanen agar dapat dilihat semua orang. Itu hanya menunggu waktu sebelum menjadi masalah.",date:"23 OKTOBER 2010",source:"BITCOINTALK FORUM"},
-
-/* =====================================================
-   VII. THE NETWORK — JEJAK SEJARAH DAN PERKEMBANGAN
-===================================================== */
-
 {label:"THE NETWORK // THE HORNET’S NEST",text:"Akan lebih baik jika perhatian ini datang dalam konteks lain. WikiLeaks telah membangunkan sarang lebah, dan seluruh kerumunan kini bergerak menuju kita.",date:"11 DESEMBER 2010",source:"BITCOINTALK FORUM"},
-
 {label:"THE NETWORK // THE LAST PUBLIC POST",text:"Saya telah menambahkan beberapa batasan DoS dan menghapus safe mode. Versi 0.3.19 telah dirilis.",date:"12 DESEMBER 2010",source:"BITCOINTALK FORUM"}
-
 ];
 
 
@@ -1388,154 +1295,101 @@ document.querySelectorAll("[data-close]").forEach(button=>{
   modal.addEventListener("click",event=>{if(event.target===modal)closeModal(modal)});
 });
 
-/* AUDIO ENGINE — NINE BRAND-NEW LOUD MULTI-GENRE TRACKS WITH PERCUSSION */
+/* AUDIO ENGINE — SINGLE 128-STEP INSTRUMENTAL SYMPHONY */
 let audioCtx=null,masterGain=null,analyser=null,vizData=null,vizFrame=null,noiseBuffer=null,musicTimer=null,musicStep=0;
-let volumeLevel=1.0,currentStyle="symphony";
+let volumeLevel=1.0;
 
 const volumeSlider=$("volume"),volumeValue=$("volumeValue");
-const soundButton=$("sound"),musicStyle=$("musicStyle"),audioStatus=$("audioStatus");
+const soundButton=$("sound"),audioStatus=$("audioStatus");
 
-const musicModes={
-  symphony:{
-    name:"GENESIS SYMPHONY",tempo:158,isSymphony:true,
-    // 64-step evolving 4-section instrumental score (Awakening -> Ascension -> Sovereignty -> Resolution)
-    melody:[
-      // A: Awakening (Am - F - C - G)
-      329.63,0,392.00,0,440.00,0,523.25,493.88, 392.00,0,329.63,0,293.66,0,329.63,0,
-      // B: Ascension (F - G - Em - Am)
-      349.23,0,440.00,523.25,587.33,0,523.25,440.00, 392.00,0,493.88,587.33,659.25,0,587.33,523.25,
-      // C: Sovereignty (Heroic soaring motif)
-      659.25,0,783.99,0,880.00,783.99,659.25,587.33, 523.25,0,659.25,0,783.99,659.25,587.33,493.88,
-      // D: Resolution (Lyrical descent back to tonic)
-      587.33,0,523.25,493.88,440.00,0,392.00,349.23, 329.63,0,293.66,329.63,440.00,0,0,0
-    ],
-    arp:[
-      // Shimmering harp/piano arpeggios evolving each bar
-      220.00,261.63,329.63,440.00, 174.61,220.00,261.63,349.23,
-      130.81,196.00,261.63,329.63, 196.00,246.94,293.66,392.00,
-      174.61,220.00,349.23,440.00, 196.00,246.94,392.00,493.88,
-      164.81,196.00,246.94,329.63, 220.00,261.63,329.63,440.00
-    ],
-    bass:[
-      110.00,0,110.00,0, 87.31,0,87.31,0,  65.41,0,65.41,0,  98.00,0,98.00,0,
-      87.31,0,87.31,98.00, 98.00,0,98.00,110.00, 82.41,0,82.41,0, 110.00,0,98.00,82.41,
-      87.31,87.31,0,87.31, 98.00,98.00,0,98.00, 110.00,110.00,0,130.81, 146.83,0,130.81,98.00,
-      87.31,0,98.00,0, 110.00,0,82.41,0, 73.42,0,98.00,0, 110.00,0,0,0
-    ],
-    chords:[
-      [220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23],
-      [130.81,196.00,261.63,329.63],[196.00,246.94,293.66,392.00],
-      [174.61,220.00,261.63,440.00],[196.00,246.94,392.00,493.88],
-      [164.81,196.00,246.94,329.63],[220.00,261.63,329.63,493.88]
-    ],
-    kick:[1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0],
-    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
-    hat:[1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0],
-    leadVol:.24,bassVol:.34,padVol:.11,drumVol:.34
-  },
-  acid:{
-    name:"ACID HOUSE",tempo:121,leadWave:"sawtooth",bassWave:"sawtooth",
-    leadQ:6.5,leadCutoff:1600,bassQ:9,bassCutoff:900,
-    melody:[110,0,130.81,110,146.83,0,164.81,110,110,0,196,164.81,146.83,130.81,123.47,0],
-    bass:[55,55,0,55,65.41,55,0,49,55,55,0,73.42,65.41,0,55,49],
-    chords:[[110,130.81,164.81],[98,123.47,146.83]],
-    kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],
-    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
-    hat:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,1],
-    leadVol:.17,bassVol:.32,padVol:.05,drumVol:.42
-  },
-  dnb:{
-    name:"DRUM & BASS",tempo:87,leadWave:"triangle",bassWave:"sawtooth",
-    leadQ:2,leadCutoff:2400,bassQ:3,bassCutoff:520,
-    melody:[293.66,0,0,349.23,0,440,0,0,392,0,329.63,0,261.63,0,0,0],
-    bass:[73.42,73.42,0,0,87.31,0,65.41,0,73.42,0,0,82.41,55,0,65.41,0],
-    chords:[[293.66,349.23,440],[261.63,329.63,392]],
-    kick:[1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],
-    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1],
-    hat:[1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,0],
-    leadVol:.18,bassVol:.38,padVol:.08,drumVol:.46
-  },
-  retrowave:{
-    name:"OUTRUN RETROWAVE",tempo:134,leadWave:"sawtooth",bassWave:"sawtooth",
-    leadQ:1.8,leadCutoff:2600,bassQ:1.5,bassCutoff:820,
-    melody:[329.63,0,392,440,0,392,329.63,293.66,329.63,0,493.88,440,0,392,349.23,293.66],
-    bass:[82.41,82.41,82.41,82.41,65.41,65.41,65.41,65.41,98,98,98,98,73.42,73.42,73.42,73.42],
-    chords:[[164.81,196,246.94],[130.81,164.81,196],[196,246.94,293.66],[146.83,174.61,220]],
-    kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],
-    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
-    hat:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-    leadVol:.20,bassVol:.30,padVol:.09,drumVol:.44
-  },
-  chiptune:{
-    name:"8-BIT CHIPTUNE",tempo:100,leadWave:"square",bassWave:"triangle",
-    leadQ:0.7,leadCutoff:4200,bassQ:0.7,bassCutoff:1800,
-    melody:[523.25,659.25,783.99,659.25,880,783.99,659.25,523.25,587.33,698.46,880,698.46,783.99,659.25,587.33,493.88],
-    bass:[130.81,0,130.81,196,174.61,0,174.61,130.81,146.83,0,146.83,220,196,0,146.83,123.47],
-    chords:[[261.63,329.63,392],[293.66,349.23,440]],
-    kick:[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],
-    snare:[0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,1],
-    hat:[1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1],
-    leadVol:.17,bassVol:.28,padVol:.04,drumVol:.34
-  },
-  trap:{
-    name:"CYBER TRAP",tempo:107,leadWave:"sine",bassWave:"sine",
-    leadQ:1,leadCutoff:3000,bassQ:1,bassCutoff:360,
-    melody:[440,0,0,523.25,0,0,493.88,0,392,0,0,329.63,0,392,0,0],
-    bass:[55,0,0,0,0,0,55,0,49,0,0,0,61.74,0,0,0],
-    chords:[[220,261.63,329.63],[196,246.94,293.66]],
-    kick:[1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0],
-    snare:[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],
-    hat:[1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1],
-    leadVol:.22,bassVol:.48,padVol:.07,drumVol:.48
-  },
-  dub:{
-    name:"DUB TECHNO",tempo:127,leadWave:"triangle",bassWave:"sine",
-    leadQ:3.5,leadCutoff:1100,bassQ:1,bassCutoff:400,
-    melody:[0,0,220,0,0,0,261.63,0,0,0,196,0,0,220,0,0],
-    bass:[55,0,0,0,55,0,0,0,49,0,0,0,55,0,49,0],
-    chords:[[110,130.81,164.81],[98,123.47,146.83]],
-    kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],
-    snare:[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],
-    hat:[0,0,1,0,0,0,1,0,0,0,1,0,0,1,1,0],
-    leadVol:.20,bassVol:.40,padVol:.12,drumVol:.42
-  },
-  bossa:{
-    name:"NEON BOSSA NOVA",tempo:115,leadWave:"triangle",bassWave:"sine",
-    leadQ:0.8,leadCutoff:2100,bassQ:0.8,bassCutoff:700,
-    melody:[329.63,0,392,0,349.23,329.63,0,293.66,0,329.63,0,392,440,0,392,0],
-    bass:[130.81,0,0,196,0,0,146.83,0,0,220,0,0,164.81,0,196,0],
-    chords:[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[293.66,349.23,440,523.25],[196,246.94,293.66,349.23]],
-    kick:[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],
-    snare:[0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0],
-    hat:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],
-    leadVol:.19,bassVol:.32,padVol:.10,drumVol:.26
-  },
-  metal:{
-    name:"INDUSTRIAL METAL",tempo:108,leadWave:"sawtooth",bassWave:"square",
-    leadQ:2.2,leadCutoff:2200,bassQ:2,bassCutoff:950,
-    melody:[82.41,82.41,98,82.41,110,82.41,123.47,98,82.41,82.41,98,82.41,73.42,82.41,65.41,73.42],
-    bass:[41.2,41.2,49,41.2,55,41.2,61.74,49,41.2,41.2,49,41.2,36.71,41.2,32.7,36.71],
-    chords:[[82.41,123.47,164.81],[73.42,110,146.83]],
-    kick:[1,1,0,1,1,0,1,1,1,1,0,1,1,0,1,0],
-    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
-    hat:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1],
-    leadVol:.23,bassVol:.36,padVol:.11,drumVol:.48
-  },
-  trance:{
-    name:"UPLIFTING TRANCE",tempo:108,leadWave:"sawtooth",bassWave:"sawtooth",
-    leadQ:1.5,leadCutoff:3100,bassQ:1.5,bassCutoff:1100,
-    melody:[440,523.25,659.25,523.25,587.33,659.25,783.99,659.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33],
-    bass:[110,110,0,110,87.31,87.31,0,87.31,130.81,130.81,0,130.81,98,98,0,98],
-    chords:[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]],
-    kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],
-    snare:[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0],
-    hat:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],
-    leadVol:.18,bassVol:.30,padVol:.11,drumVol:.44
-  }
+// 128-step (16-bar) structured 4-movement instrumental composition in A minor / C major
+const SYMPHONY={
+  name:"GENESIS SYMPHONY",
+  tempo:175, // ~85.7 BPM 16th-note pulse for sweeping, cinematic feel
+  steps:128,
+  melody:[
+    // MOVEMENT I: AWAKENING (Bars 1-4: Am - F - C - G)
+    329.63,0,392.00,0, 440.00,0,523.25,493.88,
+    392.00,0,349.23,0, 329.63,0,293.66,0,
+    261.63,0,329.63,0, 392.00,0,440.00,392.00,
+    329.63,0,293.66,0, 246.94,0,293.66,0,
+
+    // MOVEMENT II: ASCENSION (Bars 5-8: F - G - Em - Am)
+    349.23,0,440.00,523.25, 587.33,0,523.25,440.00,
+    392.00,0,493.88,587.33, 659.25,0,587.33,523.25,
+    493.88,0,587.33,659.25, 783.99,0,659.25,587.33,
+    523.25,0,440.00,493.88, 523.25,0,0,0,
+
+    // MOVEMENT III: SOVEREIGNTY (Bars 9-12: Dm - G - C - F -> E)
+    587.33,0,659.25,0, 783.99,659.25,587.33,523.25,
+    659.25,0,783.99,0, 880.00,783.99,659.25,587.33,
+    783.99,0,659.25,587.33, 523.25,0,659.25,0,
+    698.46,0,659.25,587.33, 523.25,493.88,440.00,0,
+
+    // MOVEMENT IV: ETERNAL RESOLUTION (Bars 13-16: F - C - Dm - Am)
+    523.25,0,440.00,0, 392.00,0,349.23,0,
+    329.63,0,392.00,0, 440.00,392.00,329.63,0,
+    293.66,0,349.23,440.00, 392.00,0,329.63,293.66,
+    220.00,0,261.63,329.63, 440.00,0,0,0
+  ],
+  arp:[
+    // Flowing harp/piano arpeggio pattern synced per 8-step bar
+    220.00,261.63,329.63,440.00, 329.63,261.63,329.63,440.00,
+    174.61,220.00,261.63,349.23, 261.63,220.00,261.63,349.23,
+    130.81,196.00,261.63,329.63, 261.63,196.00,261.63,329.63,
+    196.00,246.94,293.66,392.00, 293.66,246.94,293.66,392.00,
+
+    174.61,220.00,349.23,440.00, 349.23,220.00,349.23,440.00,
+    196.00,246.94,392.00,493.88, 392.00,246.94,392.00,493.88,
+    164.81,196.00,246.94,329.63, 246.94,196.00,246.94,329.63,
+    220.00,261.63,329.63,523.25, 329.63,261.63,329.63,440.00,
+
+    146.83,220.00,293.66,349.23, 293.66,220.00,293.66,440.00,
+    196.00,246.94,293.66,392.00, 293.66,246.94,392.00,493.88,
+    130.81,196.00,261.63,329.63, 261.63,196.00,329.63,392.00,
+    174.61,220.00,261.63,349.23, 164.81,246.94,329.63,493.88,
+
+    174.61,220.00,261.63,349.23, 261.63,220.00,261.63,349.23,
+    130.81,196.00,261.63,329.63, 261.63,196.00,261.63,329.63,
+    146.83,220.00,293.66,349.23, 196.00,246.94,293.66,392.00,
+    220.00,261.63,329.63,440.00, 329.63,261.63,220.00,0
+  ],
+  bass:[
+    // Deep, steady cello/sub foundation
+    110.00,0,0,0, 110.00,0,0,0,  87.31,0,0,0,  87.31,0,0,0,
+     65.41,0,0,0,  65.41,0,0,0,  98.00,0,0,0,  98.00,0,0,0,
+
+     87.31,0,0,87.31, 98.00,0,0,0,  98.00,0,0,98.00, 110.00,0,0,0,
+     82.41,0,0,82.41, 82.41,0,0,0, 110.00,0,98.00,0,  82.41,0,0,0,
+
+     73.42,0,73.42,0,  87.31,0,98.00,0,  98.00,0,98.00,0, 123.47,0,98.00,0,
+     65.41,0,65.41,0,  82.41,0,98.00,0,  87.31,0,87.31,0,  82.41,0,82.41,0,
+
+     87.31,0,0,0,  87.31,0,0,0,  65.41,0,0,0,  65.41,0,0,0,
+     73.42,0,0,0,  98.00,0,0,0, 110.00,0,0,0,  55.00,0,0,0
+  ],
+  chords:[
+    [220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23],
+    [130.81,196.00,261.63,329.63],[196.00,246.94,293.66,392.00],
+    [174.61,220.00,261.63,440.00],[196.00,246.94,392.00,493.88],
+    [164.81,196.00,246.94,329.63],[220.00,261.63,329.63,523.25],
+    [146.83,220.00,293.66,349.23],[196.00,246.94,293.66,392.00],
+    [130.81,196.00,261.63,329.63],[174.61,220.00,261.63,349.23],
+    [174.61,220.00,261.63,349.23],[130.81,196.00,261.63,329.63],
+    [146.83,220.00,293.66,392.00],[220.00,261.63,329.63,440.00]
+  ],
+  kick:[1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
+  snare:[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+  hat:[1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0],
+  leadVol:.25,
+  arpVol:.13,
+  bassVol:.34,
+  padVol:.11,
+  drumVol:.32
 };
 
 function updateAudioStatus(message){
-  audioStatus.innerHTML="AUDIO ENGINE: <strong>"+message+"</strong>";
+  audioStatus.innerHTML="AUDIO: <strong>"+message+"</strong>";
 }
 
 function initAudio(){
@@ -1553,7 +1407,6 @@ function initAudio(){
   compressor.release.value=.16;
 
   masterGain=audioCtx.createGain();
-  // Loud, crystal-clear mastering (audible even at low device volume) with limiter protection
   masterGain.gain.value=volumeLevel*2.4;
 
   analyser=audioCtx.createAnalyser();
@@ -1565,7 +1418,6 @@ function initAudio(){
   compressor.connect(analyser);
   analyser.connect(audioCtx.destination);
 
-  // Reusable white-noise buffer for crisp snares & hi-hats
   const bufferSize=audioCtx.sampleRate*0.35;
   noiseBuffer=audioCtx.createBuffer(1,bufferSize,audioCtx.sampleRate);
   const output=noiseBuffer.getChannelData(0);
@@ -1598,7 +1450,7 @@ function playNote(frequency,duration=.25,type="sawtooth",level=.14,cutoff=2400,q
   filter.Q.value=q;
 
   env.gain.setValueAtTime(.0001,now);
-  env.gain.exponentialRampToValueAtTime(Math.max(level,.001),now+.012);
+  env.gain.exponentialRampToValueAtTime(Math.max(level,.001),now+.014);
   env.gain.exponentialRampToValueAtTime(.0001,now+duration);
 
   osc.connect(filter);
@@ -1614,14 +1466,14 @@ function playKick(vol=.42){
   const osc=audioCtx.createOscillator();
   const env=audioCtx.createGain();
   osc.type="sine";
-  osc.frequency.setValueAtTime(145,now);
-  osc.frequency.exponentialRampToValueAtTime(42,now+.11);
+  osc.frequency.setValueAtTime(140,now);
+  osc.frequency.exponentialRampToValueAtTime(42,now+.12);
   env.gain.setValueAtTime(vol,now);
-  env.gain.exponentialRampToValueAtTime(.001,now+.22);
+  env.gain.exponentialRampToValueAtTime(.001,now+.24);
   osc.connect(env);
   env.connect(masterGain);
   osc.start(now);
-  osc.stop(now+.24);
+  osc.stop(now+.26);
 }
 
 function playSnare(vol=.28){
@@ -1660,27 +1512,18 @@ function playHat(vol=.14){
   src.stop(now+.06);
 }
 
-function playPad(config){
-  if(!audioOn||!audioCtx)return;
-  const chord=config.chords[Math.floor(musicStep/8)%config.chords.length];
-  chord.forEach((frequency,index)=>{
-    playNote(frequency,(config.tempo/1000)*7,"triangle",index===0?config.padVol:config.padVol*.75,1600,0.8);
-  });
-}
-
 function playPiano(freq,dur,vol){
   if(!audioOn||!audioCtx||!masterGain||!freq)return;
-  // Warm dual-oscillator keys/piano voice (fundamental + gentle octave shimmer)
-  playNote(freq,dur*1.6,"triangle",vol,2900,0.9);
-  playNote(freq*2,dur*0.9,"sine",vol*0.28,3600,0.6);
+  playNote(freq,dur*1.75,"triangle",vol,3000,0.85);
+  playNote(freq*2,dur*0.95,"sine",vol*0.26,3800,0.6);
 }
 
 function playStringPad(chord,dur,vol){
   if(!audioOn||!audioCtx||!masterGain)return;
   chord.forEach((f,idx)=>{
     const detune=idx%2===0?1.003:0.997;
-    playNote(f*detune,dur,"sawtooth",vol*0.42,1150,0.7);
-    playNote(f,dur*1.1,"triangle",vol*0.55,1400,0.6);
+    playNote(f*detune,dur,"sawtooth",vol*0.38,1100,0.7);
+    playNote(f,dur*1.12,"triangle",vol*0.52,1350,0.6);
   });
 }
 
@@ -1690,7 +1533,7 @@ function updateViz(){
   const bars=document.querySelectorAll("#vizBars .viz-bar");
   for(let i=0;i<bars.length;i++){
     const v=vizData[i%vizData.length]/255;
-    bars[i].style.height=Math.max(4,Math.round(v*28))+"px";
+    bars[i].style.height=Math.max(4,Math.round(v*22))+"px";
   }
   vizFrame=requestAnimationFrame(updateViz);
 }
@@ -1703,59 +1546,43 @@ function resetViz(){
 
 function musicTick(){
   if(!audioOn||!audioCtx)return;
-  const config=musicModes[currentStyle];
+  const s=musicStep%SYMPHONY.steps;
+  const bar=Math.floor(s/8);
+  const beat=s%16;
+  const dur=(SYMPHONY.tempo/1000)*1.35;
 
-  if(config.isSymphony){
-    const s=musicStep%64;
-    const bar=Math.floor(s/8);
-    const beat=s%16;
-    const dur=(config.tempo/1000)*1.3;
+  // Dynamic intensity across the 4 movements
+  const isIntro=s<32;
+  const isAscend=s>=32&&s<64;
+  const isClimax=s>=64&&s<96;
+  const intensity=isIntro?0.48:(isAscend?0.78:(isClimax?1.0:0.55));
 
-    // 1. Expressive main melody (piano + bright singing lead in heroic section C)
-    const lead=config.melody[s];
-    if(lead){
-      playPiano(lead,dur*1.35,config.leadVol);
-      if(s>=32&&s<48)playNote(lead*0.5,dur*1.1,"sawtooth",config.leadVol*0.45,1900,1.2);
-    }
-
-    // 2. Flowing harp/arpeggio counter-layer
-    const arp=config.arp[s%config.arp.length];
-    if(arp&&s%2===0)playNote(arp,dur*0.85,"sine",0.13,3400,0.6);
-
-    // 3. Deep warm sub-bass + melodic bassline
-    const bass=config.bass[s];
-    if(bass)playNote(bass,dur*1.8,"triangle",config.bassVol,680,1.1);
-
-    // 4. Lush evolving string pad on each chord change (every 8 steps)
-    if(s%8===0){
-      const chord=config.chords[bar%config.chords.length];
-      playStringPad(chord,(config.tempo/1000)*8.2,config.padVol);
-    }
-
-    // 5. Dynamic arrangement: gentle intro in A, full groove in B & C, calm outro in D
-    const intensity=s<16?0.55:(s<48?1.0:0.65);
-    if(config.kick[beat])playKick(config.drumVol*intensity);
-    if(config.snare[beat]&&s>=16)playSnare(config.drumVol*0.62*intensity);
-    if(config.hat[beat])playHat(config.drumVol*0.30*intensity);
-
-    musicStep++;
-    return;
+  // 1. Main expressive melody (piano + soaring octave cello/lead in climax)
+  const lead=SYMPHONY.melody[s];
+  if(lead){
+    playPiano(lead,dur*1.45,SYMPHONY.leadVol*(isClimax?1.08:1.0));
+    if(isClimax)playNote(lead*0.5,dur*1.3,"sawtooth",SYMPHONY.leadVol*0.42,1850,1.1);
   }
 
-  const step=musicStep%16;
-  const dur=(config.tempo/1000)*1.35;
+  // 2. Shimmering harp arpeggio layer
+  const arp=SYMPHONY.arp[s];
+  if(arp)playNote(arp,dur*0.95,"sine",SYMPHONY.arpVol*(isIntro?0.85:1.0),3400,0.6);
 
-  const leadNote=config.melody[step];
-  if(leadNote)playNote(leadNote,dur*1.25,config.leadWave,config.leadVol,config.leadCutoff,config.leadQ);
+  // 3. Warm bass foundation
+  const bass=SYMPHONY.bass[s];
+  if(bass)playNote(bass,dur*2.1,"triangle",SYMPHONY.bassVol,640,1.0);
 
-  const bassNote=config.bass[step];
-  if(bassNote)playNote(bassNote,dur*1.5,config.bassWave,config.bassVol,config.bassCutoff,config.bassQ);
+  // 4. Lush evolving string pad on each bar change (every 8 steps)
+  if(s%8===0){
+    const chord=SYMPHONY.chords[bar%SYMPHONY.chords.length];
+    playStringPad(chord,(SYMPHONY.tempo/1000)*8.6,SYMPHONY.padVol*(isClimax?1.15:1.0));
+  }
 
-  if(config.kick[step])playKick(config.drumVol);
-  if(config.snare[step])playSnare(config.drumVol*.65);
-  if(config.hat[step])playHat(config.drumVol*.32);
+  // 5. Gentle cinematic percussion entering gradually
+  if(SYMPHONY.kick[beat])playKick(SYMPHONY.drumVol*intensity);
+  if(SYMPHONY.snare[beat]&&s>=32&&s<112)playSnare(SYMPHONY.drumVol*0.58*intensity);
+  if(SYMPHONY.hat[beat]&&s>=16)playHat(SYMPHONY.drumVol*0.28*intensity);
 
-  if(step%8===0)playPad(config);
   musicStep++;
 }
 
@@ -1763,7 +1590,7 @@ function startMusic(){
   if(!audioOn||musicTimer)return;
   musicStep=0;
   musicTick();
-  musicTimer=setInterval(musicTick,musicModes[currentStyle].tempo);
+  musicTimer=setInterval(musicTick,SYMPHONY.tempo);
   if(!vizFrame)vizFrame=requestAnimationFrame(updateViz);
 }
 
@@ -1771,21 +1598,6 @@ function stopMusic(){
   if(musicTimer){clearInterval(musicTimer);musicTimer=null}
   resetViz();
 }
-
-function changeMusicStyle(style){
-  if(!musicModes[style])return;
-  currentStyle=style;
-  try{localStorage.setItem("mfb_audio_style_v4",style)}catch(e){}
-  if(audioOn){
-    stopMusic();musicStep=0;startMusic();systemSound();
-    updateAudioStatus("ACTIVE // "+musicModes[style].name);
-  }else{
-    updateAudioStatus("READY // "+musicModes[style].name);
-  }
-  notify("AUDIO PROFILE: "+musicModes[style].name);
-}
-
-musicStyle.addEventListener("change",()=>changeMusicStyle(musicStyle.value));
 
 function systemSound(){
   if(!audioOn||!audioCtx)return;
@@ -1813,12 +1625,12 @@ async function enableMusic(){
     updateMusicButton();
     setVolume(volumeSlider.value);
     startMusic();
-    updateAudioStatus("ACTIVE // "+musicModes[currentStyle].name);
+    updateAudioStatus("PLAYING // 128-STEP INSTRUMENTAL");
     return true;
   }catch(error){
     audioOn=false;
     updateMusicButton();
-    updateAudioStatus("WAITING FOR USER INTERACTION");
+    updateAudioStatus("CLICK TO PLAY");
     return false;
   }
 }
@@ -1826,14 +1638,14 @@ async function enableMusic(){
 async function toggleMusic(){
   if(!audioOn){
     const success=await enableMusic();
-    if(success)notify("MUSIC SYSTEM ACTIVATED");
+    if(success)notify("GENESIS SYMPHONY PLAYING");
     else notify("BROWSER BLOCKED AUDIO");
   }else{
     audioOn=false;
     stopMusic();
     updateMusicButton();
-    updateAudioStatus("STANDBY");
-    notify("MUSIC SYSTEM STOPPED");
+    updateAudioStatus("PAUSED");
+    notify("MUSIC STOPPED");
   }
 }
 
@@ -1848,9 +1660,9 @@ async function attemptAutomaticMusic(){
   const success=await enableMusic();
   if(success){
     audioUnlocked=true;
-    updateAudioStatus("ACTIVE // "+musicModes[currentStyle].name);
+    updateAudioStatus("PLAYING // 128-STEP INSTRUMENTAL");
   }else{
-    updateAudioStatus("WAITING FOR FIRST INTERACTION");
+    updateAudioStatus("TAP ANYWHERE TO PLAY");
   }
 }
 
@@ -1859,7 +1671,7 @@ function unlockAudioOnInteraction(){
   enableMusic().then(success=>{
     if(success){
       audioUnlocked=true;
-      updateAudioStatus("ACTIVE // "+musicModes[currentStyle].name);
+      updateAudioStatus("PLAYING // 128-STEP INSTRUMENTAL");
       notify("AUDIO SYSTEM UNLOCKED");
     }
   });
@@ -1924,12 +1736,13 @@ function executeCommand(){
     case "genesis":openGenesis();output="Opening Genesis Core...";break;
     case "music":toggleMusic();output="Music control toggled.";break;
     case "stop":
-      audioOn=false;stopMusic();updateMusicButton();updateAudioStatus("STANDBY");
+      audioOn=false;stopMusic();updateMusicButton();updateAudioStatus("PAUSED");
       output="Audio sequencer stopped.";break;
     case "status":
       output="SYSTEM: ONLINE\nECOSYSTEM MODULES: 7\nARCHIVE: "+(current+1)+" / "+messages.length+" (FILTER: "+activeCategory+")"+
-      "\nAUDIO: "+(audioOn?"ACTIVE":"STANDBY")+
-      "\nMODE: "+currentStyle.toUpperCase()+
+      "\nAUDIO: "+(audioOn?"PLAYING":"PAUSED")+
+      "\nTRACK: "+SYMPHONY.name+" (128-STEP INSTRUMENTAL)"+
+      "\nVOLUME: "+volumeSlider.value+"%"+
       "\nMATRIX: "+(matrixEnabled?"ACTIVE":"STANDBY")+
       "\nGLOBAL THEME: "+themes[matrixColor].name+
       "\nTIMEZONE: UTC+7 WIB\nNETWORK DATA: NOT CONNECTED";break;
@@ -1937,7 +1750,7 @@ function executeCommand(){
     case "matrix":toggleMatrix();output="Matrix visual state changed.";break;
     case "about":
       output="MASFERDBITCOIN GENESIS COMMAND CENTER\nIndependent Bitcoin knowledge interface.\nEcosystem modules: 7 (Bitcoin Hub, Terminal, Simulasi, Data, Lab, Blog, Game)\nArchive records: "+messages.length+
-      "\nAudio environments: 10 (incl. 64-step Genesis Symphony)\nGlobal themes: 8 (Default: Hacker Matrix)\nNetwork connection: none\nPrinciple: DON'T TRUST. VERIFY.";break;
+      "\nAudio track: Genesis Symphony (128-step 4-movement instrumental)\nGlobal themes: 8 (Default: Hacker Matrix)\nNetwork connection: none\nPrinciple: DON'T TRUST. VERIFY.";break;
     case "clear":consoleOutput.textContent="CONSOLE CLEARED.";commandInput.value="";return;
     default:output="UNKNOWN COMMAND: "+(cmd||"(empty)")+"\nType help to see available commands.";
   }
@@ -1999,12 +1812,10 @@ consoleOutput.textContent='GENESIS TERMINAL READY.\nType "help" to view availabl
 try{
   const savedVol=localStorage.getItem("mfb_volume_v4");
   if(savedVol!==null){volumeSlider.value=savedVol}
-  const savedStyle=localStorage.getItem("mfb_audio_style_v4");
-  if(savedStyle&&musicModes[savedStyle]){currentStyle=savedStyle;musicStyle.value=savedStyle}
 }catch(e){}
 setVolume(volumeSlider.value);
 updateMusicButton();
-updateAudioStatus("READY // "+(musicModes[currentStyle]?musicModes[currentStyle].name:currentStyle.toUpperCase()));
+updateAudioStatus("READY // GENESIS SYMPHONY");
 </script>
 </body>
 </html>
