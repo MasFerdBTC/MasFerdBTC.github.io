@@ -10,9 +10,9 @@
 
 <style>
 :root{
-  --g:#a5b9ad;--g2:#789487;--o:#e0b174;--dim:#b8c7be;
-  --bg:#000;--panel:rgba(6,10,12,.92);
-  --line:rgba(165,185,173,.28);--accent-rgb:165,185,173;
+  --g:#00ff88;--g2:#00c468;--o:#f7931a;--dim:#b9d4c7;
+  --bg:#000;--panel:rgba(4,10,8,.93);
+  --line:rgba(0,255,136,.30);--accent-rgb:0,255,136;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --safe:env(safe-area-inset-bottom,0px)
@@ -254,7 +254,7 @@ button{touch-action:manipulation}
 }
 .control-heading{color:var(--g);font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:8px}
 .control-description{color:#a0ada5;font-size:10px;letter-spacing:.5px;line-height:1.8;margin-bottom:15px}
-.color-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:center}
+.color-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:center}
 .color-option{
   --option-accent:#a5b9ad;min-width:0;min-height:48px;padding:7px 3px;
   display:flex;align-items:center;justify-content:center;
@@ -301,8 +301,36 @@ button{touch-action:manipulation}
 .progress{height:3px;max-width:380px;margin:17px auto 0;border-radius:10px;overflow:hidden;background:#102019}
 .progress-fill{height:100%;width:4%;background:var(--g);transition:width .45s}
 .archive-count{margin-top:10px;color:#b0beb5;font-size:10px;letter-spacing:2px}
-.footer{margin-top:21px;color:#b0beb5;font-size:11px;letter-spacing:2px}
-.footer strong{color:var(--g);font-weight:normal}
+.footer{margin-top:21px;color:#c0d8cb;font-size:11px;letter-spacing:2px}
+.footer strong{color:var(--g);font-weight:700}
+.genesis-uptime{
+  display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;
+  margin-top:12px;padding:7px 14px;border:1px solid rgba(var(--accent-rgb),.26);
+  border-radius:999px;background:rgba(0,0,0,.62);color:var(--dim);
+  font-size:10px;letter-spacing:1.1px
+}
+.genesis-uptime strong{color:var(--o);font-weight:700}
+.genesis-uptime .up-dot{width:6px;height:6px;border-radius:50%;background:var(--g);display:inline-block;animation:blink 1.6s infinite}
+.viz-bars{
+  display:flex;justify-content:center;align-items:flex-end;gap:4px;
+  height:32px;max-width:340px;margin:14px auto 4px;padding:4px 8px;
+  border-bottom:1px solid rgba(var(--accent-rgb),.22)
+}
+.viz-bar{
+  flex:1;min-width:6px;height:4px;border-radius:2px 2px 0 0;
+  background:linear-gradient(to top,var(--g),var(--o));
+  opacity:.85;transition:height .07s linear
+}
+.shockwave{
+  position:absolute;left:50%;top:50%;width:90px;height:90px;
+  border-radius:50%;border:2px solid var(--o);
+  transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;z-index:2
+}
+.shockwave.pulse{animation:shockPulse .85s ease-out forwards}
+@keyframes shockPulse{
+  0%{opacity:.9;transform:translate(-50%,-50%) scale(.9)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(3.4)}
+}
 
 /* CONTROLS */
 .controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin-top:19px}
@@ -465,7 +493,7 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
 <div class="top">
   <span>MASFERDBITCOIN://GENESIS</span>
   <div class="top-right">
-    <span class="system-tag">MAINNET ARCHIVE</span>
+    <span class="system-tag">ETERNAL EDITION</span>
     <span class="live"><i class="dot"></i>ONLINE</span>
   </div>
 </div>
@@ -474,6 +502,7 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   <div class="emblem-wrap">
     <div class="orbit"></div>
     <div class="portal"></div>
+    <div class="shockwave" id="shockwave" aria-hidden="true"></div>
     <div class="emblem" id="genesisButton" role="button" tabindex="0" aria-label="Buka Genesis Core">₿</div>
     <div class="genesis-hint">TOUCH THE GENESIS<span>⌄</span></div>
   </div>
@@ -597,6 +626,7 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
 </section>
 
 <div class="footer"><strong>DON'T TRUST. VERIFY.</strong></div>
+<div class="genesis-uptime" id="genesisUptime" aria-live="off"><i class="up-dot"></i><span>BITCOIN UPTIME:</span> <strong id="uptimeVal">CALCULATING...</strong></div>
 
 <div class="controls">
   <button id="previous" type="button">[ SEBELUMNYA ]</button>
@@ -620,6 +650,7 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   <div class="controls" style="margin-top:0">
     <button id="sound" type="button" aria-pressed="false">[ MUSIC: OFF ]</button>
   </div>
+  <div class="viz-bars" id="vizBars" aria-hidden="true"><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div></div>
   <div class="audio-status" id="audioStatus" aria-live="polite">
     AUDIO ENGINE: <strong>INITIALIZING</strong>
     <br>Browser autoplay restrictions may require your first interaction.
@@ -627,9 +658,10 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   <div class="music-picker">
     <label for="musicStyle">SELECT AUDIO ENVIRONMENT</label>
     <select id="musicStyle">
+      <option value="symphony" selected>10 — GENESIS SYMPHONY (INSTRUMENTAL)</option>
       <option value="acid">01 — ACID HOUSE</option>
       <option value="dnb">02 — DRUM &amp; BASS</option>
-      <option value="retrowave" selected>03 — OUTRUN RETROWAVE</option>
+      <option value="retrowave">03 — OUTRUN RETROWAVE</option>
       <option value="chiptune">04 — 8-BIT CHIPTUNE</option>
       <option value="trap">05 — CYBER TRAP</option>
       <option value="dub">06 — DUB TECHNO</option>
@@ -640,8 +672,8 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   </div>
   <div class="volume-control">
     <span>VOLUME</span>
-    <input type="range" id="volume" min="0" max="100" value="90" aria-label="Volume">
-    <span id="volumeValue">90%</span>
+    <input type="range" id="volume" min="0" max="100" value="100" aria-label="Volume">
+    <span id="volumeValue">100%</span>
   </div>
 </section>
 
@@ -649,21 +681,22 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
 <section class="matrix-panel" aria-label="Global theme settings">
   <div class="control-heading">◈ MATRIX // GLOBAL THEME CONTROL</div>
   <div class="control-description">
-    SELECT ONE OF SEVEN ENVIRONMENTS — THEME APPLIES TO THE ENTIRE INTERFACE.
+    SELECT ONE OF EIGHT HACKER & BITCOIN ENVIRONMENTS — APPLIES GLOBALLY.
   </div>
   <div class="color-grid" id="colorGrid">
-    <button class="color-option active" type="button" data-color="green" aria-pressed="true" style="--option-accent:#a5b9ad">SAGE</button>
+    <button class="color-option active" type="button" data-color="matrix" aria-pressed="true" style="--option-accent:#00ff88">HACKER</button>
+    <button class="color-option" type="button" data-color="orange" aria-pressed="false" style="--option-accent:#f7931a">BITCOIN</button>
+    <button class="color-option" type="button" data-color="green" aria-pressed="false" style="--option-accent:#a5b9ad">SAGE</button>
     <button class="color-option" type="button" data-color="cyan" aria-pressed="false" style="--option-accent:#00d9ff">CYAN</button>
     <button class="color-option" type="button" data-color="blue" aria-pressed="false" style="--option-accent:#367cff">BLUE</button>
     <button class="color-option" type="button" data-color="purple" aria-pressed="false" style="--option-accent:#b45aff">PURPLE</button>
-    <button class="color-option" type="button" data-color="orange" aria-pressed="false" style="--option-accent:#f7931a">ORANGE</button>
     <button class="color-option" type="button" data-color="red" aria-pressed="false" style="--option-accent:#ff3b48">RED</button>
     <button class="color-option" type="button" data-color="white" aria-pressed="false" style="--option-accent:#ffffff">WHITE</button>
   </div>
   <div class="matrix-status">
     MATRIX STATUS: <strong id="matrixStatus">ACTIVE</strong>
     &nbsp;//&nbsp;
-    GLOBAL THEME: <strong id="matrixColorName">MUTED SAGE</strong>
+    GLOBAL THEME: <strong id="matrixColorName">HACKER MATRIX</strong>
   </div>
 </section>
 
@@ -760,6 +793,7 @@ async function copyText(text){
 
 /* GLOBAL THEME ENGINE */
 const themes={
+  matrix:{name:"HACKER MATRIX",main:"#00ff88",secondary:"#00c468",rgb:"0,255,136",orange:"#f7931a",head:"#e6fff3"},
   green:{name:"MUTED SAGE",main:"#a5b9ad",secondary:"#789487",rgb:"165,185,173",orange:"#d6a56c",head:"#e5eee8"},
   cyan:{name:"CYBER CYAN",main:"#00d9ff",secondary:"#009fce",rgb:"0,217,255",orange:"#f7931a",head:"#ffffff"},
   blue:{name:"ELECTRIC BLUE",main:"#367cff",secondary:"#174dc1",rgb:"54,124,255",orange:"#ffb84d",head:"#e6f0ff"},
@@ -769,7 +803,7 @@ const themes={
   white:{name:"PURE WHITE",main:"#ffffff",secondary:"#aeb9b5",rgb:"255,255,255",orange:"#f7931a",head:"#ffffff"}
 };
 
-let matrixColor="green";
+let matrixColor="matrix";
 
 function selectMatrixColor(color){
   const theme=themes[color];
@@ -779,7 +813,8 @@ function selectMatrixColor(color){
   root.style.setProperty("--g",theme.main);
   root.style.setProperty("--g2",theme.secondary);
   root.style.setProperty("--accent-rgb",theme.rgb);
-  root.style.setProperty("--line","rgba("+theme.rgb+",.25)");
+  root.style.setProperty("--line","rgba("+theme.rgb+",.30)");
+  root.style.setProperty("--o",theme.orange);
   root.style.setProperty("--panel","rgba(5,8,10,.97)");
   $("matrixColorName").textContent=theme.name;
 
@@ -789,7 +824,7 @@ function selectMatrixColor(color){
     button.setAttribute("aria-pressed",String(active));
   });
 
-  try{localStorage.setItem("mfb_theme",color)}catch(e){}
+  try{localStorage.setItem("mfb_theme_v4",color)}catch(e){}
   notify("GLOBAL THEME: "+theme.name);
 }
 
@@ -801,8 +836,9 @@ function selectMatrixColorSilent(color){
   root.style.setProperty("--g",theme.main);
   root.style.setProperty("--g2",theme.secondary);
   root.style.setProperty("--accent-rgb",theme.rgb);
-  root.style.setProperty("--line","rgba("+theme.rgb+",.25)");
-  root.style.setProperty("--panel","rgba(5,8,10,.97)");
+  root.style.setProperty("--line","rgba("+theme.rgb+",.30)");
+  root.style.setProperty("--o",theme.orange);
+  root.style.setProperty("--panel","rgba(4,10,8,.93)");
   $("matrixColorName").textContent=theme.name;
   document.querySelectorAll(".color-option").forEach(button=>{
     const active=button.dataset.color===color;
@@ -812,7 +848,7 @@ function selectMatrixColorSilent(color){
 }
 
 try{
-  const savedTheme=localStorage.getItem("mfb_theme");
+  const savedTheme=localStorage.getItem("mfb_theme_v4");
   if(savedTheme&&themes[savedTheme])selectMatrixColorSilent(savedTheme);
 }catch(e){}
 
@@ -944,6 +980,7 @@ document.addEventListener("visibilitychange",()=>{
   if(!document.hidden){
     if(matrixStarted&&matrixEnabled)restartMatrix();
     if(!prefersReducedMotion&&!starFrame)starFrame=requestAnimationFrame(drawStars);
+    if(audioOn&&analyser&&!vizFrame)vizFrame=requestAnimationFrame(updateViz);
   }
 });
 
@@ -1305,8 +1342,22 @@ function updateClock(){
   $("clock").textContent=time+" WIB";
   $("localClock").textContent="SYSTEM TIME "+time+" WIB";
 }
+const GENESIS_MS=Date.UTC(2009,0,3,18,15,5);
+function updateUptime(){
+  const el=$("uptimeVal");
+  if(!el)return;
+  let diff=Math.max(0,Math.floor((Date.now()-GENESIS_MS)/1000));
+  const years=Math.floor(diff/(365.2425*86400));
+  diff-=Math.floor(years*365.2425*86400);
+  const days=Math.floor(diff/86400);diff%=86400;
+  const hrs=String(Math.floor(diff/3600)).padStart(2,"0");diff%=3600;
+  const mins=String(Math.floor(diff/60)).padStart(2,"0");
+  const secs=String(diff%60).padStart(2,"0");
+  el.textContent=years+"Y "+days+"D "+hrs+":"+mins+":"+secs;
+}
 updateClock();
-setInterval(updateClock,1000);
+updateUptime();
+setInterval(()=>{updateClock();updateUptime()},1000);
 
 /* MODALS */
 const genesisModal=$("genesisModal"),consoleModal=$("consoleModal"),secretModal=$("secretModal");
@@ -1315,7 +1366,14 @@ function closeModal(modal){
   modal.classList.remove("open");
   if(!document.querySelector(".modal.open"))document.body.style.overflow="";
 }
-function openGenesis(){openModal(genesisModal);systemSound()}
+function triggerShockwave(){
+  const sw=$("shockwave");
+  if(!sw)return;
+  sw.classList.remove("pulse");
+  void sw.offsetWidth;
+  sw.classList.add("pulse");
+}
+function openGenesis(){triggerShockwave();openModal(genesisModal);systemSound()}
 
 $("genesisButton").addEventListener("click",openGenesis);
 $("genesisButton").addEventListener("keydown",event=>{
@@ -1331,13 +1389,50 @@ document.querySelectorAll("[data-close]").forEach(button=>{
 });
 
 /* AUDIO ENGINE — NINE BRAND-NEW LOUD MULTI-GENRE TRACKS WITH PERCUSSION */
-let audioCtx=null,masterGain=null,noiseBuffer=null,musicTimer=null,musicStep=0;
-let volumeLevel=.90,currentStyle="retrowave";
+let audioCtx=null,masterGain=null,analyser=null,vizData=null,vizFrame=null,noiseBuffer=null,musicTimer=null,musicStep=0;
+let volumeLevel=1.0,currentStyle="symphony";
 
 const volumeSlider=$("volume"),volumeValue=$("volumeValue");
 const soundButton=$("sound"),musicStyle=$("musicStyle"),audioStatus=$("audioStatus");
 
 const musicModes={
+  symphony:{
+    name:"GENESIS SYMPHONY",tempo:158,isSymphony:true,
+    // 64-step evolving 4-section instrumental score (Awakening -> Ascension -> Sovereignty -> Resolution)
+    melody:[
+      // A: Awakening (Am - F - C - G)
+      329.63,0,392.00,0,440.00,0,523.25,493.88, 392.00,0,329.63,0,293.66,0,329.63,0,
+      // B: Ascension (F - G - Em - Am)
+      349.23,0,440.00,523.25,587.33,0,523.25,440.00, 392.00,0,493.88,587.33,659.25,0,587.33,523.25,
+      // C: Sovereignty (Heroic soaring motif)
+      659.25,0,783.99,0,880.00,783.99,659.25,587.33, 523.25,0,659.25,0,783.99,659.25,587.33,493.88,
+      // D: Resolution (Lyrical descent back to tonic)
+      587.33,0,523.25,493.88,440.00,0,392.00,349.23, 329.63,0,293.66,329.63,440.00,0,0,0
+    ],
+    arp:[
+      // Shimmering harp/piano arpeggios evolving each bar
+      220.00,261.63,329.63,440.00, 174.61,220.00,261.63,349.23,
+      130.81,196.00,261.63,329.63, 196.00,246.94,293.66,392.00,
+      174.61,220.00,349.23,440.00, 196.00,246.94,392.00,493.88,
+      164.81,196.00,246.94,329.63, 220.00,261.63,329.63,440.00
+    ],
+    bass:[
+      110.00,0,110.00,0, 87.31,0,87.31,0,  65.41,0,65.41,0,  98.00,0,98.00,0,
+      87.31,0,87.31,98.00, 98.00,0,98.00,110.00, 82.41,0,82.41,0, 110.00,0,98.00,82.41,
+      87.31,87.31,0,87.31, 98.00,98.00,0,98.00, 110.00,110.00,0,130.81, 146.83,0,130.81,98.00,
+      87.31,0,98.00,0, 110.00,0,82.41,0, 73.42,0,98.00,0, 110.00,0,0,0
+    ],
+    chords:[
+      [220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23],
+      [130.81,196.00,261.63,329.63],[196.00,246.94,293.66,392.00],
+      [174.61,220.00,261.63,440.00],[196.00,246.94,392.00,493.88],
+      [164.81,196.00,246.94,329.63],[220.00,261.63,329.63,493.88]
+    ],
+    kick:[1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0],
+    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
+    hat:[1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0],
+    leadVol:.24,bassVol:.34,padVol:.11,drumVol:.34
+  },
   acid:{
     name:"ACID HOUSE",tempo:121,leadWave:"sawtooth",bassWave:"sawtooth",
     leadQ:6.5,leadCutoff:1600,bassQ:9,bassCutoff:900,
@@ -1458,10 +1553,17 @@ function initAudio(){
   compressor.release.value=.16;
 
   masterGain=audioCtx.createGain();
-  // Loud, energetic master gain protected from clipping by the compressor
-  masterGain.gain.value=volumeLevel*1.8;
+  // Loud, crystal-clear mastering (audible even at low device volume) with limiter protection
+  masterGain.gain.value=volumeLevel*2.4;
+
+  analyser=audioCtx.createAnalyser();
+  analyser.fftSize=64;
+  analyser.smoothingTimeConstant=0.78;
+  vizData=new Uint8Array(analyser.frequencyBinCount);
+
   masterGain.connect(compressor);
-  compressor.connect(audioCtx.destination);
+  compressor.connect(analyser);
+  analyser.connect(audioCtx.destination);
 
   // Reusable white-noise buffer for crisp snares & hi-hats
   const bufferSize=audioCtx.sampleRate*0.35;
@@ -1473,9 +1575,9 @@ function initAudio(){
 function setVolume(value){
   volumeLevel=Number(value)/100;
   volumeValue.textContent=value+"%";
-  try{localStorage.setItem("mfb_volume",String(value))}catch(e){}
+  try{localStorage.setItem("mfb_volume_v4",String(value))}catch(e){}
   if(masterGain&&audioCtx){
-    masterGain.gain.setTargetAtTime(volumeLevel*1.8,audioCtx.currentTime,.05);
+    masterGain.gain.setTargetAtTime(volumeLevel*2.4,audioCtx.currentTime,.05);
   }
 }
 
@@ -1566,9 +1668,80 @@ function playPad(config){
   });
 }
 
+function playPiano(freq,dur,vol){
+  if(!audioOn||!audioCtx||!masterGain||!freq)return;
+  // Warm dual-oscillator keys/piano voice (fundamental + gentle octave shimmer)
+  playNote(freq,dur*1.6,"triangle",vol,2900,0.9);
+  playNote(freq*2,dur*0.9,"sine",vol*0.28,3600,0.6);
+}
+
+function playStringPad(chord,dur,vol){
+  if(!audioOn||!audioCtx||!masterGain)return;
+  chord.forEach((f,idx)=>{
+    const detune=idx%2===0?1.003:0.997;
+    playNote(f*detune,dur,"sawtooth",vol*0.42,1150,0.7);
+    playNote(f,dur*1.1,"triangle",vol*0.55,1400,0.6);
+  });
+}
+
+function updateViz(){
+  if(!audioOn||!analyser||document.hidden){vizFrame=null;return}
+  analyser.getByteFrequencyData(vizData);
+  const bars=document.querySelectorAll("#vizBars .viz-bar");
+  for(let i=0;i<bars.length;i++){
+    const v=vizData[i%vizData.length]/255;
+    bars[i].style.height=Math.max(4,Math.round(v*28))+"px";
+  }
+  vizFrame=requestAnimationFrame(updateViz);
+}
+
+function resetViz(){
+  if(vizFrame)cancelAnimationFrame(vizFrame);
+  vizFrame=null;
+  document.querySelectorAll("#vizBars .viz-bar").forEach(b=>b.style.height="4px");
+}
+
 function musicTick(){
   if(!audioOn||!audioCtx)return;
   const config=musicModes[currentStyle];
+
+  if(config.isSymphony){
+    const s=musicStep%64;
+    const bar=Math.floor(s/8);
+    const beat=s%16;
+    const dur=(config.tempo/1000)*1.3;
+
+    // 1. Expressive main melody (piano + bright singing lead in heroic section C)
+    const lead=config.melody[s];
+    if(lead){
+      playPiano(lead,dur*1.35,config.leadVol);
+      if(s>=32&&s<48)playNote(lead*0.5,dur*1.1,"sawtooth",config.leadVol*0.45,1900,1.2);
+    }
+
+    // 2. Flowing harp/arpeggio counter-layer
+    const arp=config.arp[s%config.arp.length];
+    if(arp&&s%2===0)playNote(arp,dur*0.85,"sine",0.13,3400,0.6);
+
+    // 3. Deep warm sub-bass + melodic bassline
+    const bass=config.bass[s];
+    if(bass)playNote(bass,dur*1.8,"triangle",config.bassVol,680,1.1);
+
+    // 4. Lush evolving string pad on each chord change (every 8 steps)
+    if(s%8===0){
+      const chord=config.chords[bar%config.chords.length];
+      playStringPad(chord,(config.tempo/1000)*8.2,config.padVol);
+    }
+
+    // 5. Dynamic arrangement: gentle intro in A, full groove in B & C, calm outro in D
+    const intensity=s<16?0.55:(s<48?1.0:0.65);
+    if(config.kick[beat])playKick(config.drumVol*intensity);
+    if(config.snare[beat]&&s>=16)playSnare(config.drumVol*0.62*intensity);
+    if(config.hat[beat])playHat(config.drumVol*0.30*intensity);
+
+    musicStep++;
+    return;
+  }
+
   const step=musicStep%16;
   const dur=(config.tempo/1000)*1.35;
 
@@ -1591,16 +1764,18 @@ function startMusic(){
   musicStep=0;
   musicTick();
   musicTimer=setInterval(musicTick,musicModes[currentStyle].tempo);
+  if(!vizFrame)vizFrame=requestAnimationFrame(updateViz);
 }
 
 function stopMusic(){
   if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+  resetViz();
 }
 
 function changeMusicStyle(style){
   if(!musicModes[style])return;
   currentStyle=style;
-  try{localStorage.setItem("mfb_audio_style",style)}catch(e){}
+  try{localStorage.setItem("mfb_audio_style_v4",style)}catch(e){}
   if(audioOn){
     stopMusic();musicStep=0;startMusic();systemSound();
     updateAudioStatus("ACTIVE // "+musicModes[style].name);
@@ -1738,7 +1913,7 @@ function executeCommand(){
 
   switch(cmd){
     case "help":
-      output="ARCHIVE COMMANDS:\nnext, prev, random, copy, genesis, music, stop, status, secret, matrix, clear, about\n\nECOSYSTEM LINKS (VERIFIED PRIORITY):\n1. bitcoin  - Command Center (36 panel live)\n2. terminal - Mainnet Explorer & Halving Radar\n3. simulasi - Visual Cyber Lab (12 modul sandbox)\n4. data     - Bitcoin Observatory (1-3 thn historis)\n5. lab      - Whale Watch, Mining & Lightning\n6. blog     - Literasi Dasar & Kamus Bitcoin\n7. game     - Matrix Survival Game\n\nTHEME:\ntheme <green|cyan|blue|purple|orange|red|white>";
+      output="ARCHIVE COMMANDS:\nnext, prev, random, copy, genesis, music, stop, status, secret, matrix, clear, about\n\nECOSYSTEM LINKS (VERIFIED PRIORITY):\n1. bitcoin  - Command Center (36 panel live)\n2. terminal - Mainnet Explorer & Halving Radar\n3. simulasi - Visual Cyber Lab (12 modul sandbox)\n4. data     - Bitcoin Observatory (1-3 thn historis)\n5. lab      - Whale Watch, Mining & Lightning\n6. blog     - Literasi Dasar & Kamus Bitcoin\n7. game     - Matrix Survival Game\n\nTHEME:\ntheme <matrix|orange|green|cyan|blue|purple|red|white>";
       break;
     case "next":nextMessage();output="Loading next archive record...";break;
     case "prev":previousMessage();output="Loading previous archive record...";break;
@@ -1762,7 +1937,7 @@ function executeCommand(){
     case "matrix":toggleMatrix();output="Matrix visual state changed.";break;
     case "about":
       output="MASFERDBITCOIN GENESIS COMMAND CENTER\nIndependent Bitcoin knowledge interface.\nEcosystem modules: 7 (Bitcoin Hub, Terminal, Simulasi, Data, Lab, Blog, Game)\nArchive records: "+messages.length+
-      "\nAudio environments: 9\nGlobal themes: 7\nNetwork connection: none\nPrinciple: DON'T TRUST. VERIFY.";break;
+      "\nAudio environments: 10 (incl. 64-step Genesis Symphony)\nGlobal themes: 8 (Default: Hacker Matrix)\nNetwork connection: none\nPrinciple: DON'T TRUST. VERIFY.";break;
     case "clear":consoleOutput.textContent="CONSOLE CLEARED.";commandInput.value="";return;
     default:output="UNKNOWN COMMAND: "+(cmd||"(empty)")+"\nType help to see available commands.";
   }
@@ -1822,9 +1997,9 @@ document.addEventListener("keydown",event=>{
 /* INITIAL STATE */
 consoleOutput.textContent='GENESIS TERMINAL READY.\nType "help" to view available commands.';
 try{
-  const savedVol=localStorage.getItem("mfb_volume");
+  const savedVol=localStorage.getItem("mfb_volume_v4");
   if(savedVol!==null){volumeSlider.value=savedVol}
-  const savedStyle=localStorage.getItem("mfb_audio_style");
+  const savedStyle=localStorage.getItem("mfb_audio_style_v4");
   if(savedStyle&&musicModes[savedStyle]){currentStyle=savedStyle;musicStyle.value=savedStyle}
 }catch(e){}
 setVolume(volumeSlider.value);
