@@ -10,10 +10,11 @@
 
 <style>
 :root{
-  --g:#a5b9ad;--g2:#789487;--o:#d6a56c;--dim:#a0ada5;
-  --bg:#000;--panel:rgba(5,8,10,.97);
-  --line:rgba(165,185,173,.24);--accent-rgb:165,185,173;
-  --mono:Consolas,"Courier New",monospace;
+  --g:#a5b9ad;--g2:#789487;--o:#e0b174;--dim:#b8c7be;
+  --bg:#000;--panel:rgba(6,10,12,.92);
+  --line:rgba(165,185,173,.28);--accent-rgb:165,185,173;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --safe:env(safe-area-inset-bottom,0px)
 }
 *{box-sizing:border-box}
@@ -29,28 +30,32 @@ button{touch-action:manipulation}
 ::selection{background:var(--g);color:#00180b}
 
 #matrix,#stars{
-  position:fixed;inset:0;width:100%;height:100%;pointer-events:none
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;
+  contain:strict;transform:translateZ(0)
 }
 #matrix{z-index:0;opacity:1}
-#stars{z-index:0;opacity:.20}
+#stars{z-index:0;opacity:.22}
 .vignette,.scanlines{position:fixed;inset:0;pointer-events:none}
-.vignette{z-index:1;background:radial-gradient(ellipse at center,transparent 5%,rgba(0,0,0,.70) 100%)}
+.vignette{z-index:1;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.34) 100%)}
 .scanlines{
-  z-index:8;opacity:.07;
+  z-index:8;opacity:.045;
   background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.35) 4px 5px)
 }
 .story{
   position:relative;z-index:2;width:100%;min-height:100svh;
   display:flex;justify-content:center;align-items:center;padding:30px 18px 48px
 }
-.content{width:100%;max-width:790px;margin:auto;text-align:center;position:relative}
+.content{width:100%;max-width:860px;margin:auto;text-align:center;position:relative}
+
 
 /* TOP BAR */
 .top{
   display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:11px 14px;border:1px solid var(--line);
-  background:rgba(2,5,5,.94);border-radius:9px;color:var(--dim);
-  font-size:11px;letter-spacing:1.2px;text-align:left
+  padding:12px 16px;border:1px solid var(--line);
+  background:rgba(4,8,10,.78);
+  border-radius:12px;color:var(--dim);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 28px rgba(0,0,0,.45);
+  font-size:11.5px;letter-spacing:1.3px;text-align:left
 }
 .top-right{display:flex;align-items:center;gap:12px}
 .live{color:var(--g);white-space:nowrap}
@@ -112,98 +117,107 @@ button{touch-action:manipulation}
   color:var(--o);font-size:clamp(22px,6vw,42px);font-weight:bold;
   letter-spacing:clamp(2px,1vw,6px);overflow-wrap:anywhere;min-height:1.3em
 }
-.sub{margin-top:9px;color:#b0c0b6;font-size:11px;letter-spacing:clamp(2px,.8vw,4px)}
-.hero-caption{margin-top:13px;color:#9eafa4;font-size:10px;letter-spacing:2px}
+.sub{margin-top:10px;color:#d6e3db;font-size:12px;font-weight:500;letter-spacing:clamp(2px,.75vw,4px)}
+.hero-caption{margin-top:10px;color:#b3c4ba;font-size:10.5px;letter-spacing:2px}
 .rule{
   width:85%;height:1px;margin:23px auto;
   background:linear-gradient(90deg,transparent,var(--g),var(--o),var(--g),transparent)
 }
 
-/* ECOSYSTEM NAVIGATION — PRIORITY HIERARCHY (2 / 3 / 2) */
+/* ECOSYSTEM NAVIGATION — PREMIUM PRIORITY HIERARCHY (2 / 3 / 2) */
 .ecosystem-head{
   display:flex;justify-content:space-between;align-items:center;
-  max-width:760px;margin:0 auto 12px;padding:0 2px;
-  color:var(--dim);font-size:9px;letter-spacing:1.8px;text-transform:uppercase
+  max-width:840px;margin:0 auto 14px;padding:0 4px;
+  color:var(--dim);font-size:10px;letter-spacing:1.8px;text-transform:uppercase
 }
-.ecosystem-head span:first-child{color:var(--g)}
+.ecosystem-head span:first-child{color:var(--g);font-weight:600}
 .navigation{
-  width:100%;max-width:760px;margin:0 auto 28px;
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px
+  width:100%;max-width:840px;margin:0 auto 30px;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px
 }
 .nav-button{
   --accent:var(--g);--accent-rgb:165,185,173;
   position:relative;isolation:isolate;grid-column:span 2;
-  min-width:0;min-height:92px;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  gap:5px;padding:14px 10px;overflow:hidden;border-radius:11px;
-  border:1px solid rgba(var(--accent-rgb),.44);
-  background:linear-gradient(145deg,rgba(var(--accent-rgb),.085),transparent 65%),rgba(2,5,5,.97);
-  color:var(--accent);text-decoration:none;
-  box-shadow:0 6px 18px rgba(0,0,0,.35);
-  transition:border-color .25s,box-shadow .25s,background .25s,transform .25s;
-  animation:hubReveal .7s both
+  min-width:0;min-height:118px;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  gap:8px;padding:16px 15px 14px;overflow:hidden;border-radius:14px;
+  border:1px solid rgba(var(--accent-rgb),.36);
+  background:
+    radial-gradient(circle at 95% 0%,rgba(var(--accent-rgb),.12),transparent 58%),
+    linear-gradient(155deg,rgba(10,16,19,.80),rgba(3,6,8,.86));
+  
+  color:var(--accent);text-decoration:none;text-align:left;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.42);
+  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease,transform .25s ease;
+  animation:hubReveal .65s both
 }
 .nav-button.nav-featured{
-  grid-column:span 3;min-height:112px;padding:18px 16px;
-  align-items:flex-start;text-align:left;
-  border-color:rgba(var(--accent-rgb),.62);
+  grid-column:span 3;min-height:148px;padding:20px 20px 18px;
+  border-color:rgba(var(--accent-rgb),.58);
   background:
-    radial-gradient(circle at 92% 18%,rgba(var(--accent-rgb),.16),transparent 52%),
-    linear-gradient(145deg,rgba(var(--accent-rgb),.11),rgba(2,5,5,.98) 68%);
-  box-shadow:0 8px 26px rgba(0,0,0,.44),0 0 18px rgba(var(--accent-rgb),.07)
+    radial-gradient(circle at 92% 12%,rgba(var(--accent-rgb),.22),transparent 56%),
+    linear-gradient(150deg,rgba(var(--accent-rgb),.14),rgba(4,8,10,.84) 64%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(var(--accent-rgb),.08)
 }
-.nav-button.nav-featured .nav-title{font-size:clamp(13px,1.5vw,16px);letter-spacing:1.2px;text-align:left}
-.nav-button.nav-featured small{font-size:10px;letter-spacing:.6px;text-align:left;line-height:1.5;max-width:30ch}
-.nav-button.nav-featured .nav-access{margin-top:4px;font-size:9px;letter-spacing:1.1px}
-.nav-button.nav-secondary{grid-column:span 3;min-height:84px;padding:12px 14px}
+.nav-button.nav-secondary{grid-column:span 3;min-height:106px;padding:15px 18px 14px}
+.nav-top-row{
+  position:relative;z-index:2;width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:8px
+}
 .nav-rank{
-  position:absolute;top:7px;left:8px;z-index:2;
-  color:rgba(var(--accent-rgb),.68);font-size:8px;letter-spacing:1px;font-weight:bold
+  color:rgba(var(--accent-rgb),.92);font-size:9.5px;letter-spacing:1.1px;font-weight:700
 }
-.nav-button.nav-featured .nav-rank{top:10px;left:14px;font-size:9px;color:var(--accent)}
-.nav-button.nav-featured .nav-title{margin-top:12px}
-.nav-button:nth-child(2){animation-delay:.07s}
-.nav-button:nth-child(3){animation-delay:.14s}
-.nav-button:nth-child(4){animation-delay:.21s}
-.nav-button:nth-child(5){animation-delay:.28s}
-.nav-button:nth-child(6){animation-delay:.35s}
-.nav-button:nth-child(7){animation-delay:.42s}
+.nav-button.nav-featured .nav-rank{font-size:10px;letter-spacing:1.3px;color:var(--accent)}
+.nav-badge{
+  padding:3px 7px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:999px;
+  background:rgba(var(--accent-rgb),.16);color:#f4fbf7;
+  font-size:8px;font-weight:700;letter-spacing:.9px;white-space:nowrap
+}
+.nav-button.nav-featured .nav-badge{font-size:8.5px;padding:3px 8px}
+.nav-body{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px;width:100%}
+.nav-title{
+  font-size:clamp(12px,1.2vw,14px);font-weight:700;letter-spacing:.7px;
+  line-height:1.3;color:#f3f8f5;text-align:left
+}
+.nav-button.nav-featured .nav-title{
+  font-size:clamp(16px,1.8vw,20px);letter-spacing:1px;color:#ffffff
+}
+.nav-button small{
+  font-family:var(--sans);color:#c4d2ca;font-size:11.5px;font-weight:400;
+  letter-spacing:.1px;line-height:1.45;text-align:left
+}
+.nav-button.nav-featured small{font-size:12.5px;color:#d6e2db;max-width:40ch}
+.nav-access{
+  position:relative;z-index:2;margin-top:2px;
+  font-size:9.5px;font-weight:600;letter-spacing:1px;color:var(--accent)
+}
 .nav-button:before{
   content:"";position:absolute;z-index:0;top:-50%;left:-75%;width:42%;height:200%;
-  pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),rgba(255,255,255,.16),transparent);
-  transform:skewX(-22deg) translateX(-180%);animation:buttonShine 7s ease-in-out infinite
+  pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),rgba(255,255,255,.18),transparent);
+  transform:skewX(-22deg) translateX(-180%);transition:transform .65s ease,opacity .25s ease
 }
-.nav-button:nth-child(2):before{animation-delay:.9s}
-.nav-button:nth-child(3):before{animation-delay:1.8s}
-.nav-button:nth-child(4):before{animation-delay:2.7s}
-.nav-button:nth-child(5):before{animation-delay:3.6s}
-.nav-button:nth-child(6):before{animation-delay:4.5s}
-.nav-button:nth-child(7):before{animation-delay:5.4s}
-.nav-title,.nav-button small,.nav-access{position:relative;z-index:1}
-.nav-title{font-size:clamp(10px,1.05vw,12px);font-weight:bold;letter-spacing:.6px;line-height:1.45;text-align:center}
-.nav-button small{color:var(--dim);font-size:9px;letter-spacing:.35px;text-align:center;line-height:1.4}
-.nav-access{font-size:8px;letter-spacing:.75px;color:var(--accent);opacity:.95}
+.nav-button:hover:before{opacity:1;transform:skewX(-22deg) translateX(460%)}
+.nav-button:nth-child(2){animation-delay:.06s}
+.nav-button:nth-child(3){animation-delay:.12s}
+.nav-button:nth-child(4){animation-delay:.18s}
+.nav-button:nth-child(5){animation-delay:.24s}
+.nav-button:nth-child(6){animation-delay:.30s}
+.nav-button:nth-child(7){animation-delay:.36s}
 .nav-button:hover{
-  border-color:var(--accent);
-  box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(var(--accent-rgb),.18);
-  background:linear-gradient(145deg,rgba(var(--accent-rgb),.14),transparent 72%),rgba(2,5,5,.97)
+  border-color:var(--accent);transform:translateY(-3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 36px rgba(0,0,0,.55),0 0 24px rgba(var(--accent-rgb),.22)
 }
-.nav-button:active{scale:.97}
+.nav-button:active{transform:translateY(0) scale(.985)}
 .nav-button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+
 .nav-bitcoin{--accent:#f7931a;--accent-rgb:247,147,26}
-.nav-simulasi{--accent:#5eead4;--accent-rgb:94,234,212}
-.nav-data{--accent:#9ac5ce;--accent-rgb:154,197,206}
-.nav-lab{--accent:#d6a56c;--accent-rgb:214,165,108}
-.nav-terminal{--accent:var(--g);--accent-rgb:165,185,173}
-.nav-blog{--accent:var(--o);--accent-rgb:214,165,108}
-.nav-game{--accent:#b6c99a;--accent-rgb:182,201,154}
-.nav-badge{
-  position:absolute;z-index:2;top:7px;right:8px;padding:2px 6px;
-  border:1px solid rgba(var(--accent-rgb),.55);border-radius:4px;
-  background:rgba(var(--accent-rgb),.14);color:var(--accent);
-  font-size:7px;font-weight:bold;letter-spacing:.8px
-}
-.nav-button.nav-featured .nav-badge{top:10px;right:12px;font-size:8px;padding:2px 7px}
+.nav-terminal{--accent:#5eead4;--accent-rgb:94,234,212}
+.nav-simulasi{--accent:#8b9cff;--accent-rgb:139,156,255}
+.nav-data{--accent:#7dd3fc;--accent-rgb:125,211,252}
+.nav-lab{--accent:#e5b27a;--accent-rgb:229,178,122}
+.nav-blog{--accent:#a5c7b4;--accent-rgb:165,199,180}
+.nav-game{--accent:#c4d89b;--accent-rgb:196,216,155}
 
 /* ARCHIVE CATEGORY FILTERS */
 .archive-filters{
@@ -257,8 +271,8 @@ button{touch-action:manipulation}
 .matrix-status strong{color:var(--g)}
 
 /* TERMINAL */
-.terminal-box{padding:13px 15px;border:1px solid var(--line);border-radius:9px;background:rgba(1,3,4,.96);text-align:left}
-.terminal{color:#b1c6b8;font-size:12px;line-height:1.8;overflow-wrap:anywhere;min-height:18px}
+.terminal-box{padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(4,8,10,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);text-align:left}
+.terminal{color:#cbe0d3;font-size:12.5px;line-height:1.8;overflow-wrap:anywhere;min-height:18px}
 .terminal b{color:var(--o);font-weight:normal}
 .cursor{display:inline-block;width:6px;height:13px;margin-left:4px;vertical-align:middle;background:var(--g);animation:blink 1s infinite}
 .scan{width:100%;max-width:400px;height:2px;margin:17px auto 22px;overflow:hidden;background:#102019}
@@ -266,10 +280,11 @@ button{touch-action:manipulation}
 
 /* ARCHIVE */
 .archive-panel{
-  position:relative;padding:22px clamp(13px,4vw,28px);
-  border:1px solid var(--line);border-radius:13px;
-  background:linear-gradient(145deg,rgba(5,11,9,.98),rgba(1,3,4,.99));
-  box-shadow:0 10px 35px rgba(0,0,0,.4);overflow:hidden
+  position:relative;padding:26px clamp(15px,4vw,32px);
+  border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(155deg,rgba(7,12,11,.82),rgba(3,6,8,.88));
+  
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 16px 42px rgba(0,0,0,.5);overflow:hidden
 }
 .archive-panel:before{
   content:"ARCHIVE ACCESS";position:absolute;top:0;left:50%;
@@ -278,9 +293,9 @@ button{touch-action:manipulation}
   font-size:9px;letter-spacing:2px
 }
 .quote-label{margin:13px 0 16px;color:var(--o);font-size:11px;letter-spacing:1.5px;line-height:1.7}
-.quote{min-height:5.3em;color:#e1eee6;font-size:clamp(16px,4.1vw,25px);line-height:1.65;font-weight:bold;overflow-wrap:break-word}
-.author{margin-top:18px;color:var(--o);font-size:12px;letter-spacing:2px}
-.quote-date{margin-top:9px;color:#b0beb5;font-size:10px;letter-spacing:1px;line-height:1.7}
+.quote{font-family:var(--sans);min-height:4.6em;color:#f3f9f5;font-size:clamp(17px,3.2vw,24px);line-height:1.6;font-weight:600;letter-spacing:-.01em;overflow-wrap:break-word}
+.author{margin-top:18px;color:var(--o);font-size:12px;font-weight:700;letter-spacing:2px}
+.quote-date{margin-top:9px;color:#c2d1c8;font-size:11px;letter-spacing:.9px;line-height:1.7}
 .archive-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 20px;margin-top:20px;color:#b0beb5;font-size:10px;letter-spacing:1px}
 .archive-meta span:before{content:"◆";color:var(--g);font-size:8px;margin-right:6px}
 .progress{height:3px;max-width:380px;margin:17px auto 0;border-radius:10px;overflow:hidden;background:#102019}
@@ -374,25 +389,25 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
 
 /* RESPONSIVE */
 @media(min-width:900px){
-  .content{max-width:790px}.hero{padding-top:27px}
-  .archive-panel{padding-top:25px;padding-bottom:25px}
-  .story{padding-top:35px;padding-bottom:55px}.navigation{gap:11px}
+  .content{max-width:860px}.hero{padding-top:26px}
+  .archive-panel{padding-top:28px;padding-bottom:28px}
+  .story{padding-top:34px;padding-bottom:56px}.navigation{gap:13px}
 }
 @media(max-width:650px){
   .story{align-items:flex-start;padding:15px 13px calc(85px + var(--safe))}
   .content{max-width:500px}.top{padding:9px 10px;font-size:10px}
   .system-tag{display:none}.hero{padding-top:14px}.emblem-wrap{height:150px}
   .rule{margin:18px auto}
-  .ecosystem-head{font-size:8px;letter-spacing:1.2px;margin-bottom:9px}
-  .navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
-  .nav-button,.nav-button.nav-secondary{grid-column:span 1;min-height:82px;border-radius:10px;padding:10px 8px}
-  .nav-button.nav-featured{grid-column:span 2;min-height:92px;padding:14px 13px}
-  .nav-button:last-child{grid-column:span 2;min-height:72px}
-  .nav-title{font-size:10px}.nav-button small{font-size:8px}.nav-access{font-size:8px}
-  .nav-button.nav-featured .nav-title{font-size:13px}
-  .nav-button.nav-featured small{font-size:9px}
-  .nav-badge{top:6px;right:6px;font-size:6.5px}
-  .filter-chip{font-size:8px;padding:4px 7px;min-height:24px}
+  .ecosystem-head{font-size:9px;letter-spacing:1.1px;margin-bottom:10px}
+  .navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:24px}
+  .nav-button,.nav-button.nav-secondary{grid-column:span 1;min-height:112px;border-radius:12px;padding:13px 11px 12px}
+  .nav-button.nav-featured{grid-column:span 2;min-height:126px;padding:16px 15px 14px}
+  .nav-button:last-child{grid-column:span 2;min-height:94px}
+  .nav-title{font-size:12px}.nav-button small{font-size:10.5px;line-height:1.4}.nav-access{font-size:9px}
+  .nav-button.nav-featured .nav-title{font-size:16px}
+  .nav-button.nav-featured small{font-size:11.5px}
+  .nav-rank{font-size:8.5px}.nav-badge{font-size:7px;padding:2px 6px}
+  .filter-chip{font-size:8.5px;padding:5px 8px;min-height:26px}
   .terminal-box{padding:11px}.terminal{font-size:11px}
   .archive-panel{padding:20px 13px}
   .quote{font-size:clamp(16px,4.4vw,21px);min-height:6em}
@@ -406,8 +421,8 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
 @media(max-width:370px){
   .story{padding-left:10px;padding-right:10px}
   .top{font-size:9px;letter-spacing:.6px}.live{font-size:9px}
-  .navigation{gap:7px}.nav-button{min-height:76px;padding:9px 6px}
-  .nav-title{font-size:9px}.nav-button small{font-size:7.5px}.nav-access{font-size:7px}
+  .navigation{gap:8px}.nav-button,.nav-button.nav-secondary{grid-column:span 2;min-height:96px;padding:12px 12px}
+  .nav-title{font-size:12px}.nav-button small{font-size:10.5px}.nav-access{font-size:9px}
   .quote{font-size:16px}.controls button{font-size:8px;padding:8px 7px}
   .clock{right:8px;bottom:calc(8px + var(--safe));font-size:9px}
   .color-option{font-size:8px}
@@ -470,52 +485,81 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
 <div class="rule"></div>
 
 <div class="ecosystem-head">
-  <span>◈ BITCOIN ECOSYSTEM // PRIORITY ACCESS</span>
+  <span>◈ BITCOIN ECOSYSTEM // VERIFIED PRIORITY</span>
   <span>07 MODULES</span>
 </div>
 <nav class="navigation" aria-label="Navigasi ekosistem Bitcoin">
 <a class="nav-button nav-featured nav-bitcoin" href="https://masferdbtc.github.io/bitcoin/" target="_blank" rel="noopener noreferrer">
-  <span class="nav-rank">#01 // CORE</span>
-  <span class="nav-badge">NEW</span>
-  <span class="nav-title">BITCOIN HUB</span>
-  <small>PANDUAN UTAMA & FONDASI BITCOIN</small>
-  <span class="nav-access">OPEN BITCOIN ↗</span>
+  <div class="nav-top-row">
+    <span class="nav-rank">#01 // FLAGSHIP</span>
+    <span class="nav-badge">V18.0 LIVE</span>
+  </div>
+  <div class="nav-body">
+    <span class="nav-title">BITCOIN HUB</span>
+    <small>Command center 36 panel: harga live, indikator teknikal, on-chain, PoW, CLI & ekspor data.</small>
+  </div>
+  <span class="nav-access">OPEN COMMAND CENTER ↗</span>
 </a>
-<a class="nav-button nav-featured nav-simulasi" href="https://masferdbtc.github.io/simulasi/" target="_blank" rel="noopener noreferrer">
-  <span class="nav-rank">#02 // INTERAKTIF</span>
-  <span class="nav-badge">NEW</span>
-  <span class="nav-title">SIMULASI BITCOIN</span>
-  <small>EKSPERIMEN & SIMULASI PROTOKOL</small>
+<a class="nav-button nav-featured nav-terminal" href="https://masferdbtc.github.io/terminal/" target="_blank" rel="noopener noreferrer">
+  <div class="nav-top-row">
+    <span class="nav-rank">#02 // MAINNET</span>
+    <span class="nav-badge">EXPLORER</span>
+  </div>
+  <div class="nav-body">
+    <span class="nav-title">BITCOIN TERMINAL</span>
+    <small>Block explorer mainnet live: lacak blok, TXID, alamat, halving radar & analitik mempool.</small>
+  </div>
+  <span class="nav-access">OPEN EXPLORER ↗</span>
+</a>
+<a class="nav-button nav-simulasi" href="https://masferdbtc.github.io/simulasi/" target="_blank" rel="noopener noreferrer">
+  <div class="nav-top-row">
+    <span class="nav-rank">#03</span>
+    <span class="nav-badge">SANDBOX</span>
+  </div>
+  <div class="nav-body">
+    <span class="nav-title">SIMULASI LAB</span>
+    <small>12 modul praktik lokal: Wallet, UTXO, Mempool, Mining & Blockchain.</small>
+  </div>
   <span class="nav-access">OPEN SIMULASI ↗</span>
 </a>
 <a class="nav-button nav-data" href="https://masferdbtc.github.io/data/" target="_blank" rel="noopener noreferrer">
-  <span class="nav-rank">#03</span>
-  <span class="nav-title">DATA INTELLIGENCE</span>
-  <small>BITCOIN DATA CENTER</small>
+  <div class="nav-top-row">
+    <span class="nav-rank">#04</span>
+  </div>
+  <div class="nav-body">
+    <span class="nav-title">DATA OBSERVATORY</span>
+    <small>Harga historis 1–3 tahun, hashrate, difficulty & kurva suplai.</small>
+  </div>
   <span class="nav-access">OPEN DATA ↗</span>
 </a>
 <a class="nav-button nav-lab" href="https://masferdbtc.github.io/lab/" target="_blank" rel="noopener noreferrer">
-  <span class="nav-rank">#04</span>
-  <span class="nav-title">BITCOIN LAB</span>
-  <small>PUSAT INTELIJEN</small>
+  <div class="nav-top-row">
+    <span class="nav-rank">#05</span>
+  </div>
+  <div class="nav-body">
+    <span class="nav-title">BITCOIN LAB</span>
+    <small>Whale watch ≥10 BTC, mining pools, Lightning & konverter.</small>
+  </div>
   <span class="nav-access">OPEN LAB ↗</span>
 </a>
-<a class="nav-button nav-terminal" href="https://masferdbtc.github.io/terminal/" target="_blank" rel="noopener noreferrer">
-  <span class="nav-rank">#05</span>
-  <span class="nav-title">BITCOIN TERMINAL</span>
-  <small>UNTUK MELACAK</small>
-  <span class="nav-access">OPEN TERMINAL ↗</span>
-</a>
 <a class="nav-button nav-secondary nav-blog" href="https://masferdbitcoin.blogspot.com/" target="_blank" rel="noopener noreferrer">
-  <span class="nav-rank">#06</span>
-  <span class="nav-title">BITCOIN BLOG</span>
-  <small>ARTIKEL & MEMAHAMI BITCOIN</small>
+  <div class="nav-top-row">
+    <span class="nav-rank">#06 // EDUKASI</span>
+  </div>
+  <div class="nav-body">
+    <span class="nav-title">BITCOIN BLOG</span>
+    <small>Literasi Bitcoin dari nol: panduan pemula, FAQ, kamus & arsip sejarah.</small>
+  </div>
   <span class="nav-access">OPEN BLOG ↗</span>
 </a>
 <a class="nav-button nav-secondary nav-game" href="https://masferdbtc.github.io/game/" target="_blank" rel="noopener noreferrer">
-  <span class="nav-rank">#07</span>
-  <span class="nav-title">MATRIX GAME</span>
-  <small>ENTER THE MATRIX</small>
+  <div class="nav-top-row">
+    <span class="nav-rank">#07 // HIBURAN</span>
+  </div>
+  <div class="nav-body">
+    <span class="nav-title">MATRIX GAME</span>
+    <small>Arcade survival bertema Matrix, upgrade kemampuan & 12 tema visual.</small>
+  </div>
   <span class="nav-access">PLAY GAME ↗</span>
 </a>
 </nav>
@@ -549,7 +593,7 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
     <span>BLOCK 000000</span><span>EST. 2009</span><span id="clock">00:00:00 WIB</span>
   </div>
   <div class="progress"><div class="progress-fill" id="progress"></div></div>
-  <div class="archive-count" id="archiveCount">ARCHIVE 01 / 48</div>
+  <div class="archive-count" id="archiveCount">ARCHIVE 01 / 47</div>
 </section>
 
 <div class="footer"><strong>DON'T TRUST. VERIFY.</strong></div>
@@ -583,15 +627,15 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   <div class="music-picker">
     <label for="musicStyle">SELECT AUDIO ENVIRONMENT</label>
     <select id="musicStyle">
-      <option value="cyberpunk">01 — DARK CYBERPUNK</option>
-      <option value="synthwave">02 — SYNTHWAVE</option>
-      <option value="ambient">03 — GENESIS AMBIENT</option>
-      <option value="industrial">04 — INDUSTRIAL MATRIX</option>
-      <option value="space">05 — DEEP SPACE</option>
-      <option value="lofi">06 — LO-FI AFTER HOURS</option>
-      <option value="orchestral">07 — ORCHESTRAL GENESIS</option>
-      <option value="glitch" selected>08 — GLITCH TECHNO</option>
-      <option value="jazz">09 — JAZZ NOIR</option>
+      <option value="acid">01 — ACID HOUSE</option>
+      <option value="dnb">02 — DRUM &amp; BASS</option>
+      <option value="retrowave" selected>03 — OUTRUN RETROWAVE</option>
+      <option value="chiptune">04 — 8-BIT CHIPTUNE</option>
+      <option value="trap">05 — CYBER TRAP</option>
+      <option value="dub">06 — DUB TECHNO</option>
+      <option value="bossa">07 — NEON BOSSA NOVA</option>
+      <option value="metal">08 — INDUSTRIAL METAL</option>
+      <option value="trance">09 — UPLIFTING TRANCE</option>
     </select>
   </div>
   <div class="volume-control">
@@ -777,120 +821,94 @@ document.querySelectorAll(".color-option").forEach(button=>{
 });
 
 
-/* MATRIX RAIN ENGINE — STARTS AFTER BOOT */
+/* MATRIX RAIN ENGINE — OPTIMIZED & VIVID */
 const canvas=$("matrix");
-const ctx=canvas.getContext("2d");
+const ctx=canvas.getContext("2d",{alpha:false});
 let matrixWidth=0,matrixHeight=0;
 
 let matrixDrops=[],matrixColumns=0;
-let matrixLastRows=[];
 let matrixFrame=null,matrixEnabled=true,matrixStarted=false;
-let matrixFont=15;
+let matrixFont=16;
 let lastMatrixFrame=0;
 
 const matrixChars="010110101101₿$#<>/{}[]();:=+-*";
 
 function resizeMatrix(){
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-
+  // Use DPR 1 for crisp, zero-stutter canvas fill-rate across all devices
   matrixWidth=window.innerWidth;
   matrixHeight=window.innerHeight;
-  matrixFont=matrixWidth<600?20:22;
+  matrixFont=matrixWidth<600?18:20;
 
-  canvas.width=Math.floor(matrixWidth*dpr);
-  canvas.height=Math.floor(matrixHeight*dpr);
+  canvas.width=matrixWidth;
+  canvas.height=matrixHeight;
   canvas.style.width=matrixWidth+"px";
   canvas.style.height=matrixHeight+"px";
 
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-
+  ctx.setTransform(1,0,0,1,0,0);
   matrixColumns=Math.ceil(matrixWidth/matrixFont);
 
-  matrixDrops=Array.from({length:matrixColumns},()=>0);
-  matrixLastRows=Array(matrixColumns).fill(-1);
+  const maxRows=Math.ceil(matrixHeight/matrixFont);
+  matrixDrops=Array.from({length:matrixColumns},()=>Math.random()*maxRows);
 
-  ctx.clearRect(0,0,matrixWidth,matrixHeight);
+  ctx.fillStyle="#000";
+  ctx.fillRect(0,0,matrixWidth,matrixHeight);
 }
 
 function drawMatrix(timestamp){
-  if(!matrixEnabled||!matrixStarted)return;
-
-  // Frame rate tetap sekitar 25 FPS.
-  if(timestamp-lastMatrixFrame<40){
-    matrixFrame=requestAnimationFrame(drawMatrix);
+  if(!matrixEnabled||!matrixStarted||document.hidden){
+    matrixFrame=null;
     return;
   }
 
+  // Smooth ~30 FPS cap (33ms) — fluid without taxing CPU/GPU
+  if(timestamp-lastMatrixFrame<33){
+    matrixFrame=requestAnimationFrame(drawMatrix);
+    return;
+  }
   lastMatrixFrame=timestamp;
 
   const theme=themes[matrixColor];
 
-  ctx.fillStyle="rgba(0,0,0,.13)";
+  // Lower fade alpha = richer, longer, more visible code rain trails
+  ctx.fillStyle="rgba(0,0,0,.085)";
   ctx.fillRect(0,0,matrixWidth,matrixHeight);
 
-  ctx.font="400 "+matrixFont+"px monospace";
+  ctx.font="600 "+matrixFont+"px monospace";
   ctx.textBaseline="top";
-  ctx.shadowBlur=0;
-  ctx.shadowColor="transparent";
 
   for(let i=0;i<matrixColumns;i++){
+    const x=i*matrixFont;
+    const y=Math.floor(matrixDrops[i])*matrixFont;
+    const character=matrixChars[Math.floor(Math.random()*matrixChars.length)];
+    const isHead=Math.random()>.90;
 
-    const row=Math.floor(matrixDrops[i]);
+    ctx.fillStyle=isHead?theme.head:theme.main;
+    ctx.fillText(character,x,y);
 
-    // Karakter baru hanya muncul saat memasuki baris berikutnya.
-    if(row!==matrixLastRows[i]){
-
-      const y=matrixDrops[i]*matrixFont;
-      const x=i*matrixFont;
-
-      const character=matrixChars[
-        Math.floor(Math.random()*matrixChars.length)
-      ];
-
-      const isHead=Math.random()>.975;
-
-      ctx.fillStyle=isHead?theme.head:theme.main;
-      ctx.globalAlpha=1;
-      ctx.fillText(character,x,y);
-
-      matrixLastRows[i]=row;
+    if(y>matrixHeight&&Math.random()>.975){
+      matrixDrops[i]=Math.random()*-10;
     }
-
-    // Reset tetesan setelah melewati layar.
-    if(matrixDrops[i]*matrixFont>matrixHeight&&Math.random()>.985){
-      matrixDrops[i]=Math.random()*-14;
-      matrixLastRows[i]=-1;
-    }
-
-    // Kecepatan tetap seperti versi sebelumnya.
-    matrixDrops[i]+=.90+Math.random()*.30;
+    matrixDrops[i]+=.55+Math.random()*.42;
   }
 
-  ctx.globalAlpha=1;
   matrixFrame=requestAnimationFrame(drawMatrix);
 }
 
 function startMatrixRain(){
   if(!matrixEnabled||prefersReducedMotion||matrixStarted)return;
-
   matrixStarted=true;
   lastMatrixFrame=0;
-
-  matrixDrops=Array.from({length:matrixColumns},()=>0);
-  matrixLastRows=Array(matrixColumns).fill(-1);
-
-  ctx.clearRect(0,0,matrixWidth,matrixHeight);
-
+  const maxRows=Math.ceil(matrixHeight/matrixFont);
+  matrixDrops=Array.from({length:matrixColumns},()=>Math.random()*maxRows);
+  ctx.fillStyle="#000";
+  ctx.fillRect(0,0,matrixWidth,matrixHeight);
   matrixFrame=requestAnimationFrame(drawMatrix);
 }
 
 function restartMatrix(){
   if(matrixFrame)cancelAnimationFrame(matrixFrame);
-
   matrixFrame=null;
-  ctx.clearRect(0,0,matrixWidth,matrixHeight);
-
-  if(matrixStarted&&matrixEnabled&&!prefersReducedMotion){
+  if(matrixStarted&&matrixEnabled&&!prefersReducedMotion&&!document.hidden){
     lastMatrixFrame=0;
     matrixFrame=requestAnimationFrame(drawMatrix);
   }
@@ -898,71 +916,87 @@ function restartMatrix(){
 
 function toggleMatrix(){
   matrixEnabled=!matrixEnabled;
-
   if(matrixEnabled){
     $("matrixStatus").textContent="ACTIVE";
     resizeMatrix();
-
     if(matrixStarted)restartMatrix();
-
     notify("MATRIX RAIN ENABLED");
   }else{
     $("matrixStatus").textContent="DISABLED";
-
     if(matrixFrame)cancelAnimationFrame(matrixFrame);
-
     matrixFrame=null;
-    ctx.clearRect(0,0,matrixWidth,matrixHeight);
-
+    ctx.fillStyle="#000";
+    ctx.fillRect(0,0,matrixWidth,matrixHeight);
     notify("MATRIX RAIN DISABLED");
   }
 }
 
+let matrixResizeTimer=null;
 window.addEventListener("resize",()=>{
-  resizeMatrix();
-  restartMatrix();
+  clearTimeout(matrixResizeTimer);
+  matrixResizeTimer=setTimeout(()=>{
+    resizeMatrix();
+    restartMatrix();
+  },120);
 },{passive:true});
+
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden){
+    if(matrixStarted&&matrixEnabled)restartMatrix();
+    if(!prefersReducedMotion&&!starFrame)starFrame=requestAnimationFrame(drawStars);
+  }
+});
 
 resizeMatrix();
 
 
-/* STAR FIELD */
+/* STAR FIELD — THROTTLED & LIGHTWEIGHT */
 const starCanvas=$("stars");
 const starCtx=starCanvas.getContext("2d");
-let starWidth=0,starHeight=0,starList=[];
+let starWidth=0,starHeight=0,starList=[],starFrame=null,lastStarFrame=0;
 
 function resizeStars(){
-  const dpr=Math.min(window.devicePixelRatio||1,2);
   starWidth=window.innerWidth;
   starHeight=window.innerHeight;
-  starCanvas.width=starWidth*dpr;
-  starCanvas.height=starHeight*dpr;
+  starCanvas.width=starWidth;
+  starCanvas.height=starHeight;
   starCanvas.style.width=starWidth+"px";
   starCanvas.style.height=starHeight+"px";
-  starCtx.setTransform(dpr,0,0,dpr,0,0);
+  starCtx.setTransform(1,0,0,1,0,0);
 
-  const count=Math.min(85,Math.floor(starWidth/8));
+  const count=Math.min(55,Math.floor(starWidth/16));
   starList=Array.from({length:count},()=>({
     x:Math.random()*starWidth,y:Math.random()*starHeight,
-    size:Math.random()*1.2+.3,alpha:Math.random()*.35+.08,
-    speed:Math.random()*.15+.025
+    size:Math.random()*1.3+.4,alpha:Math.random()*.4+.12,
+    speed:Math.random()*.35+.08
   }));
 }
 
-function drawStars(){
+function drawStars(timestamp){
+  if(document.hidden){starFrame=null;return}
+  if(timestamp-lastStarFrame<66){
+    starFrame=requestAnimationFrame(drawStars);
+    return;
+  }
+  lastStarFrame=timestamp;
   starCtx.clearRect(0,0,starWidth,starHeight);
-  for(const star of starList){
-    star.alpha+=star.speed*.01;
-    if(star.alpha>.48||star.alpha<.08)star.speed*=-1;
-    starCtx.fillStyle="rgba(120,255,175,"+star.alpha+")";
+  for(let i=0;i<starList.length;i++){
+    const star=starList[i];
+    star.alpha+=star.speed*.015;
+    if(star.alpha>.55||star.alpha<.10)star.speed*=-1;
+    starCtx.fillStyle="rgba(165,240,195,"+star.alpha+")";
     starCtx.fillRect(star.x,star.y,star.size,star.size);
   }
-  requestAnimationFrame(drawStars);
+  starFrame=requestAnimationFrame(drawStars);
 }
 
 resizeStars();
-window.addEventListener("resize",resizeStars,{passive:true});
-if(!prefersReducedMotion)drawStars();
+let starResizeTimer=null;
+window.addEventListener("resize",()=>{
+  clearTimeout(starResizeTimer);
+  starResizeTimer=setTimeout(resizeStars,140);
+},{passive:true});
+if(!prefersReducedMotion)starFrame=requestAnimationFrame(drawStars);
 
 /* BOOT SEQUENCE */
 const bootLines=[
@@ -1296,68 +1330,113 @@ document.querySelectorAll("[data-close]").forEach(button=>{
   modal.addEventListener("click",event=>{if(event.target===modal)closeModal(modal)});
 });
 
-/* AUDIO ENGINE — NINE ORIGINAL SYNTHETIC STYLES */
-let audioCtx=null,masterGain=null,musicTimer=null,musicStep=0;
-let volumeLevel=.90,currentStyle="glitch";
+/* AUDIO ENGINE — NINE BRAND-NEW LOUD MULTI-GENRE TRACKS WITH PERCUSSION */
+let audioCtx=null,masterGain=null,noiseBuffer=null,musicTimer=null,musicStep=0;
+let volumeLevel=.90,currentStyle="retrowave";
 
 const volumeSlider=$("volume"),volumeValue=$("volumeValue");
 const soundButton=$("sound"),musicStyle=$("musicStyle"),audioStatus=$("audioStatus");
 
 const musicModes={
-cyberpunk:{
- tempo:260,melody:[110,130.81,164.81,146.83,110,164.81,196,164.81,98,130.81,146.83,164.81,110,146.83,130.81,98],
- bass:[55,55,65.41,65.41,49,49,73.42,73.42],
- chords:[[110,130.81,164.81],[98,123.47,146.83],[87.31,110,130.81],[98,123.47,164.81]],
- wave:"sawtooth",melodyLevel:.14,bassLevel:.25,padLevel:.045,arpLevel:.065
-},
-synthwave:{
- tempo:190,melody:[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,523.25,659.25,523.25,440,392,349.23,293.66],
- bass:[65.41,65.41,82.41,82.41,73.42,73.42,98,98],
- chords:[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]],
- wave:"sawtooth",melodyLevel:.12,bassLevel:.19,padLevel:.045,arpLevel:.085
-},
-ambient:{
- tempo:650,melody:[220,261.63,329.63,392,329.63,261.63,293.66,220,196,246.94,293.66,349.23,293.66,246.94,220,196],
- bass:[55,55,65.41,65.41,49,49,58.27,58.27],
- chords:[[220,261.63,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,293.66]],
- wave:"triangle",melodyLevel:.085,bassLevel:.15,padLevel:.075,arpLevel:.025
-},
-industrial:{
- tempo:220,melody:[82.41,110,123.47,82.41,98,123.47,146.83,123.47,73.42,98,110,146.83,82.41,110,98,73.42],
- bass:[41.2,41.2,55,55,36.71,36.71,49,49],
- chords:[[82.41,110,123.47],[73.42,98,123.47],[65.41,82.41,110],[73.42,98,110]],
- wave:"square",melodyLevel:.10,bassLevel:.28,padLevel:.035,arpLevel:.055
-},
-space:{
- tempo:480,melody:[196,246.94,293.66,369.99,329.63,293.66,246.94,220,174.61,220,261.63,329.63,293.66,261.63,220,196],
- bass:[49,49,58.27,58.27,43.65,43.65,55,55],
- chords:[[196,246.94,293.66],[174.61,220,261.63],[164.81,196,246.94],[146.83,196,220]],
- wave:"sine",melodyLevel:.09,bassLevel:.16,padLevel:.065,arpLevel:.025
-},
-lofi:{
- tempo:380,melody:[261.63,311.13,392,349.23,293.66,349.23,392,311.13,261.63,293.66,349.23,392,349.23,311.13,293.66,261.63],
- bass:[65.41,65.41,82.41,82.41,73.42,73.42,58.27,58.27],
- chords:[[261.63,311.13,392],[220,261.63,329.63],[196,246.94,293.66],[220,261.63,311.13]],
- wave:"triangle",melodyLevel:.065,bassLevel:.14,padLevel:.065,arpLevel:.018
-},
-orchestral:{
- tempo:420,melody:[261.63,329.63,392,523.25,493.88,440,392,329.63,293.66,392,440,587.33,523.25,440,392,261.63],
- bass:[65.41,65.41,98,98,87.31,87.31,73.42,73.42],
- chords:[[261.63,329.63,392],[220,293.66,349.23],[196,261.63,329.63],[174.61,261.63,349.23]],
- wave:"triangle",melodyLevel:.105,bassLevel:.18,padLevel:.10,arpLevel:.035
-},
-glitch:{
- tempo:135,melody:[110,110,164.81,110,220,164.81,123.47,110,146.83,110,196,146.83,110,164.81,220,123.47],
- bass:[55,55,55,73.42,55,55,82.41,55],
- chords:[[110,164.81,220],[123.47,164.81,196],[98,146.83,196],[110,146.83,220]],
- wave:"square",melodyLevel:.10,bassLevel:.23,padLevel:.025,arpLevel:.10
-},
-jazz:{
- tempo:340,melody:[293.66,349.23,392,440,392,349.23,329.63,293.66,261.63,329.63,392,466.16,440,392,349.23,293.66],
- bass:[73.42,87.31,65.41,82.41,58.27,73.42,55,65.41],
- chords:[[293.66,349.23,440],[261.63,329.63,392],[220,293.66,349.23],[246.94,311.13,392]],
- wave:"triangle",melodyLevel:.07,bassLevel:.18,padLevel:.065,arpLevel:.025
-}
+  acid:{
+    name:"ACID HOUSE",tempo:121,leadWave:"sawtooth",bassWave:"sawtooth",
+    leadQ:6.5,leadCutoff:1600,bassQ:9,bassCutoff:900,
+    melody:[110,0,130.81,110,146.83,0,164.81,110,110,0,196,164.81,146.83,130.81,123.47,0],
+    bass:[55,55,0,55,65.41,55,0,49,55,55,0,73.42,65.41,0,55,49],
+    chords:[[110,130.81,164.81],[98,123.47,146.83]],
+    kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],
+    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
+    hat:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,1],
+    leadVol:.17,bassVol:.32,padVol:.05,drumVol:.42
+  },
+  dnb:{
+    name:"DRUM & BASS",tempo:87,leadWave:"triangle",bassWave:"sawtooth",
+    leadQ:2,leadCutoff:2400,bassQ:3,bassCutoff:520,
+    melody:[293.66,0,0,349.23,0,440,0,0,392,0,329.63,0,261.63,0,0,0],
+    bass:[73.42,73.42,0,0,87.31,0,65.41,0,73.42,0,0,82.41,55,0,65.41,0],
+    chords:[[293.66,349.23,440],[261.63,329.63,392]],
+    kick:[1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],
+    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1],
+    hat:[1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,0],
+    leadVol:.18,bassVol:.38,padVol:.08,drumVol:.46
+  },
+  retrowave:{
+    name:"OUTRUN RETROWAVE",tempo:134,leadWave:"sawtooth",bassWave:"sawtooth",
+    leadQ:1.8,leadCutoff:2600,bassQ:1.5,bassCutoff:820,
+    melody:[329.63,0,392,440,0,392,329.63,293.66,329.63,0,493.88,440,0,392,349.23,293.66],
+    bass:[82.41,82.41,82.41,82.41,65.41,65.41,65.41,65.41,98,98,98,98,73.42,73.42,73.42,73.42],
+    chords:[[164.81,196,246.94],[130.81,164.81,196],[196,246.94,293.66],[146.83,174.61,220]],
+    kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],
+    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
+    hat:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+    leadVol:.20,bassVol:.30,padVol:.09,drumVol:.44
+  },
+  chiptune:{
+    name:"8-BIT CHIPTUNE",tempo:100,leadWave:"square",bassWave:"triangle",
+    leadQ:0.7,leadCutoff:4200,bassQ:0.7,bassCutoff:1800,
+    melody:[523.25,659.25,783.99,659.25,880,783.99,659.25,523.25,587.33,698.46,880,698.46,783.99,659.25,587.33,493.88],
+    bass:[130.81,0,130.81,196,174.61,0,174.61,130.81,146.83,0,146.83,220,196,0,146.83,123.47],
+    chords:[[261.63,329.63,392],[293.66,349.23,440]],
+    kick:[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],
+    snare:[0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,1],
+    hat:[1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1],
+    leadVol:.17,bassVol:.28,padVol:.04,drumVol:.34
+  },
+  trap:{
+    name:"CYBER TRAP",tempo:107,leadWave:"sine",bassWave:"sine",
+    leadQ:1,leadCutoff:3000,bassQ:1,bassCutoff:360,
+    melody:[440,0,0,523.25,0,0,493.88,0,392,0,0,329.63,0,392,0,0],
+    bass:[55,0,0,0,0,0,55,0,49,0,0,0,61.74,0,0,0],
+    chords:[[220,261.63,329.63],[196,246.94,293.66]],
+    kick:[1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0],
+    snare:[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+    hat:[1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1],
+    leadVol:.22,bassVol:.48,padVol:.07,drumVol:.48
+  },
+  dub:{
+    name:"DUB TECHNO",tempo:127,leadWave:"triangle",bassWave:"sine",
+    leadQ:3.5,leadCutoff:1100,bassQ:1,bassCutoff:400,
+    melody:[0,0,220,0,0,0,261.63,0,0,0,196,0,0,220,0,0],
+    bass:[55,0,0,0,55,0,0,0,49,0,0,0,55,0,49,0],
+    chords:[[110,130.81,164.81],[98,123.47,146.83]],
+    kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],
+    snare:[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],
+    hat:[0,0,1,0,0,0,1,0,0,0,1,0,0,1,1,0],
+    leadVol:.20,bassVol:.40,padVol:.12,drumVol:.42
+  },
+  bossa:{
+    name:"NEON BOSSA NOVA",tempo:115,leadWave:"triangle",bassWave:"sine",
+    leadQ:0.8,leadCutoff:2100,bassQ:0.8,bassCutoff:700,
+    melody:[329.63,0,392,0,349.23,329.63,0,293.66,0,329.63,0,392,440,0,392,0],
+    bass:[130.81,0,0,196,0,0,146.83,0,0,220,0,0,164.81,0,196,0],
+    chords:[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[293.66,349.23,440,523.25],[196,246.94,293.66,349.23]],
+    kick:[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],
+    snare:[0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0],
+    hat:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],
+    leadVol:.19,bassVol:.32,padVol:.10,drumVol:.26
+  },
+  metal:{
+    name:"INDUSTRIAL METAL",tempo:108,leadWave:"sawtooth",bassWave:"square",
+    leadQ:2.2,leadCutoff:2200,bassQ:2,bassCutoff:950,
+    melody:[82.41,82.41,98,82.41,110,82.41,123.47,98,82.41,82.41,98,82.41,73.42,82.41,65.41,73.42],
+    bass:[41.2,41.2,49,41.2,55,41.2,61.74,49,41.2,41.2,49,41.2,36.71,41.2,32.7,36.71],
+    chords:[[82.41,123.47,164.81],[73.42,110,146.83]],
+    kick:[1,1,0,1,1,0,1,1,1,1,0,1,1,0,1,0],
+    snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
+    hat:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1],
+    leadVol:.23,bassVol:.36,padVol:.11,drumVol:.48
+  },
+  trance:{
+    name:"UPLIFTING TRANCE",tempo:108,leadWave:"sawtooth",bassWave:"sawtooth",
+    leadQ:1.5,leadCutoff:3100,bassQ:1.5,bassCutoff:1100,
+    melody:[440,523.25,659.25,523.25,587.33,659.25,783.99,659.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33],
+    bass:[110,110,0,110,87.31,87.31,0,87.31,130.81,130.81,0,130.81,98,98,0,98],
+    chords:[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]],
+    kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],
+    snare:[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0],
+    hat:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],
+    leadVol:.18,bassVol:.30,padVol:.11,drumVol:.44
+  }
 };
 
 function updateAudioStatus(message){
@@ -1372,18 +1451,23 @@ function initAudio(){
   audioCtx=new AudioContextClass();
 
   const compressor=audioCtx.createDynamicsCompressor();
-  compressor.threshold.value=-18;
-  compressor.knee.value=20;
-  compressor.ratio.value=6;
-  compressor.attack.value=.006;
-  compressor.release.value=.20;
+  compressor.threshold.value=-16;
+  compressor.knee.value=18;
+  compressor.ratio.value=8;
+  compressor.attack.value=.004;
+  compressor.release.value=.16;
 
   masterGain=audioCtx.createGain();
-
-  // Master gain diperkuat, tetapi kompresor menjaga puncak sinyal.
-  masterGain.gain.value=volumeLevel*1.5;
+  // Loud, energetic master gain protected from clipping by the compressor
+  masterGain.gain.value=volumeLevel*1.8;
   masterGain.connect(compressor);
   compressor.connect(audioCtx.destination);
+
+  // Reusable white-noise buffer for crisp snares & hi-hats
+  const bufferSize=audioCtx.sampleRate*0.35;
+  noiseBuffer=audioCtx.createBuffer(1,bufferSize,audioCtx.sampleRate);
+  const output=noiseBuffer.getChannelData(0);
+  for(let i=0;i<bufferSize;i++)output[i]=Math.random()*2-1;
 }
 
 function setVolume(value){
@@ -1391,58 +1475,113 @@ function setVolume(value){
   volumeValue.textContent=value+"%";
   try{localStorage.setItem("mfb_volume",String(value))}catch(e){}
   if(masterGain&&audioCtx){
-    masterGain.gain.setTargetAtTime(volumeLevel*1.5,audioCtx.currentTime,.06);
+    masterGain.gain.setTargetAtTime(volumeLevel*1.8,audioCtx.currentTime,.05);
   }
 }
 
 volumeSlider.addEventListener("input",event=>setVolume(event.target.value));
 
-function playNote(frequency,duration=.5,type="sawtooth",level=.08){
+function playNote(frequency,duration=.25,type="sawtooth",level=.14,cutoff=2400,q=1.2){
+  if(!audioOn||!audioCtx||!masterGain||!frequency)return;
+  const now=audioCtx.currentTime;
+  const osc=audioCtx.createOscillator();
+  const filter=audioCtx.createBiquadFilter();
+  const env=audioCtx.createGain();
+
+  osc.type=type;
+  osc.frequency.setValueAtTime(frequency,now);
+  filter.type="lowpass";
+  filter.frequency.setValueAtTime(cutoff,now);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(220,cutoff*0.45),now+duration);
+  filter.Q.value=q;
+
+  env.gain.setValueAtTime(.0001,now);
+  env.gain.exponentialRampToValueAtTime(Math.max(level,.001),now+.012);
+  env.gain.exponentialRampToValueAtTime(.0001,now+duration);
+
+  osc.connect(filter);
+  filter.connect(env);
+  env.connect(masterGain);
+  osc.start(now);
+  osc.stop(now+duration+.04);
+}
+
+function playKick(vol=.42){
   if(!audioOn||!audioCtx||!masterGain)return;
   const now=audioCtx.currentTime;
-  const oscillator=audioCtx.createOscillator();
+  const osc=audioCtx.createOscillator();
+  const env=audioCtx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(145,now);
+  osc.frequency.exponentialRampToValueAtTime(42,now+.11);
+  env.gain.setValueAtTime(vol,now);
+  env.gain.exponentialRampToValueAtTime(.001,now+.22);
+  osc.connect(env);
+  env.connect(masterGain);
+  osc.start(now);
+  osc.stop(now+.24);
+}
+
+function playSnare(vol=.28){
+  if(!audioOn||!audioCtx||!masterGain||!noiseBuffer)return;
+  const now=audioCtx.currentTime;
+  const src=audioCtx.createBufferSource();
+  src.buffer=noiseBuffer;
   const filter=audioCtx.createBiquadFilter();
-  const envelope=audioCtx.createGain();
+  filter.type="bandpass";
+  filter.frequency.setValueAtTime(1800,now);
+  const env=audioCtx.createGain();
+  env.gain.setValueAtTime(vol,now);
+  env.gain.exponentialRampToValueAtTime(.001,now+.13);
+  src.connect(filter);
+  filter.connect(env);
+  env.connect(masterGain);
+  src.start(now);
+  src.stop(now+.15);
+}
 
-  oscillator.type=type;
-  oscillator.frequency.setValueAtTime(frequency,now);
-  filter.type="lowpass";
-  filter.frequency.setValueAtTime(type==="triangle"?1800:2600,now);
-  filter.Q.value=.8;
-
-  envelope.gain.setValueAtTime(.0001,now);
-  envelope.gain.exponentialRampToValueAtTime(Math.max(level,.001),now+.04);
-  envelope.gain.setTargetAtTime(.0001,now+duration*.65,.12);
-
-  oscillator.connect(filter);
-  filter.connect(envelope);
-  envelope.connect(masterGain);
-  oscillator.start(now);
-  oscillator.stop(now+duration+.5);
+function playHat(vol=.14){
+  if(!audioOn||!audioCtx||!masterGain||!noiseBuffer)return;
+  const now=audioCtx.currentTime;
+  const src=audioCtx.createBufferSource();
+  src.buffer=noiseBuffer;
+  const filter=audioCtx.createBiquadFilter();
+  filter.type="highpass";
+  filter.frequency.setValueAtTime(6800,now);
+  const env=audioCtx.createGain();
+  env.gain.setValueAtTime(vol,now);
+  env.gain.exponentialRampToValueAtTime(.001,now+.045);
+  src.connect(filter);
+  filter.connect(env);
+  env.connect(masterGain);
+  src.start(now);
+  src.stop(now+.06);
 }
 
 function playPad(config){
   if(!audioOn||!audioCtx)return;
-  const chord=config.chords[Math.floor(musicStep/4)%config.chords.length];
+  const chord=config.chords[Math.floor(musicStep/8)%config.chords.length];
   chord.forEach((frequency,index)=>{
-    playNote(frequency,config.tempo/1000*5,"triangle",index===0?config.padLevel:config.padLevel*.7);
+    playNote(frequency,(config.tempo/1000)*7,"triangle",index===0?config.padVol:config.padVol*.75,1600,0.8);
   });
 }
 
 function musicTick(){
   if(!audioOn||!audioCtx)return;
   const config=musicModes[currentStyle];
-  const step=musicStep%config.melody.length;
+  const step=musicStep%16;
+  const dur=(config.tempo/1000)*1.35;
 
-  playNote(config.melody[step],config.tempo/1000*1.5,config.wave,config.melodyLevel);
+  const leadNote=config.melody[step];
+  if(leadNote)playNote(leadNote,dur*1.25,config.leadWave,config.leadVol,config.leadCutoff,config.leadQ);
 
-  if(step%2===0){
-    const bassNote=config.bass[Math.floor(step/2)%config.bass.length];
-    playNote(bassNote,config.tempo/1000*2,"triangle",config.bassLevel);
-  }
-  if(step%4===0){
-    playNote(config.melody[(step+4)%config.melody.length]*2,config.tempo/1000,"square",config.arpLevel);
-  }
+  const bassNote=config.bass[step];
+  if(bassNote)playNote(bassNote,dur*1.5,config.bassWave,config.bassVol,config.bassCutoff,config.bassQ);
+
+  if(config.kick[step])playKick(config.drumVol);
+  if(config.snare[step])playSnare(config.drumVol*.65);
+  if(config.hat[step])playHat(config.drumVol*.32);
+
   if(step%8===0)playPad(config);
   musicStep++;
 }
@@ -1464,21 +1603,24 @@ function changeMusicStyle(style){
   try{localStorage.setItem("mfb_audio_style",style)}catch(e){}
   if(audioOn){
     stopMusic();musicStep=0;startMusic();systemSound();
+    updateAudioStatus("ACTIVE // "+musicModes[style].name);
+  }else{
+    updateAudioStatus("READY // "+musicModes[style].name);
   }
-  notify("AUDIO PROFILE: "+style.toUpperCase());
+  notify("AUDIO PROFILE: "+musicModes[style].name);
 }
 
 musicStyle.addEventListener("change",()=>changeMusicStyle(musicStyle.value));
 
 function systemSound(){
   if(!audioOn||!audioCtx)return;
-  playNote(880,.15,"sine",.12);
-  setTimeout(()=>{if(audioOn)playNote(1174.66,.22,"sine",.10)},120);
+  playNote(880,.12,"sine",.14,3200,0.8);
+  setTimeout(()=>{if(audioOn)playNote(1174.66,.18,"sine",.11,3200,0.8)},95);
 }
 
 function typingTick(){
   if(!audioOn||!audioCtx)return;
-  playNote(700+Math.random()*500,.045,"square",.025);
+  playNote(700+Math.random()*500,.035,"square",.025,2400,0.7);
 }
 
 function updateMusicButton(){
@@ -1496,7 +1638,7 @@ async function enableMusic(){
     updateMusicButton();
     setVolume(volumeSlider.value);
     startMusic();
-    updateAudioStatus("ACTIVE // "+currentStyle.toUpperCase());
+    updateAudioStatus("ACTIVE // "+musicModes[currentStyle].name);
     return true;
   }catch(error){
     audioOn=false;
@@ -1531,7 +1673,7 @@ async function attemptAutomaticMusic(){
   const success=await enableMusic();
   if(success){
     audioUnlocked=true;
-    updateAudioStatus("AUTOMATICALLY ACTIVATED");
+    updateAudioStatus("ACTIVE // "+musicModes[currentStyle].name);
   }else{
     updateAudioStatus("WAITING FOR FIRST INTERACTION");
   }
@@ -1542,7 +1684,7 @@ function unlockAudioOnInteraction(){
   enableMusic().then(success=>{
     if(success){
       audioUnlocked=true;
-      updateAudioStatus("ACTIVATED AFTER INTERACTION");
+      updateAudioStatus("ACTIVE // "+musicModes[currentStyle].name);
       notify("AUDIO SYSTEM UNLOCKED");
     }
   });
@@ -1567,10 +1709,10 @@ function executeCommand(){
 
   const ecosystemLinks={
     bitcoin:"https://masferdbtc.github.io/bitcoin/",
+    terminal:"https://masferdbtc.github.io/terminal/",
     simulasi:"https://masferdbtc.github.io/simulasi/",
     data:"https://masferdbtc.github.io/data/",
     lab:"https://masferdbtc.github.io/lab/",
-    terminal:"https://masferdbtc.github.io/terminal/",
     blog:"https://masferdbitcoin.blogspot.com/",
     game:"https://masferdbtc.github.io/game/"
   };
@@ -1596,7 +1738,7 @@ function executeCommand(){
 
   switch(cmd){
     case "help":
-      output="ARCHIVE COMMANDS:\nnext, prev, random, copy, genesis, music, stop, status, secret, matrix, clear, about\n\nECOSYSTEM LINKS (PRIORITY):\n1. bitcoin  - Bitcoin Hub\n2. simulasi - Simulasi Bitcoin\n3. data     - Data Intelligence\n4. lab      - Bitcoin Lab\n5. terminal - Bitcoin Terminal\n6. blog     - Bitcoin Blog\n7. game     - Matrix Game\n\nTHEME:\ntheme <green|cyan|blue|purple|orange|red|white>";
+      output="ARCHIVE COMMANDS:\nnext, prev, random, copy, genesis, music, stop, status, secret, matrix, clear, about\n\nECOSYSTEM LINKS (VERIFIED PRIORITY):\n1. bitcoin  - Command Center (36 panel live)\n2. terminal - Mainnet Explorer & Halving Radar\n3. simulasi - Visual Cyber Lab (12 modul sandbox)\n4. data     - Bitcoin Observatory (1-3 thn historis)\n5. lab      - Whale Watch, Mining & Lightning\n6. blog     - Literasi Dasar & Kamus Bitcoin\n7. game     - Matrix Survival Game\n\nTHEME:\ntheme <green|cyan|blue|purple|orange|red|white>";
       break;
     case "next":nextMessage();output="Loading next archive record...";break;
     case "prev":previousMessage();output="Loading previous archive record...";break;
@@ -1619,7 +1761,7 @@ function executeCommand(){
     case "secret":openModal(secretModal);output="Unknown transmission decoded.";break;
     case "matrix":toggleMatrix();output="Matrix visual state changed.";break;
     case "about":
-      output="MASFERDBITCOIN GENESIS COMMAND CENTER\nIndependent Bitcoin knowledge interface.\nEcosystem modules: 7 (Bitcoin Hub, Simulasi, Data, Lab, Terminal, Blog, Game)\nArchive records: "+messages.length+
+      output="MASFERDBITCOIN GENESIS COMMAND CENTER\nIndependent Bitcoin knowledge interface.\nEcosystem modules: 7 (Bitcoin Hub, Terminal, Simulasi, Data, Lab, Blog, Game)\nArchive records: "+messages.length+
       "\nAudio environments: 9\nGlobal themes: 7\nNetwork connection: none\nPrinciple: DON'T TRUST. VERIFY.";break;
     case "clear":consoleOutput.textContent="CONSOLE CLEARED.";commandInput.value="";return;
     default:output="UNKNOWN COMMAND: "+(cmd||"(empty)")+"\nType help to see available commands.";
@@ -1687,7 +1829,7 @@ try{
 }catch(e){}
 setVolume(volumeSlider.value);
 updateMusicButton();
-updateAudioStatus("READY // "+currentStyle.toUpperCase());
+updateAudioStatus("READY // "+(musicModes[currentStyle]?musicModes[currentStyle].name:currentStyle.toUpperCase()));
 </script>
 </body>
 </html>
