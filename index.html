@@ -7,6 +7,7 @@
 <meta name="description" content="MASFERDBITCOIN — Bitcoin Knowledge, Research and Genesis Archive.">
 <meta name="color-scheme" content="dark">
 <title>MasFerdBitcoin — Arsip Genesis</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000' stroke='%2300ff88' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='40' font-weight='bold' fill='%23f7931a'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
 
 <style>
 :root{
@@ -124,7 +125,7 @@ button{touch-action:manipulation}
   background:linear-gradient(90deg,transparent,var(--g),var(--o),var(--g),transparent)
 }
 
-/* ECOSYSTEM NAVIGATION — PREMIUM PRIORITY HIERARCHY (2 / 3 / 2) */
+/* ECOSYSTEM NAVIGATION — PREMIUM PRIORITY HIERARCHY (2 / 2) */
 .ecosystem-head{
   display:flex;justify-content:space-between;align-items:center;
   max-width:840px;margin:0 auto 14px;padding:0 4px;
@@ -214,10 +215,7 @@ button{touch-action:manipulation}
 .nav-bitcoin{--accent:#f7931a;--accent-rgb:247,147,26}
 .nav-terminal{--accent:#5eead4;--accent-rgb:94,234,212}
 .nav-simulasi{--accent:#8b9cff;--accent-rgb:139,156,255}
-.nav-data{--accent:#7dd3fc;--accent-rgb:125,211,252}
-.nav-lab{--accent:#e5b27a;--accent-rgb:229,178,122}
 .nav-blog{--accent:#a5c7b4;--accent-rgb:165,199,180}
-.nav-game{--accent:#c4d89b;--accent-rgb:196,216,155}
 
 /* ARCHIVE CATEGORY FILTERS */
 .archive-filters{
@@ -437,7 +435,6 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   .navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:24px}
   .nav-button,.nav-button.nav-secondary{grid-column:span 1;min-height:112px;border-radius:12px;padding:13px 11px 12px}
   .nav-button.nav-featured{grid-column:span 2;min-height:126px;padding:16px 15px 14px}
-  .nav-button:last-child{grid-column:span 2;min-height:94px}
   .nav-title{font-size:12px}.nav-button small{font-size:10.5px;line-height:1.4}.nav-access{font-size:9px}
   .nav-button.nav-featured .nav-title{font-size:16px}
   .nav-button.nav-featured small{font-size:11.5px}
@@ -522,7 +519,7 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
 
 <div class="ecosystem-head">
   <span>◈ BITCOIN ECOSYSTEM // VERIFIED PRIORITY</span>
-  <span>07 MODULES</span>
+  <span>04 MODULES</span>
 </div>
 <nav class="navigation" aria-label="Navigasi ekosistem Bitcoin">
 <a class="nav-button nav-featured nav-bitcoin" href="https://masferdbtc.github.io/bitcoin/" target="_blank" rel="noopener noreferrer">
@@ -547,7 +544,7 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   </div>
   <span class="nav-access">OPEN EXPLORER ↗</span>
 </a>
-<a class="nav-button nav-simulasi" href="https://masferdbtc.github.io/simulasi/" target="_blank" rel="noopener noreferrer">
+<a class="nav-button nav-secondary nav-simulasi" href="https://masferdbtc.github.io/simulasi/" target="_blank" rel="noopener noreferrer">
   <div class="nav-top-row">
     <span class="nav-rank">#03</span>
     <span class="nav-badge">SANDBOX</span>
@@ -558,45 +555,15 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   </div>
   <span class="nav-access">OPEN SIMULASI ↗</span>
 </a>
-<a class="nav-button nav-data" href="https://masferdbtc.github.io/data/" target="_blank" rel="noopener noreferrer">
-  <div class="nav-top-row">
-    <span class="nav-rank">#04</span>
-  </div>
-  <div class="nav-body">
-    <span class="nav-title">DATA OBSERVATORY</span>
-    <small>Harga historis 1–3 tahun, hashrate, difficulty & kurva suplai.</small>
-  </div>
-  <span class="nav-access">OPEN DATA ↗</span>
-</a>
-<a class="nav-button nav-lab" href="https://masferdbtc.github.io/lab/" target="_blank" rel="noopener noreferrer">
-  <div class="nav-top-row">
-    <span class="nav-rank">#05</span>
-  </div>
-  <div class="nav-body">
-    <span class="nav-title">BITCOIN LAB</span>
-    <small>Whale watch ≥10 BTC, mining pools, Lightning & konverter.</small>
-  </div>
-  <span class="nav-access">OPEN LAB ↗</span>
-</a>
 <a class="nav-button nav-secondary nav-blog" href="https://masferdbitcoin.blogspot.com/" target="_blank" rel="noopener noreferrer">
   <div class="nav-top-row">
-    <span class="nav-rank">#06 // EDUKASI</span>
+    <span class="nav-rank">#04 // EDUKASI</span>
   </div>
   <div class="nav-body">
     <span class="nav-title">BITCOIN BLOG</span>
     <small>Literasi Bitcoin dari nol: panduan pemula, FAQ, kamus & arsip sejarah.</small>
   </div>
   <span class="nav-access">OPEN BLOG ↗</span>
-</a>
-<a class="nav-button nav-secondary nav-game" href="https://masferdbtc.github.io/game/" target="_blank" rel="noopener noreferrer">
-  <div class="nav-top-row">
-    <span class="nav-rank">#07 // HIBURAN</span>
-  </div>
-  <div class="nav-body">
-    <span class="nav-title">MATRIX GAME</span>
-    <small>Arcade survival bertema Matrix, upgrade kemampuan & 12 tema visual.</small>
-  </div>
-  <span class="nav-access">PLAY GAME ↗</span>
 </a>
 </nav>
 
@@ -646,11 +613,6 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   <span>◆</span> UNKNOWN SIGNAL DETECTED <span>◆</span>
 </button>
 
-<div class="hint">
-  SHORTCUT: ← → NAVIGATE &nbsp; | &nbsp; C COPY &nbsp; | &nbsp; G GENESIS
-  <br>CTRL + K COMMAND CONSOLE &nbsp; | &nbsp; ESC CLOSE
-</div>
-
 <!-- AUDIO PANEL (MINIMALIST — SINGLE TRACK) -->
 <section class="audio-panel" aria-label="Audio control">
   <div class="audio-top">
@@ -671,11 +633,8 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
 <!-- GLOBAL THEME CONTROL: MOVED BELOW AUDIO -->
 <section class="matrix-panel" aria-label="Global theme settings">
   <div class="control-heading">◈ MATRIX // GLOBAL THEME CONTROL</div>
-  <div class="control-description">
-    SELECT ONE OF EIGHT HACKER & BITCOIN ENVIRONMENTS — APPLIES GLOBALLY.
-  </div>
   <div class="color-grid" id="colorGrid">
-    <button class="color-option active" type="button" data-color="matrix" aria-pressed="true" style="--option-accent:#00ff88">HACKER</button>
+    <button class="color-option active" type="button" data-color="matrix" aria-pressed="true" style="--option-accent:#00ff88">GREEN</button>
     <button class="color-option" type="button" data-color="orange" aria-pressed="false" style="--option-accent:#f7931a">BITCOIN</button>
     <button class="color-option" type="button" data-color="green" aria-pressed="false" style="--option-accent:#a5b9ad">SAGE</button>
     <button class="color-option" type="button" data-color="cyan" aria-pressed="false" style="--option-accent:#00d9ff">CYAN</button>
@@ -687,9 +646,14 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
   <div class="matrix-status">
     MATRIX STATUS: <strong id="matrixStatus">ACTIVE</strong>
     &nbsp;//&nbsp;
-    GLOBAL THEME: <strong id="matrixColorName">HACKER MATRIX</strong>
+    GLOBAL THEME: <strong id="matrixColorName">GREEN MATRIX</strong>
   </div>
 </section>
+
+<div class="hint">
+  SHORTCUT: ← → NAVIGATE &nbsp; | &nbsp; C COPY &nbsp; | &nbsp; G GENESIS
+  <br>CTRL + K COMMAND CONSOLE &nbsp; | &nbsp; ESC CLOSE
+</div>
 
 </section>
 </main>
@@ -725,7 +689,7 @@ body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate
     <input class="console-input" id="commandInput" placeholder="ketik help lalu tekan Enter..." autocomplete="off" spellcheck="false">
     <div class="console-output" id="consoleOutput">GENESIS TERMINAL READY.
 Type help to view available commands.</div>
-    <div class="console-help">ARCHIVE: help, next, prev, random, copy, genesis, music, stop, status, matrix, clear, secret, about<br>LINKS: bitcoin, simulasi, data, lab, terminal, blog, game &nbsp;|&nbsp; THEME: theme &lt;green|cyan|blue|purple|orange|red|white&gt;</div>
+    <div class="console-help">ARCHIVE: help, next, prev, random, copy, genesis, music, stop, status, matrix, clear, secret, about<br>LINKS: bitcoin, terminal, simulasi, blog &nbsp;|&nbsp; THEME: theme &lt;matrix|orange|green|cyan|blue|purple|red|white&gt;</div>
     <div class="modal-actions">
       <button id="runCommand" type="button">[ EXECUTE ]</button>
       <button class="modal-close" data-close="consoleModal" type="button">[ CLOSE ]</button>
@@ -784,7 +748,7 @@ async function copyText(text){
 
 /* GLOBAL THEME ENGINE */
 const themes={
-  matrix:{name:"HACKER MATRIX",main:"#00ff88",secondary:"#00c468",rgb:"0,255,136",orange:"#f7931a",head:"#e6fff3"},
+  matrix:{name:"GREEN MATRIX",main:"#00ff88",secondary:"#00c468",rgb:"0,255,136",orange:"#f7931a",head:"#e6fff3"},
   green:{name:"MUTED SAGE",main:"#a5b9ad",secondary:"#789487",rgb:"165,185,173",orange:"#d6a56c",head:"#e5eee8"},
   cyan:{name:"CYBER CYAN",main:"#00d9ff",secondary:"#009fce",rgb:"0,217,255",orange:"#f7931a",head:"#ffffff"},
   blue:{name:"ELECTRIC BLUE",main:"#367cff",secondary:"#174dc1",rgb:"54,124,255",orange:"#ffb84d",head:"#e6f0ff"},
@@ -897,7 +861,7 @@ function drawMatrix(timestamp){
   ctx.fillStyle="rgba(0,0,0,.085)";
   ctx.fillRect(0,0,matrixWidth,matrixHeight);
 
-  ctx.font="600 "+matrixFont+"px monospace";
+  ctx.font="400 "+matrixFont+"px monospace";
   ctx.textBaseline="top";
 
   for(let i=0;i<matrixColumns;i++){
@@ -1698,10 +1662,7 @@ function executeCommand(){
     bitcoin:"https://masferdbtc.github.io/bitcoin/",
     terminal:"https://masferdbtc.github.io/terminal/",
     simulasi:"https://masferdbtc.github.io/simulasi/",
-    data:"https://masferdbtc.github.io/data/",
-    lab:"https://masferdbtc.github.io/lab/",
-    blog:"https://masferdbitcoin.blogspot.com/",
-    game:"https://masferdbtc.github.io/game/"
+    blog:"https://masferdbitcoin.blogspot.com/"
   };
 
   if(ecosystemLinks[cmd]){
@@ -1725,7 +1686,7 @@ function executeCommand(){
 
   switch(cmd){
     case "help":
-      output="ARCHIVE COMMANDS:\nnext, prev, random, copy, genesis, music, stop, status, secret, matrix, clear, about\n\nECOSYSTEM LINKS (VERIFIED PRIORITY):\n1. bitcoin  - Command Center (36 panel live)\n2. terminal - Mainnet Explorer & Halving Radar\n3. simulasi - Visual Cyber Lab (12 modul sandbox)\n4. data     - Bitcoin Observatory (1-3 thn historis)\n5. lab      - Whale Watch, Mining & Lightning\n6. blog     - Literasi Dasar & Kamus Bitcoin\n7. game     - Matrix Survival Game\n\nTHEME:\ntheme <matrix|orange|green|cyan|blue|purple|red|white>";
+      output="ARCHIVE COMMANDS:\nnext, prev, random, copy, genesis, music, stop, status, secret, matrix, clear, about\n\nECOSYSTEM LINKS (VERIFIED PRIORITY):\n1. bitcoin  - Command Center (36 panel live)\n2. terminal - Mainnet Explorer & Halving Radar\n3. simulasi - Visual Cyber Lab (12 modul sandbox)\n4. blog     - Literasi Dasar & Kamus Bitcoin\n\nTHEME:\ntheme <matrix|orange|green|cyan|blue|purple|red|white>";
       break;
     case "next":nextMessage();output="Loading next archive record...";break;
     case "prev":previousMessage();output="Loading previous archive record...";break;
@@ -1739,7 +1700,7 @@ function executeCommand(){
       audioOn=false;stopMusic();updateMusicButton();updateAudioStatus("PAUSED");
       output="Audio sequencer stopped.";break;
     case "status":
-      output="SYSTEM: ONLINE\nECOSYSTEM MODULES: 7\nARCHIVE: "+(current+1)+" / "+messages.length+" (FILTER: "+activeCategory+")"+
+      output="SYSTEM: ONLINE\nECOSYSTEM MODULES: 4\nARCHIVE: "+(current+1)+" / "+messages.length+" (FILTER: "+activeCategory+")"+
       "\nAUDIO: "+(audioOn?"PLAYING":"PAUSED")+
       "\nTRACK: "+SYMPHONY.name+" (128-STEP INSTRUMENTAL)"+
       "\nVOLUME: "+volumeSlider.value+"%"+
@@ -1749,8 +1710,8 @@ function executeCommand(){
     case "secret":openModal(secretModal);output="Unknown transmission decoded.";break;
     case "matrix":toggleMatrix();output="Matrix visual state changed.";break;
     case "about":
-      output="MASFERDBITCOIN GENESIS COMMAND CENTER\nIndependent Bitcoin knowledge interface.\nEcosystem modules: 7 (Bitcoin Hub, Terminal, Simulasi, Data, Lab, Blog, Game)\nArchive records: "+messages.length+
-      "\nAudio track: Genesis Symphony (128-step 4-movement instrumental)\nGlobal themes: 8 (Default: Hacker Matrix)\nNetwork connection: none\nPrinciple: DON'T TRUST. VERIFY.";break;
+      output="MASFERDBITCOIN GENESIS COMMAND CENTER\nIndependent Bitcoin knowledge interface.\nEcosystem modules: 4 (Bitcoin Hub, Terminal, Simulasi, Blog)\nArchive records: "+messages.length+
+      "\nAudio track: Genesis Symphony (128-step 4-movement instrumental)\nGlobal themes: 8 (Default: Green Matrix)\nNetwork connection: none\nPrinciple: DON'T TRUST. VERIFY.";break;
     case "clear":consoleOutput.textContent="CONSOLE CLEARED.";commandInput.value="";return;
     default:output="UNKNOWN COMMAND: "+(cmd||"(empty)")+"\nType help to see available commands.";
   }
