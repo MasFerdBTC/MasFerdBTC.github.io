@@ -3,1059 +3,1129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="description" content="MASFERDBITCOIN — Bitcoin Knowledge, Research and Genesis Archive.">
+<meta name="theme-color" content="#020508">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="MasFerdBTC — Ekosistem Bitcoin, Arsip Satoshi Nakamoto & Holographic Interface.">
+<link rel="canonical" href="https://masferdbtc.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MasFerdBTC">
+<meta property="og:title" content="MasFerdBTC — Ecosystem & Satoshi Archive">
+<meta property="og:description" content="Portal ekosistem Bitcoin: data pasar & on-chain, block explorer mainnet, simulasi lokal, panduan dari nol, dan 47 arsip Satoshi Nakamoto.">
+<meta property="og:url" content="https://masferdbtc.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MasFerdBTC — Ecosystem & Satoshi Archive">
+<meta name="twitter:description" content="Portal ekosistem Bitcoin dan 47 arsip Satoshi Nakamoto.">
 <meta name="color-scheme" content="dark">
-<title>MasFerdBitcoin — Arsip Genesis</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000' stroke='%2300ff88' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='40' font-weight='bold' fill='%23f7931a'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
-
+<title>MasFerdBTC</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='16,4 48,4 60,16 60,48 48,60 16,60 4,48 4,16' fill='%23020508' stroke='%2300ffaa' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='34' font-weight='800' fill='%23f7931a'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --g:#00ff88;--g2:#00c468;--o:#f7931a;--dim:#b9d4c7;
-  --bg:#000;--panel:rgba(4,10,8,.93);
-  --line:rgba(0,255,136,.30);--accent-rgb:0,255,136;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+  --bg:#020508;
+  --panel:rgba(3,9,13,.70);
+  --panel-strong:rgba(3,8,12,.86);
+  --panel-hover:rgba(6,18,24,.82);
+
+  --g:#00ffaa;
+  --g-rgb:0,255,170;
+  --g-head:#e6fff6;
+  --o:#f7931a;
+  --o-rgb:247,147,26;
+  --c:#38f6ff;
+  --c-rgb:56,246,255;
+
+  --ink:#f3fbff;
+  --ink-2:#b6d0d6;
+  --ink-3:#6b8a92;
+  --line:rgba(var(--g-rgb),.26);
+  --line-bright:rgba(var(--g-rgb),.65);
+
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --safe:env(safe-area-inset-bottom,0px)
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --max:1140px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  --cut-sm:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
 }
-*{box-sizing:border-box}
-html{min-height:100%;scroll-behavior:smooth;background:#000}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;min-height:100%}
 body{
-  margin:0;min-height:100vh;min-height:100svh;overflow-x:hidden;
-  background:radial-gradient(ellipse at 50% 38%,rgba(0,25,15,.13),transparent 65%),#000;
-  color:var(--g);font-family:var(--mono);-webkit-font-smoothing:antialiased
+  margin:0;min-height:100svh;overflow-x:clip;
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
 }
-button,input,select{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-button{touch-action:manipulation}
-::selection{background:var(--g);color:#00180b}
+button,input{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(var(--g-rgb),.9);color:#02100a}
 
-#matrix,#stars{
+/* ==================== LAYER 0: VOLUMETRIC MATRIX RAIN ==================== */
+#matrixCanvas{
   position:fixed;inset:0;width:100%;height:100%;pointer-events:none;
-  contain:strict;transform:translateZ(0)
+  z-index:0;opacity:1;transition:opacity .25s ease;
 }
-#matrix{z-index:0;opacity:1}
-#stars{z-index:0;opacity:.22}
-.vignette,.scanlines{position:fixed;inset:0;pointer-events:none}
-.vignette{z-index:1;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.34) 100%)}
+body.fx-off #matrixCanvas{opacity:0}
+body.zen-mode #matrixCanvas{opacity:.35}
+
+/* Holographic Vignette + Subtle Perspective Grid + Sweep Beam */
+.holo-atmos{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 42%,transparent 18%,rgba(2,5,8,.76) 100%),
+    linear-gradient(180deg,rgba(var(--g-rgb),.04) 0%,transparent 22%,transparent 78%,rgba(var(--o-rgb),.05) 100%);
+}
 .scanlines{
-  z-index:8;opacity:.045;
-  background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.35) 4px 5px)
+  position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.08;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(var(--g-rgb),.32) 3px,transparent 4px);
 }
-.story{
-  position:relative;z-index:2;width:100%;min-height:100svh;
-  display:flex;justify-content:center;align-items:center;padding:30px 18px 48px
+.beam{
+  position:fixed;left:0;right:0;top:-20vh;height:18vh;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,transparent,rgba(var(--g-rgb),.06),transparent);
+  transform:translateY(0);animation:beamSweep 9s linear infinite;will-change:transform;
 }
-.content{width:100%;max-width:860px;margin:auto;text-align:center;position:relative}
+body.fx-off .beam,body.fx-off .scanlines{opacity:0}
+@keyframes beamSweep{from{transform:translateY(-20vh)}to{transform:translateY(140vh)}}
 
+.shell{position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column}
 
-/* TOP BAR */
-.top{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:12px 16px;border:1px solid var(--line);
-  background:rgba(4,8,10,.78);
-  border-radius:12px;color:var(--dim);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 28px rgba(0,0,0,.45);
-  font-size:11.5px;letter-spacing:1.3px;text-align:left
+/* ==================== TOP HUD BAR ==================== */
+.hud-bar{
+  position:sticky;top:0;z-index:40;height:62px;
+  background:rgba(2,6,10,.84);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 4px 28px rgba(0,0,0,.65),0 1px 0 rgba(var(--g-rgb),.18);
 }
-.top-right{display:flex;align-items:center;gap:12px}
-.live{color:var(--g);white-space:nowrap}
-.dot{
-  display:inline-block;width:6px;height:6px;border-radius:50%;
-  background:var(--g);margin-right:6px;animation:blink 1.5s infinite
+.hud-in{
+  width:min(100%,var(--max));height:100%;margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
 }
-.system-tag{color:#91a69a;font-size:10px;letter-spacing:1px}
-
-/* HERO */
-.hero{position:relative;padding:20px 0 5px}
-.emblem-wrap{
-  height:clamp(145px,28vw,205px);display:flex;justify-content:center;
-  align-items:center;position:relative;margin:auto
-}
-.portal{
-  position:absolute;width:clamp(125px,29vw,185px);aspect-ratio:1;
-  border-radius:50%;border:1px solid rgba(var(--accent-rgb),.32);
-  box-shadow:0 0 24px rgba(var(--accent-rgb),.08),inset 0 0 20px rgba(var(--accent-rgb),.04);
-  animation:portalPulse 4s ease-in-out infinite
-}
-.portal:before,.portal:after{
-  content:"";position:absolute;inset:10%;
-  border:1px dashed rgba(214,165,108,.38);border-radius:50%;
-  animation:spin 18s linear infinite
-}
-.portal:after{
-  inset:22%;border:1px solid rgba(var(--accent-rgb),.3);
-  animation:spinReverse 13s linear infinite
-}
-.orbit{
-  position:absolute;width:clamp(155px,37vw,225px);aspect-ratio:1;
-  border:1px solid rgba(var(--accent-rgb),.15);border-radius:50%;
-  transform:rotateX(65deg) rotate(-20deg);animation:spin 22s linear infinite
-}
-.orbit:before,.orbit:after{
-  content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--g)
-}
-.orbit:before{top:15%;left:17%}
-.orbit:after{bottom:13%;right:17%;background:var(--o)}
-.emblem{
-  position:relative;z-index:3;display:grid;place-items:center;
-  width:clamp(82px,19vw,115px);aspect-ratio:1;
-  border:1px solid rgba(214,165,108,.65);border-radius:50%;color:var(--o);
-  background:radial-gradient(circle,rgba(214,165,108,.14),rgba(0,0,0,.95) 70%);
-  font-size:clamp(56px,14vw,82px);line-height:1;
-  text-shadow:0 0 15px var(--o);cursor:pointer;outline:none;
-  animation:float 4s ease-in-out infinite;transition:filter .3s,box-shadow .3s
-}
-.emblem:hover,.emblem:focus-visible{filter:brightness(1.35)}
-.genesis-hint{
-  position:absolute;top:calc(50% + clamp(55px,13vw,72px));left:50%;
-  transform:translateX(-50%);color:var(--g);font-size:10px;
-  letter-spacing:2px;white-space:nowrap;opacity:.8;
-  animation:hintPulse 2s infinite;pointer-events:none;z-index:4
-}
-.genesis-hint span{display:block;font-size:17px;margin-top:3px}
 .brand{
-  color:var(--o);font-size:clamp(22px,6vw,42px);font-weight:bold;
-  letter-spacing:clamp(2px,1vw,6px);overflow-wrap:anywhere;min-height:1.3em
+  display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
+  font-weight:800;font-size:17px;letter-spacing:-.02em;
 }
-.sub{margin-top:10px;color:#d6e3db;font-size:12px;font-weight:500;letter-spacing:clamp(2px,.75vw,4px)}
-.hero-caption{margin-top:10px;color:#b3c4ba;font-size:10.5px;letter-spacing:2px}
-.rule{
-  width:85%;height:1px;margin:23px auto;
-  background:linear-gradient(90deg,transparent,var(--g),var(--o),var(--g),transparent)
+.brand-hex{
+  width:32px;height:32px;display:grid;place-items:center;
+  clip-path:polygon(25% 4%,75% 4%,98% 50%,75% 96%,25% 96%,2% 50%);
+  background:linear-gradient(135deg,rgba(var(--o-rgb),.28),rgba(var(--g-rgb),.18));
+  color:var(--o);font-size:16px;font-weight:800;
+  text-shadow:0 0 12px rgba(var(--o-rgb),.8);
 }
+.brand em{font-style:normal;color:var(--o);text-shadow:0 0 14px rgba(var(--o-rgb),.45)}
+.brand-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--g);
+  box-shadow:0 0 10px var(--g);margin-left:2px;animation:pulse 1.8s infinite;
+}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
 
-/* ECOSYSTEM NAVIGATION — PREMIUM PRIORITY HIERARCHY (2 / 2) */
-.ecosystem-head{
-  display:flex;justify-content:space-between;align-items:center;
-  max-width:840px;margin:0 auto 14px;padding:0 4px;
-  color:var(--dim);font-size:10px;letter-spacing:1.8px;text-transform:uppercase
+.hud-nav{display:flex;align-items:center;gap:6px}
+.nav-btn{
+  position:relative;height:36px;padding:0 16px;
+  border:1px solid transparent;background:transparent;
+  color:var(--ink-2);font-family:var(--mono);font-size:11.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  clip-path:var(--cut-sm);transition:color .14s,background .14s,border-color .14s;
 }
-.ecosystem-head span:first-child{color:var(--g);font-weight:600}
-.navigation{
-  width:100%;max-width:840px;margin:0 auto 30px;
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px
+.nav-btn:hover{color:var(--g);background:rgba(var(--g-rgb),.07)}
+.nav-btn.active{
+  color:#02110b;background:var(--g);
+  box-shadow:0 0 20px rgba(var(--g-rgb),.38);
 }
-.nav-button{
-  --accent:var(--g);--accent-rgb:165,185,173;
-  position:relative;isolation:isolate;grid-column:span 2;
-  min-width:0;min-height:118px;
-  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
-  gap:8px;padding:16px 15px 14px;overflow:hidden;border-radius:14px;
-  border:1px solid rgba(var(--accent-rgb),.36);
+.nav-btn:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+
+.hud-tools{display:flex;align-items:center;gap:6px}
+.tbtn{
+  height:34px;min-width:36px;padding:0 10px;
+  border:1px solid var(--line);background:rgba(3,10,15,.8);
+  color:var(--ink-2);font-family:var(--mono);font-size:11px;font-weight:600;
+  letter-spacing:.06em;clip-path:var(--cut-sm);
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  white-space:nowrap;transition:border-color .14s,color .14s,background .14s,box-shadow .14s;
+}
+.tbtn:hover{border-color:var(--g);color:var(--g)}
+.tbtn.on{
+  border-color:var(--g);color:var(--g);background:rgba(var(--g-rgb),.14);
+  box-shadow:inset 0 0 12px rgba(var(--g-rgb),.22);
+}
+.tbtn:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.mob-toggle{display:none}
+.mob-nav{
+  display:none;position:sticky;top:62px;z-index:39;padding:10px 14px 12px;
+  background:rgba(2,6,10,.96);border-bottom:1px solid var(--line);
+  flex-direction:column;gap:8px;box-shadow:0 12px 28px rgba(0,0,0,.6);
+}
+.mob-nav.open{display:flex}
+.mob-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mob-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mob-nav .nav-btn{
+  height:42px;border:1px solid var(--line);background:rgba(3,12,18,.88);
+  color:var(--ink-2);padding:0 8px;font-size:11.5px;letter-spacing:.08em;
+}
+.mob-nav .nav-btn.active{
+  color:#02110b;background:var(--g);border-color:var(--g);
+  box-shadow:0 0 16px rgba(var(--g-rgb),.32);
+}
+.mob-tools .tbtn{height:40px;font-size:11px}
+
+/* ==================== MAIN WRAPPER ==================== */
+main.wrap{
+  width:min(100%,var(--max));margin:0 auto;padding:30px 20px 44px;flex:1;
+}
+.view{display:none}
+.view.active{display:block;animation:holoIn .16s ease-out}
+@keyframes holoIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* Reusable Holographic Card Frame */
+.holo-card{
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--line);
+  clip-path:var(--cut);
+  box-shadow:inset 0 1px 0 rgba(var(--g-rgb),.28),0 18px 46px rgba(0,0,0,.55);
+}
+.holo-card::before,.holo-card::after{
+  content:"";position:absolute;width:16px;height:16px;pointer-events:none;
+  border-color:var(--g);border-style:solid;opacity:.75;
+}
+.holo-card::before{top:0;right:0;border-width:2px 2px 0 0}
+.holo-card::after{bottom:0;left:0;border-width:0 0 2px 2px}
+
+/* ==================== HUB VIEW ==================== */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:20px;align-items:stretch;margin-bottom:20px;
+}
+.hero-left{
+  padding:clamp(26px,4vw,42px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:22px;
   background:
-    radial-gradient(circle at 95% 0%,rgba(var(--accent-rgb),.12),transparent 58%),
-    linear-gradient(155deg,rgba(10,16,19,.80),rgba(3,6,8,.86));
-  
-  color:var(--accent);text-decoration:none;text-align:left;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.42);
-  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease,transform .25s ease;
-  animation:hubReveal .65s both
+    radial-gradient(circle at 88% 12%,rgba(var(--g-rgb),.12),transparent 46%),
+    radial-gradient(circle at 10% 90%,rgba(var(--o-rgb),.12),transparent 46%),
+    var(--panel);
 }
-.nav-button.nav-featured{
-  grid-column:span 3;min-height:148px;padding:20px 20px 18px;
-  border-color:rgba(var(--accent-rgb),.58);
-  background:
-    radial-gradient(circle at 92% 12%,rgba(var(--accent-rgb),.22),transparent 56%),
-    linear-gradient(150deg,rgba(var(--accent-rgb),.14),rgba(4,8,10,.84) 64%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(var(--accent-rgb),.08)
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--g);
 }
-.nav-button.nav-secondary{grid-column:span 3;min-height:106px;padding:15px 18px 14px}
-.nav-top-row{
-  position:relative;z-index:2;width:100%;
-  display:flex;align-items:center;justify-content:space-between;gap:8px
+.kicker::before{content:"";width:18px;height:1px;background:var(--g);box-shadow:0 0 8px var(--g)}
+.hero-title{
+  margin:14px 0 0;font-size:clamp(42px,6.8vw,74px);font-weight:900;
+  line-height:.96;letter-spacing:-.045em;color:var(--ink);
+  text-shadow:0 0 28px rgba(var(--g-rgb),.18);
+  transition:text-shadow .2s;
 }
-.nav-rank{
-  color:rgba(var(--accent-rgb),.92);font-size:9.5px;letter-spacing:1.1px;font-weight:700
+.hero-title:hover{
+  text-shadow:-2px 0 rgba(var(--c-rgb),.55),2px 0 rgba(var(--o-rgb),.55),0 0 28px rgba(var(--g-rgb),.32);
 }
-.nav-button.nav-featured .nav-rank{font-size:10px;letter-spacing:1.3px;color:var(--accent)}
-.nav-badge{
-  padding:3px 7px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:999px;
-  background:rgba(var(--accent-rgb),.16);color:#f4fbf7;
-  font-size:8px;font-weight:700;letter-spacing:.9px;white-space:nowrap
+.hero-title span{
+  color:var(--o);
+  text-shadow:0 0 26px rgba(var(--o-rgb),.38);
 }
-.nav-button.nav-featured .nav-badge{font-size:8.5px;padding:3px 8px}
-.nav-body{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px;width:100%}
-.nav-title{
-  font-size:clamp(12px,1.2vw,14px);font-weight:700;letter-spacing:.7px;
-  line-height:1.3;color:#f3f8f5;text-align:left
+.hero-desc{
+  margin:16px 0 0;font-size:clamp(14.5px,1.6vw,16.5px);
+  color:var(--ink-2);max-width:46ch;line-height:1.6;
 }
-.nav-button.nav-featured .nav-title{
-  font-size:clamp(16px,1.8vw,20px);letter-spacing:1px;color:#ffffff
-}
-.nav-button small{
-  font-family:var(--sans);color:#c4d2ca;font-size:11.5px;font-weight:400;
-  letter-spacing:.1px;line-height:1.45;text-align:left
-}
-.nav-button.nav-featured small{font-size:12.5px;color:#d6e2db;max-width:40ch}
-.nav-access{
-  position:relative;z-index:2;margin-top:2px;
-  font-size:9.5px;font-weight:600;letter-spacing:1px;color:var(--accent)
-}
-.nav-button:before{
-  content:"";position:absolute;z-index:0;top:-50%;left:-75%;width:42%;height:200%;
-  pointer-events:none;opacity:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),rgba(255,255,255,.18),transparent);
-  transform:skewX(-22deg) translateX(-180%);transition:transform .65s ease,opacity .25s ease
-}
-.nav-button:hover:before{opacity:1;transform:skewX(-22deg) translateX(460%)}
-.nav-button:nth-child(2){animation-delay:.06s}
-.nav-button:nth-child(3){animation-delay:.12s}
-.nav-button:nth-child(4){animation-delay:.18s}
-.nav-button:nth-child(5){animation-delay:.24s}
-.nav-button:nth-child(6){animation-delay:.30s}
-.nav-button:nth-child(7){animation-delay:.36s}
-.nav-button:hover{
-  border-color:var(--accent);transform:translateY(-3px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 36px rgba(0,0,0,.55),0 0 24px rgba(var(--accent-rgb),.22)
-}
-.nav-button:active{transform:translateY(0) scale(.985)}
-.nav-button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 
-.nav-bitcoin{--accent:#f7931a;--accent-rgb:247,147,26}
-.nav-terminal{--accent:#5eead4;--accent-rgb:94,234,212}
-.nav-simulasi{--accent:#8b9cff;--accent-rgb:139,156,255}
-.nav-blog{--accent:#a5c7b4;--accent-rgb:165,199,180}
+.btn-holo-pri{
+  height:44px;padding:0 22px;border:1px solid var(--o);
+  background:linear-gradient(135deg,var(--o),#d97300);color:#0b0500;
+  font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  clip-path:var(--cut-sm);display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 0 24px rgba(var(--o-rgb),.32);transition:transform .14s,filter .14s;
+}
+.btn-holo-pri:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn-holo-sec{
+  height:44px;padding:0 20px;border:1px solid var(--line-bright);
+  background:rgba(var(--g-rgb),.08);color:var(--g);
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  clip-path:var(--cut-sm);display:inline-flex;align-items:center;gap:8px;
+  transition:transform .14s,background .14s,color .14s;
+}
+.btn-holo-sec:hover{transform:translateY(-2px);background:rgba(var(--g-rgb),.18);color:var(--g-head)}
+.btn-holo-pri:focus-visible,.btn-holo-sec:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-/* ARCHIVE CATEGORY FILTERS */
-.archive-filters{
-  display:flex;justify-content:center;flex-wrap:wrap;gap:6px;
-  margin:4px auto 14px;max-width:680px
+.hero-term{
+  display:block;padding:11px 14px;min-height:46px;
+  border:1px solid var(--line);background:rgba(1,5,8,.82);
+  font-family:var(--mono);font-size:11.5px;line-height:1.55;
+  color:var(--ink-2);overflow-wrap:anywhere;word-break:break-word;
 }
-.filter-chip{
-  min-height:26px;padding:4px 9px;border-radius:999px;
-  border:1px solid rgba(var(--accent-rgb),.22);
-  background:rgba(0,0,0,.45);color:var(--dim);
-  font-size:9px;letter-spacing:.7px;cursor:pointer;transition:.2s
+.hero-term b{color:var(--o);white-space:nowrap;margin-right:7px}
+.hero-term span{color:var(--g);white-space:normal;vertical-align:baseline}
+.term-cur{
+  display:inline-block;width:7px;height:13px;margin-left:4px;vertical-align:-2px;
+  background:var(--g);box-shadow:0 0 8px var(--g);animation:tBlink .85s steps(1) infinite;
 }
-.filter-chip:hover{border-color:var(--g);color:var(--g)}
-.filter-chip.active{
-  border-color:var(--o);color:var(--o);
-  background:rgba(214,165,108,.1);font-weight:bold
-}
-.boot-skip{
-  margin-top:18px;color:#6f8377;font-size:9px;letter-spacing:1.4px;
-  cursor:pointer;opacity:.85;transition:color .2s
-}
-.boot-skip:hover{color:var(--g)}
+@keyframes tBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
 
-/* GLOBAL THEME */
-.matrix-panel{
-  position:relative;margin:24px auto 22px;padding:18px 15px;
-  border:1px solid var(--line);border-radius:12px;
-  background:linear-gradient(145deg,rgba(5,12,10,.98),rgba(1,3,4,.98));
-  box-shadow:0 0 20px rgba(var(--accent-rgb),.055);overflow:hidden
+/* Distinct Genesis-inspired Hologram Micro-Animations */
+.holo-reticle{
+  position:relative;width:44px;height:44px;display:inline-grid;place-items:center;flex-shrink:0;
 }
-.matrix-panel:before{
-  content:"";position:absolute;top:0;left:0;width:100%;height:1px;
-  background:linear-gradient(90deg,transparent,var(--g),transparent)
+.holo-reticle::before,.holo-reticle::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
 }
-.control-heading{color:var(--g);font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:8px}
-.control-description{color:#a0ada5;font-size:10px;letter-spacing:.5px;line-height:1.8;margin-bottom:15px}
-.color-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:center}
-.color-option{
-  --option-accent:#a5b9ad;min-width:0;min-height:48px;padding:7px 3px;
-  display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(255,255,255,.12);border-radius:8px;
-  background:rgba(0,0,0,.45);color:#b3c1b8;font-size:9px;
-  letter-spacing:.4px;line-height:1.4;text-align:center;transition:.2s
+.holo-reticle::before{
+  inset:0;border:1px dashed rgba(var(--g-rgb),.55);animation:spinCW 12s linear infinite;
 }
-.color-option:hover,.color-option.active{
-  border-color:var(--option-accent);color:var(--option-accent);background:rgba(255,255,255,.025)
+.holo-reticle::after{
+  inset:8px;border:1px solid rgba(var(--o-rgb),.65);border-top-color:transparent;border-bottom-color:transparent;
+  animation:spinCCW 7s linear infinite;
 }
-.color-option.active{border-width:2px;font-weight:bold}
-.color-option:focus-visible{outline:2px solid var(--option-accent);outline-offset:3px}
-.matrix-status{margin-top:15px;color:#b0beb5;font-size:10px;letter-spacing:1px;line-height:1.8}
-.matrix-status strong{color:var(--g)}
+.holo-reticle i{
+  width:7px;height:7px;background:var(--g);transform:rotate(45deg);
+  box-shadow:0 0 10px var(--g);animation:nodePulse 2.2s ease-in-out infinite;
+}
+.holo-tri{
+  position:relative;width:42px;height:42px;display:inline-grid;place-items:center;flex-shrink:0;
+}
+.holo-tri svg{width:42px;height:42px;overflow:visible;animation:spinCW 18s linear infinite}
+.holo-tri .inner-hex{transform-origin:50% 50%;animation:spinCCW 10s linear infinite}
+.eco-card .eco-scan{
+  position:absolute;top:0;left:-60%;width:45%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--acc),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.eco-card:hover .eco-scan{opacity:.9;animation:cardSweep 1.15s ease-out}
+.spot-radar{
+  width:18px;height:18px;border-radius:50%;border:1px solid rgba(var(--o-rgb),.5);
+  position:relative;display:inline-block;flex-shrink:0;
+}
+.spot-radar::after{
+  content:"";position:absolute;inset:4px;border-radius:50%;
+  background:var(--o);box-shadow:0 0 8px var(--o);animation:nodePulse 2s ease-in-out infinite;
+}
+.tele{position:relative;overflow:hidden}
+.tele::before{
+  content:"";position:absolute;top:0;left:-100%;width:60%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(var(--g-rgb),.6),transparent);
+  animation:teleSweep 6s ease-in-out infinite;
+}
+.tele:nth-child(2)::before{animation-delay:1.5s}
+.tele:nth-child(3)::before{animation-delay:3s}
+.tele:nth-child(4)::before{animation-delay:4.5s}
+body.fx-off .holo-reticle::before,
+body.fx-off .holo-reticle::after,
+body.fx-off .holo-tri svg,
+body.fx-off .holo-tri .inner-hex,
+body.fx-off .tele::before{animation:none!important}
 
-/* TERMINAL */
-.terminal-box{padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(4,8,10,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);text-align:left}
-.terminal{color:#cbe0d3;font-size:12.5px;line-height:1.8;overflow-wrap:anywhere;min-height:18px}
-.terminal b{color:var(--o);font-weight:normal}
-.cursor{display:inline-block;width:6px;height:13px;margin-left:4px;vertical-align:middle;background:var(--g);animation:blink 1s infinite}
-.scan{width:100%;max-width:400px;height:2px;margin:17px auto 22px;overflow:hidden;background:#102019}
-.scan:after{content:"";display:block;width:35%;height:100%;background:linear-gradient(90deg,transparent,var(--g),transparent);animation:sweep 2.3s ease-in-out infinite}
+@keyframes spinCW{to{transform:rotate(360deg)}}
+@keyframes spinCCW{to{transform:rotate(-360deg)}}
+@keyframes nodePulse{0%,100%{opacity:.55;transform:scale(.85) rotate(45deg)}50%{opacity:1;transform:scale(1.18) rotate(45deg)}}
+@keyframes cardSweep{from{left:-60%}to{left:120%}}
+@keyframes teleSweep{0%,60%{left:-100%}100%{left:140%}}
 
-/* ARCHIVE */
-.archive-panel{
-  position:relative;padding:26px clamp(15px,4vw,32px);
-  border:1px solid var(--line);border-radius:16px;
-  background:linear-gradient(155deg,rgba(7,12,11,.82),rgba(3,6,8,.88));
-  
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 16px 42px rgba(0,0,0,.5);overflow:hidden
+/* Satoshi Quote Context Box */
+.d-context{
+  max-width:60ch;margin:20px auto 0;padding:12px 16px;
+  border:1px solid rgba(var(--g-rgb),.22);
+  border-left:2px solid var(--g);
+  background:rgba(var(--g-rgb),.045);
+  text-align:left;font-size:13px;line-height:1.6;color:var(--ink-2);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);
 }
-.archive-panel:before{
-  content:"ARCHIVE ACCESS";position:absolute;top:0;left:50%;
-  transform:translate(-50%,-1px);padding:4px 13px;border:1px solid var(--line);
-  border-top:0;border-radius:0 0 6px 6px;background:#030806;color:#a9bdb0;
-  font-size:9px;letter-spacing:2px
-}
-.quote-label{margin:13px 0 16px;color:var(--o);font-size:11px;letter-spacing:1.5px;line-height:1.7}
-.quote{font-family:var(--sans);min-height:4.6em;color:#f3f9f5;font-size:clamp(17px,3.2vw,24px);line-height:1.6;font-weight:600;letter-spacing:-.01em;overflow-wrap:break-word}
-.author{margin-top:18px;color:var(--o);font-size:12px;font-weight:700;letter-spacing:2px}
-.quote-date{margin-top:9px;color:#c2d1c8;font-size:11px;letter-spacing:.9px;line-height:1.7}
-.archive-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 20px;margin-top:20px;color:#b0beb5;font-size:10px;letter-spacing:1px}
-.archive-meta span:before{content:"◆";color:var(--g);font-size:8px;margin-right:6px}
-.progress{height:3px;max-width:380px;margin:17px auto 0;border-radius:10px;overflow:hidden;background:#102019}
-.progress-fill{height:100%;width:4%;background:var(--g);transition:width .45s}
-.archive-count{margin-top:10px;color:#b0beb5;font-size:10px;letter-spacing:2px}
-.footer{margin-top:21px;color:#c0d8cb;font-size:11px;letter-spacing:2px}
-.footer strong{color:var(--g);font-weight:700}
-.genesis-uptime{
-  display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;
-  margin-top:12px;padding:7px 14px;border:1px solid rgba(var(--accent-rgb),.26);
-  border-radius:999px;background:rgba(0,0,0,.62);color:var(--dim);
-  font-size:10px;letter-spacing:1.1px
-}
-.genesis-uptime strong{color:var(--o);font-weight:700}
-.genesis-uptime .up-dot{width:6px;height:6px;border-radius:50%;background:var(--g);display:inline-block;animation:blink 1.6s infinite}
-.viz-bars{
-  display:flex;justify-content:center;align-items:flex-end;gap:3px;
-  height:26px;max-width:220px;margin:12px auto 6px;padding:2px 4px;
-  border-bottom:1px solid rgba(var(--accent-rgb),.22)
-}
-.viz-bar{
-  flex:1;min-width:5px;height:4px;border-radius:2px 2px 0 0;
-  background:linear-gradient(to top,var(--g),var(--o));
-  opacity:.85;transition:height .07s linear
-}
-.shockwave{
-  position:absolute;left:50%;top:50%;width:90px;height:90px;
-  border-radius:50%;border:2px solid var(--o);
-  transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;z-index:2
-}
-.shockwave.pulse{animation:shockPulse .85s ease-out forwards}
-@keyframes shockPulse{
-  0%{opacity:.9;transform:translate(-50%,-50%) scale(.9)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(3.4)}
+.d-context strong{
+  display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;
+  letter-spacing:.14em;color:var(--g);margin-bottom:4px;text-transform:uppercase;
 }
 
-/* CONTROLS */
-.controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin-top:19px}
-button,select{
-  min-height:36px;padding:8px 11px;border:1px solid var(--line);
-  border-radius:7px;background:rgba(2,8,6,.96);color:var(--g);
-  font-size:10px;letter-spacing:.6px;cursor:pointer;
-  transition:background .2s,border-color .2s,box-shadow .2s,transform .2s
+/* Right: 3D Holographic Geodesic Core */
+.hero-core{
+  padding:20px;display:flex;flex-direction:column;align-items:center;
+  justify-content:space-between;text-align:center;
+  background:radial-gradient(circle at 50% 48%,rgba(var(--g-rgb),.13),transparent 58%),var(--panel);
 }
-button:hover,select:hover{border-color:var(--g);background:rgba(var(--accent-rgb),.08)}
-button:active{transform:scale(.97)}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+.core-meta{
+  width:100%;display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-3);
+}
+.holo-sphere-wrap{
+  position:relative;width:236px;height:236px;max-width:100%;
+  display:grid;place-items:center;margin:4px auto;
+}
+#holo3d{width:236px;height:236px;max-width:100%;display:block;pointer-events:none}
+.core-trigger{
+  position:absolute;width:82px;height:82px;border-radius:50%;
+  border:1px solid rgba(var(--o-rgb),.65);
+  background:radial-gradient(circle at 35% 30%,rgba(var(--o-rgb),.32),rgba(2,5,8,.85) 75%);
+  color:var(--o);font-size:44px;font-weight:800;line-height:1;
+  text-shadow:0 0 20px rgba(var(--o-rgb),.9);
+  box-shadow:0 0 32px rgba(var(--o-rgb),.26),inset 0 0 18px rgba(var(--o-rgb),.18);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.core-trigger:hover{transform:scale(1.09);box-shadow:0 0 46px rgba(var(--o-rgb),.5)}
+.core-trigger:focus-visible{outline:2px solid var(--g);outline-offset:4px}
+.core-cap{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--g);
+}
 
-/* AUDIO — MINIMALIST */
-.audio-panel{
-  max-width:440px;margin:26px auto 0;padding:14px 16px;
-  border:1px solid var(--line);border-radius:12px;background:rgba(2,5,6,.92);
-  display:flex;flex-direction:column;align-items:center;gap:8px
+/* Telemetry Strip */
+.tele-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px;
 }
-.audio-top{
-  width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px
+.tele{
+  padding:13px 16px;border:1px solid var(--line);background:var(--panel);
+  clip-path:var(--cut-sm);display:flex;flex-direction:column;gap:3px;
 }
-.audio-heading{color:var(--o);font-size:10.5px;letter-spacing:1.6px;margin:0;text-align:left}
-.audio-status{color:#a8b9ae;font-size:9.5px;letter-spacing:.8px;margin:0;line-height:1.5}
-.audio-status strong{color:var(--g)}
-.volume-control{
-  display:flex;justify-content:center;align-items:center;gap:10px;
-  width:100%;max-width:260px;margin:2px auto 0;color:var(--g);font-size:9.5px;letter-spacing:1px
+.tele small{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;
 }
-.volume-control input{flex:1;min-width:90px;accent-color:var(--g);cursor:pointer}
-#volumeValue{min-width:32px;color:var(--o);text-align:right}
-.hint{margin-top:20px;color:#aabbb0;font-size:10px;letter-spacing:.8px;line-height:2}
-.secret-signal{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:19px;
-  padding:8px 13px;border:1px solid rgba(214,165,108,.3);border-radius:20px;
-  color:#c1a783;background:rgba(214,165,108,.025);font-size:9px;letter-spacing:1.5px;
-  cursor:pointer;transition:.25s
+.tele strong{
+  font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);
 }
-.secret-signal:hover{border-color:var(--o);color:var(--o)}
-.secret-signal span{color:var(--o);animation:blink 2s infinite}
-.clock{position:fixed;right:14px;bottom:calc(11px + var(--safe));z-index:9;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.95);color:#b0beb5;font-size:10px;letter-spacing:1px;pointer-events:none}
+.tele.g strong{color:var(--g);text-shadow:0 0 12px rgba(var(--g-rgb),.35)}
+.tele.o strong{color:var(--o);text-shadow:0 0 12px rgba(var(--o-rgb),.35)}
 
-/* BOOT */
-.boot{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:center;padding:25px;background:#000;transition:opacity .8s,visibility .8s}
-.boot.hide{opacity:0;visibility:hidden;pointer-events:none}
-.boot-inner{width:100%;max-width:490px}
-.boot-logo{margin-bottom:10px;color:var(--o);font-size:clamp(23px,6vw,34px);font-weight:bold;letter-spacing:3px}
-.boot-subtitle{margin-bottom:28px;color:#a0b4a7;font-size:10px;letter-spacing:3px}
-.boot-line{color:#b8c9be;font-size:12px;line-height:2.1;overflow-wrap:anywhere}
-.boot-line span{color:var(--g)}
-.boot-progress{height:3px;margin-top:20px;overflow:hidden;background:#102019}
-.boot-progress div{width:0;height:100%;background:var(--g);transition:width .2s}
-.boot-foot{margin-top:13px;color:#9eafa4;font-size:10px;letter-spacing:1.5px}
+/* Ecosystem Hologram Grid */
+.sec-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;
+}
+.sec-head h2{
+  margin:0;font-family:var(--mono);font-size:12px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--g);
+}
+.sec-head button{
+  border:0;background:transparent;padding:0;
+  font-family:var(--mono);font-size:11px;color:var(--o);letter-spacing:.08em;
+}
+.sec-head button:hover{text-decoration:underline}
 
-/* MODALS */
-.modal{position:fixed;inset:0;z-index:30;display:none;justify-content:center;align-items:center;padding:18px;background:rgba(0,0,0,.9);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.eco-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:24px;
+}
+.eco-card{
+  --acc:var(--g);--acc-rgb:var(--g-rgb);
+  padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  border-color:rgba(var(--acc-rgb),.32);
+  background:radial-gradient(circle at 95% 5%,rgba(var(--acc-rgb),.12),transparent 48%),var(--panel);
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.eco-card::before,.eco-card::after{border-color:var(--acc)}
+.eco-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(var(--acc-rgb),.8);
+  background:radial-gradient(circle at 95% 5%,rgba(var(--acc-rgb),.2),transparent 52%),var(--panel-hover);
+}
+.eco-card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.eco-card.c-btc{--acc:#f7931a;--acc-rgb:247,147,26}
+.eco-card.c-term{--acc:#2dd4bf;--acc-rgb:45,212,191}
+.eco-card.c-sim{--acc:#818cf8;--acc-rgb:129,140,248}
+.eco-card.c-blog{--acc:#00ffaa;--acc-rgb:0,255,170}
+.eco-top{display:flex;justify-content:space-between;align-items:center}
+.eco-id{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--acc)}
+.eco-badge{
+  padding:2px 8px;border:1px solid rgba(var(--acc-rgb),.5);
+  background:rgba(var(--acc-rgb),.14);font-family:var(--mono);
+  font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--ink);
+}
+.eco-title{margin:10px 0 6px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.eco-desc{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.eco-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding-top:12px;border-top:1px solid rgba(255,255,255,.08);
+  font-family:var(--mono);font-size:10.5px;color:var(--ink-3);min-width:0;
+}
+.eco-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eco-foot b{color:var(--acc);letter-spacing:.08em;flex-shrink:0}
+
+/* Spotlight & Utility Bar */
+.spot-card{padding:24px;margin-bottom:16px}
+.spot-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--o);
+}
+.spot-q{
+  margin:14px 0 12px;font-size:clamp(18px,2.3vw,23px);font-weight:600;
+  line-height:1.45;color:var(--ink);
+}
+.spot-foot{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-family:var(--mono);font-size:11px;color:var(--ink-3);
+}
+.spot-foot strong{color:var(--g)}
+
+.util-bar{
+  padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:12px;
+}
+.audio-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.audio-ctrl input[type="range"]{width:90px;accent-color:var(--g);cursor:pointer}
+.swatches{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sw-lbl{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.12em}
+.sw{
+  width:20px;height:20px;border:2px solid transparent;padding:0;
+  clip-path:polygon(25% 4%,75% 4%,98% 50%,75% 96%,25% 96%,2% 50%);
+  background:var(--c);transition:transform .12s,filter .12s;
+}
+.sw:hover{transform:scale(1.18)}
+.sw.active{filter:drop-shadow(0 0 6px var(--c));transform:scale(1.14);border-color:#fff}
+.sw:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+
+/* ==================== ARCHIVE & ABOUT DOSSIER ==================== */
+.arch-wrap{max-width:880px;margin:0 auto}
+.arch-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  margin-bottom:18px;flex-wrap:wrap;
+}
+.arch-head h2{margin:0;font-size:clamp(26px,3.6vw,36px);font-weight:900;letter-spacing:-.03em}
+.arch-head p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
+
+.arch-tools{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;
+}
+.search-in{
+  flex:1;min-width:210px;max-width:340px;height:38px;padding:0 13px;
+  border:1px solid var(--line);background:var(--panel-strong);
+  font-family:var(--mono);font-size:12px;color:var(--ink);
+  clip-path:var(--cut-sm);outline:none;
+}
+.search-in:focus{border-color:var(--g)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{
+  height:31px;padding:0 12px;border:1px solid var(--line);
+  background:var(--panel-strong);color:var(--ink-2);
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;
+  clip-path:var(--cut-sm);display:inline-flex;align-items:center;gap:5px;
+  white-space:nowrap;transition:border-color .14s,color .14s,background .14s;
+}
+.chip:hover{border-color:var(--g);color:var(--g)}
+.chip.active{
+  border-color:var(--o);color:var(--o);background:rgba(var(--o-rgb),.14);
+}
+.chip:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+
+.dossier{padding:0;overflow:hidden}
+.d-prog{height:3px;background:rgba(255,255,255,.07);width:100%}
+.d-prog i{display:block;height:100%;width:2%;background:linear-gradient(90deg,var(--o),var(--g));box-shadow:0 0 12px var(--g);transition:width .2s ease}
+.d-body{padding:clamp(28px,5vw,48px) clamp(20px,4.5vw,46px);text-align:center}
+.d-cat{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;
+  color:var(--o);text-transform:uppercase;
+}
+.d-quote{
+  margin:22px auto 0;max-width:62ch;min-height:3.6em;
+  font-size:clamp(20px,3vw,29px);font-weight:600;line-height:1.45;
+  letter-spacing:-.02em;color:var(--ink);overflow-wrap:break-word;
+}
+.d-author{
+  margin-top:26px;font-family:var(--mono);font-size:12px;font-weight:700;
+  letter-spacing:.18em;color:var(--g);
+}
+.d-date{
+  margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.08em;
+}
+.d-count{
+  margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-2);
+}
+.d-count-btn{
+  border:1px solid var(--line);background:rgba(var(--g-rgb),.06);color:var(--g);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  padding:5px 12px;clip-path:var(--cut-sm);margin-top:18px;display:inline-flex;align-items:center;gap:6px;
+}
+.d-count-btn:hover{border-color:var(--o);color:var(--o)}
+.jump-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px;
+}
+.jump-num{
+  height:36px;border:1px solid var(--line);background:rgba(0,0,0,.45);
+  color:var(--ink-2);font-family:var(--mono);font-size:11px;font-weight:600;
+  display:grid;place-items:center;clip-path:var(--cut-sm);
+}
+.jump-num.bm{border-color:rgba(var(--o-rgb),.65);color:var(--o)}
+.jump-num.cur{background:var(--g);color:#02100a;border-color:var(--g);font-weight:800}
+.jump-num:hover{border-color:var(--g);color:var(--g)}
+.eq-mini{
+  display:inline-flex;align-items:flex-end;gap:2px;height:14px;width:20px;flex-shrink:0;
+}
+.eq-mini i{
+  display:block;flex:1;height:3px;background:var(--g);opacity:.38;
+  transition:height .15s,opacity .15s;
+}
+body.audio-playing .eq-mini i{opacity:1;animation:eqPulse .75s ease-in-out infinite alternate}
+body.audio-playing .eq-mini i:nth-child(2){animation-delay:.18s;animation-duration:.62s}
+body.audio-playing .eq-mini i:nth-child(3){animation-delay:.34s;animation-duration:.82s}
+body.audio-playing .eq-mini i:nth-child(4){animation-delay:.12s;animation-duration:.68s}
+body.audio-playing .eq-mini i:nth-child(5){animation-delay:.28s;animation-duration:.78s}
+@keyframes eqPulse{from{height:3px}to{height:14px}}
+.d-ctrl{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
+
+.about-desc{
+  max-width:62ch;margin:16px auto 0;font-size:14.5px;color:var(--ink-2);line-height:1.65;
+}
+.about-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  max-width:660px;margin:22px auto 0;text-align:left;
+}
+.about-cell{
+  padding:12px 14px;border:1px solid var(--line);background:rgba(1,6,10,.72);
+  clip-path:var(--cut-sm);
+}
+.about-cell strong{
+  display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  color:var(--g);text-transform:uppercase;margin-bottom:3px;
+}
+.about-cell span{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.about-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+.dir-strip{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px;
+}
+.dir-btn{
+  padding:12px 10px;border:1px solid var(--line);background:var(--panel-strong);
+  clip-path:var(--cut-sm);text-align:left;transition:border-color .14s,background .14s;
+}
+.dir-btn:hover{border-color:var(--g);background:var(--panel-hover)}
+.dir-btn.active{border-color:var(--o);background:rgba(var(--o-rgb),.12)}
+.dir-btn small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--o);font-weight:700}
+.dir-btn b{display:block;font-size:12.5px;margin-top:3px;color:var(--ink)}
+.dir-btn span{display:block;font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ==================== FOOTER ==================== */
+footer.foot{
+  border-top:1px solid var(--line);background:rgba(2,6,10,.86);
+  padding:15px 20px calc(15px + var(--safe-b));
+}
+.foot-in{
+  width:min(100%,var(--max));margin:0 auto;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;color:var(--ink-3);
+}
+.foot-in strong{color:var(--g);letter-spacing:.08em}
+.foot-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.foot-links button{border:0;background:transparent;padding:0;color:var(--ink-2);font-size:11px}
+.foot-links button:hover{color:var(--o)}
+
+/* ==================== MODALS ==================== */
+.modal{
+  position:fixed;inset:0;z-index:80;display:none;
+  align-items:center;justify-content:center;padding:18px;
+  background:rgba(1,4,7,.88);
+}
 .modal.open{display:flex}
-.modal-card{width:100%;max-width:540px;max-height:min(85svh,750px);overflow:auto;padding:clamp(17px,4vw,25px);border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 0 35px rgba(var(--accent-rgb),.08);text-align:left;overscroll-behavior:contain}
-.modal-heading{display:flex;align-items:center;gap:9px;margin-bottom:19px;color:var(--o);font-size:13px;letter-spacing:1.8px;line-height:1.7}
-.modal-card p{color:#c0d0c6;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
-.data-label{margin-top:18px;color:var(--dim);font-size:10px;letter-spacing:2px}
-.hash{color:var(--g);font-size:12px;line-height:1.8;overflow-wrap:anywhere;user-select:all}
-.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.modal-close{margin-left:auto}
-.console-input{width:100%;margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:8px;outline:none;background:#000;color:var(--g);font-size:13px}
-.console-output{min-height:70px;margin-top:15px;color:#b7c9be;font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
-.console-help{margin-top:15px;color:var(--dim);font-size:11px;line-height:1.9}
-.secret-message{padding:16px;margin-top:15px;border-left:2px solid var(--o);background:rgba(214,165,108,.04);color:#e9d3b4;font-size:13px;line-height:1.9}
-.toast{position:fixed;left:50%;bottom:calc(53px + var(--safe));z-index:60;max-width:calc(100vw - 30px);padding:11px 15px;border:1px solid var(--line);border-radius:8px;background:#030806;color:var(--g);font-size:11px;letter-spacing:1px;text-align:center;opacity:0;transform:translate(-50%,15px);pointer-events:none;transition:.3s}
+.modal-box{
+  width:min(100%,540px);max-height:min(86svh,720px);overflow:auto;
+  padding:24px;
+}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.modal-top h3{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--o)}
+.x-btn{
+  width:30px;height:30px;border:1px solid var(--line);background:rgba(0,0,0,.5);
+  color:var(--ink-2);display:grid;place-items:center;
+}
+.x-btn:hover{border-color:#ff4d5e;color:#ff4d5e}
+.modal-box p{margin:0 0 12px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.kv{padding:11px 13px;border:1px solid var(--line);background:rgba(0,0,0,.48);margin-bottom:8px}
+.kv small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-3);margin-bottom:3px}
+.kv div{font-family:var(--mono);font-size:12px;color:var(--g);overflow-wrap:anywhere;user-select:all}
+.modal-act{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+
+.cmd-in{
+  width:100%;height:42px;padding:0 13px;border:1px solid var(--line-bright);
+  background:rgba(0,0,0,.72);color:var(--g);font-family:var(--mono);font-size:13px;outline:none;
+}
+.cmd-out{
+  margin-top:10px;padding:12px;border:1px solid var(--line);background:rgba(0,0,0,.62);
+  min-height:96px;max-height:220px;overflow:auto;
+  font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink-2);
+  white-space:pre-wrap;overflow-wrap:break-word;
+}
+.secret-box{
+  padding:14px 16px;margin:12px 0;border-left:2px solid var(--o);
+  background:rgba(var(--o-rgb),.09);color:#ffe8c7;font-size:14px;line-height:1.65;
+}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + var(--safe-b));z-index:100;
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  padding:9px 16px;border:1px solid var(--g);background:rgba(2,8,12,.96);
+  color:var(--g);font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  clip-path:var(--cut-sm);transition:opacity .15s,transform .15s;
+}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-body.secret-mode .portal{border-color:rgba(214,165,108,.8)}
-body.secret-mode .emblem{color:#fff1d9;text-shadow:0 0 15px var(--o)}
-body.secret-mode .brand{animation:secretGlow 1.5s ease-in-out infinite alternate}
 
-/* ANIMATIONS */
-@keyframes blink{50%{opacity:.25}}
-@keyframes float{50%{transform:translateY(-7px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinReverse{to{transform:rotate(-360deg)}}
-@keyframes sweep{0%{transform:translateX(-120%)}100%{transform:translateX(390%)}}
-@keyframes portalPulse{0%,100%{opacity:.65;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
-@keyframes hintPulse{0%,100%{opacity:.35}50%{opacity:1}}
-@keyframes hubReveal{from{opacity:0}to{opacity:1}}
-@keyframes buttonShine{
-  0%,12%{transform:skewX(-22deg) translateX(-180%);opacity:0}
-  20%{opacity:1}
-  48%{transform:skewX(-22deg) translateX(560%);opacity:0}
-  100%{transform:skewX(-22deg) translateX(560%);opacity:0}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .tele-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eco-grid{grid-template-columns:1fr}
+  .dir-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-grid{grid-template-columns:1fr}
 }
-@keyframes secretGlow{from{text-shadow:0 0 10px var(--o)}to{text-shadow:0 0 25px var(--o)}}
-
-/* RESPONSIVE */
-@media(min-width:900px){
-  .content{max-width:860px}.hero{padding-top:26px}
-  .archive-panel{padding-top:28px;padding-bottom:28px}
-  .story{padding-top:34px;padding-bottom:56px}.navigation{gap:13px}
-}
-@media(max-width:650px){
-  .story{align-items:flex-start;padding:15px 13px calc(85px + var(--safe))}
-  .content{max-width:500px}.top{padding:9px 10px;font-size:10px}
-  .system-tag{display:none}.hero{padding-top:14px}.emblem-wrap{height:150px}
-  .rule{margin:18px auto}
-  .ecosystem-head{font-size:9px;letter-spacing:1.1px;margin-bottom:10px}
-  .navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:24px}
-  .nav-button,.nav-button.nav-secondary{grid-column:span 1;min-height:112px;border-radius:12px;padding:13px 11px 12px}
-  .nav-button.nav-featured{grid-column:span 2;min-height:126px;padding:16px 15px 14px}
-  .nav-title{font-size:12px}.nav-button small{font-size:10.5px;line-height:1.4}.nav-access{font-size:9px}
-  .nav-button.nav-featured .nav-title{font-size:16px}
-  .nav-button.nav-featured small{font-size:11.5px}
-  .nav-rank{font-size:8.5px}.nav-badge{font-size:7px;padding:2px 6px}
-  .filter-chip{font-size:8.5px;padding:5px 8px;min-height:26px}
-  .terminal-box{padding:11px}.terminal{font-size:11px}
-  .archive-panel{padding:20px 13px}
-  .quote{font-size:clamp(16px,4.4vw,21px);min-height:6em}
-  .controls{gap:6px}.controls button{min-height:34px;padding:8px 9px;font-size:9px}
-  .color-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-  .color-option{min-height:43px;font-size:9px}
-  .matrix-panel,.audio-panel{padding:14px 12px}
-  .hint{max-width:340px;margin-left:auto;margin-right:auto}
-  #matrix{opacity:1}
-}
-@media(max-width:370px){
-  .story{padding-left:10px;padding-right:10px}
-  .top{font-size:9px;letter-spacing:.6px}.live{font-size:9px}
-  .navigation{gap:8px}.nav-button,.nav-button.nav-secondary{grid-column:span 2;min-height:96px;padding:12px 12px}
-  .nav-title{font-size:12px}.nav-button small{font-size:10.5px}.nav-access{font-size:9px}
-  .quote{font-size:16px}.controls button{font-size:8px;padding:8px 7px}
-  .clock{right:8px;bottom:calc(8px + var(--safe));font-size:9px}
-  .color-option{font-size:8px}
-}
-@media(max-height:700px) and (min-width:651px){
-  .story{align-items:flex-start;padding-top:15px}
-  .hero{padding-top:7px}.emblem-wrap{height:130px}
-  .rule{margin:14px auto}.quote{min-height:4em}
-}
-@media(hover:hover){.nav-button:hover{translate:0 -2px;rotate:0deg}}
-@media(hover:none){.nav-button{animation:hubReveal .7s both}.nav-button:active{scale:.98}}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
-    animation-duration:.01ms!important;animation-iteration-count:1!important;
-    scroll-behavior:auto!important;transition-duration:.01ms!important
+@media(hover:none){
+  .nav-btn:hover,.tbtn:hover,.chip:hover,.dir-btn:hover,.eco-card:hover,.sw:hover,
+  .btn-holo-pri:hover,.btn-holo-sec:hover,.core-trigger:hover,.hero-title:hover{
+    transform:none;filter:none;box-shadow:none;
   }
+  .nav-btn:hover{color:var(--ink-2);background:transparent}
+  .nav-btn.active:hover{color:#02110b;background:var(--g)}
+  .mob-nav .nav-btn:hover{color:var(--ink-2);background:rgba(3,12,18,.88)}
+  .mob-nav .nav-btn.active:hover{color:#02110b;background:var(--g)}
+  .tbtn:hover{color:var(--ink-2);border-color:var(--line)}
+  .tbtn.on:hover{color:var(--g);border-color:var(--g)}
+  .chip:hover{color:var(--ink-2);border-color:var(--line)}
+  .chip.active:hover{color:var(--o);border-color:var(--o)}
+  .eco-card:hover{border-color:rgba(var(--acc-rgb),.32);background:radial-gradient(circle at 95% 5%,rgba(var(--acc-rgb),.12),transparent 48%),var(--panel)}
+  .nav-btn:active,.tbtn:active,.chip:active,.dir-btn:active,.btn-holo-pri:active,.btn-holo-sec:active{
+    transform:scale(.97);transition-duration:.06s;
+  }
+  .nav-btn:active,.tbtn:active,.chip:active{
+    border-color:var(--g)!important;color:var(--g)!important;background:rgba(var(--g-rgb),.14)!important;
+  }
+  .eco-card:active{border-color:rgba(var(--acc-rgb),.85)!important;transform:scale(.99)}
+}
+
+@media(max-width:680px){
+  .hud-nav,.desktop-only{display:none}
+  .mob-toggle{display:inline-flex;height:38px;min-width:40px;font-size:16px}
+  main.wrap{padding:18px 14px 36px}
+  .hud-in{padding:0 14px}
+  .hero-left{padding:22px 18px;gap:18px}
+  .hero-term{min-height:66px;font-size:11px;padding:10px 12px}
+  .hero-cta .btn-holo-pri,.hero-cta .btn-holo-sec{width:100%;justify-content:center;height:44px}
+  .holo-sphere-wrap,#holo3d{width:208px;height:208px}
+  .core-trigger{width:74px;height:74px;font-size:38px}
+  .tele-strip{gap:9px}
+  .tele{padding:11px 12px}
+  .tele strong{font-size:13.5px}
+  .eco-card{padding:18px}
+  .eco-title{font-size:19px}
+  .arch-head{gap:12px}
+  .holo-reticle,.holo-tri,.holo-tri svg{width:36px;height:36px}
+  .arch-tools{flex-direction:column;align-items:stretch}
+  .search-in{max-width:none;height:42px}
+  .arch-tools>div{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+  .arch-tools .chip{justify-content:center;height:38px}
+  .chips{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding-bottom:4px;margin-bottom:14px;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chips .chip{flex:0 0 auto;height:38px;padding:0 14px}
+  .d-body{padding:24px 16px}
+  .d-ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .d-ctrl .chip{justify-content:center;height:40px}
+  .about-cta .btn-holo-pri,.about-cta .btn-holo-sec{flex:1 1 100%;justify-content:center}
+  .dir-strip{grid-template-columns:1fr}
+  .util-bar{flex-direction:column;align-items:stretch;gap:14px;padding:14px}
+  .audio-ctrl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;width:100%}
+  .audio-ctrl input[type="range"]{width:100%}
+  .swatches{display:grid;grid-template-columns:auto repeat(8,1fr);align-items:center;gap:6px}
+  .sw{width:100%;max-width:28px;height:26px;justify-self:center}
+  .modal-box{padding:20px 16px}
+  .modal-act .btn-holo-pri,.modal-act .btn-holo-sec{flex:1 1 120px;justify-content:center}
+  .foot-in{flex-direction:column;text-align:center;gap:10px}
+  .foot-links{justify-content:center;gap:12px 16px}
+}
+@media(max-width:390px){
+  .tele-strip{grid-template-columns:1fr}
+  .swatches{grid-template-columns:repeat(4,1fr);gap:8px}
+  .sw-lbl{grid-column:1 / -1}
+  .sw{max-width:34px;height:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .beam{display:none}
 }
 </style>
 </head>
-
 <body>
-<canvas id="matrix" aria-hidden="true"></canvas>
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="vignette"></div>
+<canvas id="matrixCanvas" aria-hidden="true"></canvas>
+<div class="holo-atmos" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="beam" aria-hidden="true"></div>
 
-<div class="boot" id="boot">
-  <div class="boot-inner">
-    <div class="boot-logo">MASFERDBITCOIN</div>
-    <div class="boot-subtitle">DECENTRALIZED KNOWLEDGE SYSTEM</div>
-    <div class="boot-line" id="bootText">INITIALIZING GENESIS PROTOCOL...</div>
-    <div class="boot-progress"><div id="bootBar"></div></div>
-    <div class="boot-foot" id="bootFoot">SYSTEM STARTUP // 00%</div>
-    <button class="boot-skip" id="bootSkip" type="button" style="border:0;background:transparent;padding:6px 0">[ SKIP INTRO ↗ ]</button>
-  </div>
+<div class="shell">
+  <!-- TOP HUD -->
+  <header class="hud-bar">
+    <div class="hud-in">
+      <a class="brand" href="#hub" data-nav="hub">
+        <span class="brand-hex">₿</span>
+        <span>MasFerd<em>BTC</em></span>
+        <i class="brand-dot" aria-hidden="true"></i>
+      </a>
+
+      <nav class="hud-nav" aria-label="Navigasi utama">
+        <button class="nav-btn active" type="button" data-nav="hub" aria-current="page">Hub</button>
+        <button class="nav-btn" type="button" data-nav="archive">Arsip Satoshi</button>
+        <button class="nav-btn" type="button" data-nav="about">About</button>
+      </nav>
+
+      <div class="hud-tools">
+        <button class="tbtn desktop-only" id="btnSoundTop" type="button" aria-pressed="false" title="Genesis Symphony">♪</button>
+        <button class="tbtn on" id="btnFxTop" type="button" aria-pressed="true" title="Matrix Hologram FX">FX</button>
+        <button class="tbtn desktop-only" id="btnCmdTop" type="button" title="Command Console (Ctrl+K)">⌘K</button>
+        <button class="tbtn mob-toggle" id="mobToggle" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mob-nav" id="mobNav" aria-label="Menu seluler">
+    <div class="mob-row">
+      <button class="nav-btn active" type="button" data-nav="hub">Hub</button>
+      <button class="nav-btn" type="button" data-nav="archive">Arsip</button>
+      <button class="nav-btn" type="button" data-nav="about">About</button>
+    </div>
+    <div class="mob-row mob-tools">
+      <button class="tbtn" id="btnSoundMob" type="button" aria-pressed="false">♪ Symphony: OFF</button>
+      <button class="tbtn" id="btnCmdMob" type="button">&gt;_ Console</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- ==================== HUB ==================== -->
+    <section class="view active" id="view-hub" aria-label="MasFerdBTC Hub">
+      <div class="hero">
+        <div class="holo-card hero-left">
+          <div>
+            <div class="kicker">DON'T TRUST. VERIFY.</div>
+            <h1 class="hero-title">MasFerd<span>BTC</span></h1>
+            <p class="hero-desc">Portal ekosistem Bitcoin: data pasar &amp; on-chain, block explorer mainnet, simulasi lokal, panduan dari nol, dan 47 arsip Satoshi Nakamoto.</p>
+            <div class="hero-cta">
+              <button class="btn-holo-pri" type="button" data-nav="archive">Arsip Satoshi (47) →</button>
+              <button class="btn-holo-sec" type="button" data-nav="about">About Ekosistem</button>
+            </div>
+          </div>
+          <div class="hero-term" aria-live="off">
+            <b>root@masferdbtc:~$</b>
+            <span id="termLine"></span>
+            <i class="term-cur" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <aside class="holo-card hero-core" aria-label="Genesis Core 3D">
+          <div class="core-meta">
+            <span>BLOCK 000000</span>
+            <span>EST. 2009</span>
+          </div>
+          <div class="holo-sphere-wrap">
+            <canvas id="holo3d" width="236" height="236" aria-hidden="true"></canvas>
+            <button class="core-trigger" id="genesisButton" type="button" aria-label="Inspeksi Genesis Core Block 0">₿</button>
+          </div>
+          <div class="core-cap">SENTUH ₿ // GENESIS CORE</div>
+        </aside>
+      </div>
+
+      <div class="tele-strip">
+        <div class="tele g"><small>Bitcoin Uptime</small><strong id="uptimeVal">--</strong></div>
+        <div class="tele"><small>Waktu WIB</small><strong id="clockWib">--:--:--</strong></div>
+        <div class="tele o"><small>Arsip / Modul</small><strong>47 / 05</strong></div>
+        <div class="tele"><small>Tersimpan Lokal</small><strong id="bmHub">0</strong></div>
+      </div>
+
+      <div class="sec-head">
+        <h2>◈ 01 // Ekosistem MasFerdBTC</h2>
+        <button type="button" data-nav="about">Arsip About →</button>
+      </div>
+
+      <div class="eco-grid">
+        <a class="holo-card eco-card c-btc" href="https://masferdbtc.github.io/bitcoin/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+          <div>
+            <i class="eco-scan" aria-hidden="true"></i><div class="eco-top"><span class="eco-id">#01 // BITCOIN HUB</span><span class="eco-badge">LIVE DATA</span></div>
+            <h3 class="eco-title">Bitcoin Hub</h3>
+            <p class="eco-desc">Dashboard pasar &amp; on-chain Bitcoin dalam 3 tab (Pasar &amp; Grafik, On-Chain, Portofolio &amp; Alat): RSI-14, SMA-7, EMA-12, Fear &amp; Greed, order book, jadwal halving, kartu PNG, dan jurnal DCA lokal.</p>
+          </div>
+          <div class="eco-foot"><span>masferdbtc.github.io/bitcoin/</span><b>OPEN ↗</b></div>
+        </a>
+
+        <a class="holo-card eco-card c-term" href="https://masferdbtc.github.io/terminal/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+          <div>
+            <i class="eco-scan" aria-hidden="true"></i><div class="eco-top"><span class="eco-id">#02 // MAINNET</span><span class="eco-badge">EXPLORER</span></div>
+            <h3 class="eco-title">Bitcoin Terminal</h3>
+            <p class="eco-desc">Block explorer mainnet bergaya CLI untuk mencari Block Height, TXID, alamat Bitcoin, Halving Radar (blok 1.050.000), feed 10 blok terbaru, dan Mempool Monitor.</p>
+          </div>
+          <div class="eco-foot"><span>masferdbtc.github.io/terminal/</span><b>OPEN ↗</b></div>
+        </a>
+
+        <a class="holo-card eco-card c-sim" href="https://masferdbtc.github.io/simulasi/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+          <div>
+            <i class="eco-scan" aria-hidden="true"></i><div class="eco-top"><span class="eco-id">#03 // SANDBOX</span><span class="eco-badge">12 MODUL</span></div>
+            <h3 class="eco-title">Simulasi Lab</h3>
+            <p class="eco-desc">Visual Cyber Lab V7.0: 12 modul praktik lokal untuk memahami Wallet, UTXO Lab, TX Builder, Mempool, Mining, dan Blockchain tanpa jaringan sungguhan dan tanpa BTC asli.</p>
+          </div>
+          <div class="eco-foot"><span>masferdbtc.github.io/simulasi/</span><b>OPEN ↗</b></div>
+        </a>
+
+        <a class="holo-card eco-card c-blog" href="https://masferdbitcoin.blogspot.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+          <div>
+            <i class="eco-scan" aria-hidden="true"></i><div class="eco-top"><span class="eco-id">#04 // LITERASI</span><span class="eco-badge">EDUKASI</span></div>
+            <h3 class="eco-title">Bitcoin Blog</h3>
+            <p class="eco-desc">Masferd – Mengenal Bitcoin dari nol dengan bahasa sederhana: 5 kategori kurikulum, FAQ, Kamus Bitcoin, ticker TradingView, serta arsip komunikasi Satoshi (2008–2011).</p>
+          </div>
+          <div class="eco-foot"><span>masferdbitcoin.blogspot.com</span><b>OPEN ↗</b></div>
+        </a>
+      </div>
+
+      <div class="sec-head">
+        <h2>◈ 02 // Sorotan Arsip Satoshi</h2>
+        <button type="button" id="spotRandom">↻ Acak</button>
+      </div>
+      <div class="holo-card spot-card">
+        <div class="spot-top"><span style="display:inline-flex;align-items:center;gap:8px"><i class="spot-radar" aria-hidden="true"></i><span id="spotLabel"></span></span><span id="spotDate"></span></div>
+        <div class="spot-q" id="spotQuote"></div>
+        <div class="spot-foot">
+          <strong>— SATOSHI NAKAMOTO</strong>
+          <button class="chip" type="button" data-nav="archive">Buka Semua (47) →</button>
+        </div>
+      </div>
+
+      <div class="holo-card util-bar" aria-label="Kontrol audio dan tema">
+        <div class="audio-ctrl">
+          <span style="display:inline-flex;align-items:center;gap:8px"><button class="chip" id="btnSound" type="button" aria-pressed="false">♪ Symphony: OFF</button><span class="eq-mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
+          <input type="range" id="volume" min="0" max="100" value="45" aria-label="Volume musik">
+          <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)" id="volVal">45%</span>
+        </div>
+        <div class="swatches" aria-label="Pilih tema hologram">
+          <span class="sw-lbl">HOLO</span>
+          <button class="sw active" type="button" data-color="matrix" style="--c:#00ffaa" aria-label="Green Matrix"></button>
+          <button class="sw" type="button" data-color="orange" style="--c:#f7931a" aria-label="Bitcoin Orange"></button>
+          <button class="sw" type="button" data-color="cyan" style="--c:#38f6ff" aria-label="Cyber Cyan"></button>
+          <button class="sw" type="button" data-color="blue" style="--c:#3b82f6" aria-label="Electric Blue"></button>
+          <button class="sw" type="button" data-color="purple" style="--c:#c06bff" aria-label="Purple Void"></button>
+          <button class="sw" type="button" data-color="red" style="--c:#ff4757" aria-label="Blood Red"></button>
+          <button class="sw" type="button" data-color="green" style="--c:#a5b9ad" aria-label="Sage"></button>
+          <button class="sw" type="button" data-color="white" style="--c:#f3fbff" aria-label="Pure White"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARSIP SATOSHI ==================== -->
+    <section class="view" id="view-archive" aria-label="Arsip Satoshi Nakamoto">
+      <div class="arch-wrap">
+        <div class="arch-head">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span class="holo-reticle" aria-hidden="true"><i></i></span>
+            <div>
+              <h2>Arsip Satoshi Nakamoto</h2>
+              <p>47 catatan publik, email, forum, dan whitepaper (2008–2011).</p>
+            </div>
+          </div>
+          <button class="chip" id="btnZen" type="button" aria-pressed="false">◎ Mode Fokus</button>
+        </div>
+
+        <div class="arch-tools">
+          <input class="search-in" id="archiveSearch" type="search" placeholder="Cari kutipan, tanggal, atau sumber..." autocomplete="off" maxlength="80" aria-label="Cari arsip Satoshi">
+          <div style="display:flex;gap:6px">
+            <button class="chip" id="btnFilterBm" type="button" aria-pressed="false">★ Tersimpan (<span id="bmCount">0</span>)</button>
+            <button class="chip" id="btnBmCurrent" type="button" aria-pressed="false">☆ Simpan</button>
+          </div>
+        </div>
+
+        <div class="chips" id="archiveFilters" role="tablist" aria-label="Filter kategori arsip">
+          <button class="chip active" type="button" role="tab" aria-selected="true" data-cat="ALL">SEMUA</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="THE PHILOSOPHY">PHILOSOPHY</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="THE VISION">VISION</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="THE MONETARY SYSTEM">MONETARY</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="THE PROTOCOL">PROTOCOL</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="THE SECURITY">SECURITY</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="THE PRIVACY">PRIVACY</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="THE NETWORK">NETWORK</button>
+        </div>
+
+        <article class="holo-card dossier">
+          <div class="d-prog"><i id="archBar"></i></div>
+          <div class="d-body">
+            <div class="d-cat" id="quoteLabel"></div>
+            <div class="d-quote" id="quote" aria-live="polite"></div>
+            <div class="d-context" id="quoteCtxWrap"><strong>KONTEKS</strong><span id="quoteCtx"></span></div>
+            <div class="d-author">— SATOSHI NAKAMOTO</div>
+            <div class="d-date" id="quoteDate"></div>
+            <button class="d-count-btn" id="archCountBtn" type="button" title="Loncat ke nomor arsip"><span id="archCount">01 / 47</span> ▾</button>
+            <div class="d-ctrl">
+              <button class="chip" id="prevBtn" type="button">← Sebelumnya</button>
+              <button class="chip" id="nextBtn" type="button">Berikutnya →</button>
+              <button class="chip" id="randBtn" type="button">↻ Acak</button>
+              <button class="chip" id="copyBtn" type="button">⧉ Salin</button>
+              <button class="chip" id="shareBtn" type="button">↗ Bagikan</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT (GAYA ARSIP SATOSHI) ==================== -->
+    <section class="view" id="view-about" aria-label="About Ekosistem MasFerdBTC">
+      <div class="arch-wrap">
+        <div class="arch-head">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span class="holo-tri" aria-hidden="true">
+              <svg viewBox="0 0 42 42" fill="none">
+                <polygon points="21,2 38,11.5 38,30.5 21,40 4,30.5 4,11.5" stroke="currentColor" stroke-opacity="0.5" stroke-width="1" style="color:var(--g)"/>
+                <polygon class="inner-hex" points="21,10 31,16 31,26 21,32 11,26 11,16" stroke="currentColor" stroke-opacity="0.8" stroke-width="1" style="color:var(--o)"/>
+                <circle cx="21" cy="21" r="2.2" fill="var(--g)"/>
+              </svg>
+            </span>
+            <div>
+              <h2>About MasFerdBTC</h2>
+              <p>Penjelasan seluruh 5 link ekosistem dalam gaya arsip Satoshi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chips" id="aboutFilters" role="tablist" aria-label="Filter modul ekosistem">
+          <button class="chip active" type="button" role="tab" aria-selected="true" data-acat="ALL">SEMUA (5)</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-acat="PORTAL">PORTAL</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-acat="LIVE DATA">LIVE DATA</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-acat="SANDBOX">SANDBOX</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-acat="EDUKASI">EDUKASI</button>
+        </div>
+
+        <article class="holo-card dossier">
+          <div class="d-prog"><i id="aboutBar"></i></div>
+          <div class="d-body">
+            <div class="d-cat" id="aboutLabel"></div>
+            <div class="d-quote" id="aboutQuote" aria-live="polite"></div>
+            <p class="about-desc" id="aboutDesc"></p>
+            <div class="about-grid" id="aboutFeatures"></div>
+            <div class="about-cta">
+              <a class="btn-holo-pri" id="aboutOpen" href="https://masferdbtc.github.io/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Buka Situs ↗</a>
+              <button class="btn-holo-sec" id="aboutCopyUrl" type="button">⧉ Salin Link</button>
+            </div>
+            <div class="d-author">— MASFERDBTC ECOSYSTEM</div>
+            <div class="d-date" id="aboutUrl"></div>
+            <div class="d-count" id="aboutCount">01 / 05</div>
+            <div class="d-ctrl">
+              <button class="chip" id="aboutPrev" type="button">← Sebelumnya</button>
+              <button class="chip" id="aboutNext" type="button">Berikutnya →</button>
+              <button class="chip" id="aboutRand" type="button">↻ Acak</button>
+              <button class="chip" id="aboutCopyAll" type="button">⧉ Salin Semua</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="dir-strip" id="aboutDir" aria-label="Indeks modul ekosistem"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div><strong>MasFerdBTC</strong> · DON'T TRUST. VERIFY.</div>
+      <div class="foot-links">
+        <button type="button" id="footGenesis">Genesis #0</button>
+        <button type="button" id="footSignal">Signal</button>
+        <button type="button" id="footCmd">Console</button>
+        <button type="button" id="footSec">Keamanan</button>
+      </div>
+    </div>
+  </footer>
 </div>
 
-<main class="story">
-<section class="content">
-
-<div class="top">
-  <span>MASFERDBITCOIN://GENESIS</span>
-  <div class="top-right">
-    <span class="system-tag">ETERNAL EDITION</span>
-    <span class="live"><i class="dot"></i>ONLINE</span>
-  </div>
-</div>
-
-<header class="hero">
-  <div class="emblem-wrap">
-    <div class="orbit"></div>
-    <div class="portal"></div>
-    <div class="shockwave" id="shockwave" aria-hidden="true"></div>
-    <div class="emblem" id="genesisButton" role="button" tabindex="0" aria-label="Buka Genesis Core">₿</div>
-    <div class="genesis-hint">TOUCH THE GENESIS<span>⌄</span></div>
-  </div>
-  <div class="brand" data-decode="MASFERDBITCOIN">MASFERDBITCOIN</div>
-  <div class="sub">BITCOIN KNOWLEDGE & RESEARCH</div>
-  <div class="hero-caption">AN INDEPENDENT DIGITAL ARCHIVE</div>
-</header>
-
-<div class="rule"></div>
-
-<div class="ecosystem-head">
-  <span>◈ BITCOIN ECOSYSTEM // VERIFIED PRIORITY</span>
-  <span>04 MODULES</span>
-</div>
-<nav class="navigation" aria-label="Navigasi ekosistem Bitcoin">
-<a class="nav-button nav-featured nav-bitcoin" href="https://masferdbtc.github.io/bitcoin/" target="_blank" rel="noopener noreferrer">
-  <div class="nav-top-row">
-    <span class="nav-rank">#01 // FLAGSHIP</span>
-    <span class="nav-badge">V18.0 LIVE</span>
-  </div>
-  <div class="nav-body">
-    <span class="nav-title">BITCOIN HUB</span>
-    <small>Command center 36 panel: harga live, indikator teknikal, on-chain, PoW, CLI & ekspor data.</small>
-  </div>
-  <span class="nav-access">OPEN COMMAND CENTER ↗</span>
-</a>
-<a class="nav-button nav-featured nav-terminal" href="https://masferdbtc.github.io/terminal/" target="_blank" rel="noopener noreferrer">
-  <div class="nav-top-row">
-    <span class="nav-rank">#02 // MAINNET</span>
-    <span class="nav-badge">EXPLORER</span>
-  </div>
-  <div class="nav-body">
-    <span class="nav-title">BITCOIN TERMINAL</span>
-    <small>Block explorer mainnet live: lacak blok, TXID, alamat, halving radar & analitik mempool.</small>
-  </div>
-  <span class="nav-access">OPEN EXPLORER ↗</span>
-</a>
-<a class="nav-button nav-secondary nav-simulasi" href="https://masferdbtc.github.io/simulasi/" target="_blank" rel="noopener noreferrer">
-  <div class="nav-top-row">
-    <span class="nav-rank">#03</span>
-    <span class="nav-badge">SANDBOX</span>
-  </div>
-  <div class="nav-body">
-    <span class="nav-title">SIMULASI LAB</span>
-    <small>12 modul praktik lokal: Wallet, UTXO, Mempool, Mining & Blockchain.</small>
-  </div>
-  <span class="nav-access">OPEN SIMULASI ↗</span>
-</a>
-<a class="nav-button nav-secondary nav-blog" href="https://masferdbitcoin.blogspot.com/" target="_blank" rel="noopener noreferrer">
-  <div class="nav-top-row">
-    <span class="nav-rank">#04 // EDUKASI</span>
-  </div>
-  <div class="nav-body">
-    <span class="nav-title">BITCOIN BLOG</span>
-    <small>Literasi Bitcoin dari nol: panduan pemula, FAQ, kamus & arsip sejarah.</small>
-  </div>
-  <span class="nav-access">OPEN BLOG ↗</span>
-</a>
-</nav>
-
-<div class="terminal-box">
-  <div class="terminal">
-    <b>root@genesis:~$</b>
-    <span id="terminalText">initializing_system.exe</span>
-    <span class="cursor"></span>
-  </div>
-</div>
-
-<div class="scan"></div>
-
-<section class="archive-panel">
-  <div class="archive-filters" id="archiveFilters" role="tablist" aria-label="Filter kategori arsip">
-    <button class="filter-chip active" type="button" data-cat="ALL" aria-pressed="true">SEMUA</button>
-    <button class="filter-chip" type="button" data-cat="THE PHILOSOPHY" aria-pressed="false">PHILOSOPHY</button>
-    <button class="filter-chip" type="button" data-cat="THE VISION" aria-pressed="false">VISION</button>
-    <button class="filter-chip" type="button" data-cat="THE MONETARY SYSTEM" aria-pressed="false">MONETARY</button>
-    <button class="filter-chip" type="button" data-cat="THE PROTOCOL" aria-pressed="false">PROTOCOL</button>
-    <button class="filter-chip" type="button" data-cat="THE SECURITY" aria-pressed="false">SECURITY</button>
-    <button class="filter-chip" type="button" data-cat="THE PRIVACY" aria-pressed="false">PRIVACY</button>
-    <button class="filter-chip" type="button" data-cat="THE NETWORK" aria-pressed="false">NETWORK</button>
-  </div>
-  <div class="quote-label" id="quoteLabel"></div>
-  <div class="quote" id="quote" aria-live="polite"></div>
-  <div class="author">— SATOSHI NAKAMOTO</div>
-  <div class="quote-date" id="quoteDate"></div>
-  <div class="archive-meta">
-    <span>BLOCK 000000</span><span>EST. 2009</span><span id="clock">00:00:00 WIB</span>
-  </div>
-  <div class="progress"><div class="progress-fill" id="progress"></div></div>
-  <div class="archive-count" id="archiveCount">ARCHIVE 01 / 47</div>
-</section>
-
-<div class="footer"><strong>DON'T TRUST. VERIFY.</strong></div>
-<div class="genesis-uptime" id="genesisUptime" aria-live="off"><i class="up-dot"></i><span>BITCOIN UPTIME:</span> <strong id="uptimeVal">CALCULATING...</strong></div>
-
-<div class="controls">
-  <button id="previous" type="button">[ SEBELUMNYA ]</button>
-  <button id="next" type="button">[ BERIKUTNYA ]</button>
-  <button id="random" type="button">[ ACAK ]</button>
-  <button id="copyQuote" type="button">[ SALIN ]</button>
-</div>
-
-<button class="secret-signal" id="secretButton" type="button">
-  <span>◆</span> UNKNOWN SIGNAL DETECTED <span>◆</span>
-</button>
-
-<!-- AUDIO PANEL (MINIMALIST — SINGLE TRACK) -->
-<section class="audio-panel" aria-label="Audio control">
-  <div class="audio-top">
-    <div class="audio-heading">◈ GENESIS SYMPHONY</div>
-    <button id="sound" type="button" aria-pressed="false">[ MUSIC: OFF ]</button>
-  </div>
-  <div class="viz-bars" id="vizBars" aria-hidden="true"><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div></div>
-  <div class="audio-status" id="audioStatus" aria-live="polite">
-    AUDIO: <strong>INITIALIZING</strong>
-  </div>
-  <div class="volume-control">
-    <span>VOL</span>
-    <input type="range" id="volume" min="0" max="100" value="100" aria-label="Volume">
-    <span id="volumeValue">100%</span>
-  </div>
-</section>
-
-<!-- GLOBAL THEME CONTROL: MOVED BELOW AUDIO -->
-<section class="matrix-panel" aria-label="Global theme settings">
-  <div class="control-heading">◈ MATRIX // GLOBAL THEME CONTROL</div>
-  <div class="color-grid" id="colorGrid">
-    <button class="color-option active" type="button" data-color="matrix" aria-pressed="true" style="--option-accent:#00ff88">GREEN</button>
-    <button class="color-option" type="button" data-color="orange" aria-pressed="false" style="--option-accent:#f7931a">BITCOIN</button>
-    <button class="color-option" type="button" data-color="green" aria-pressed="false" style="--option-accent:#a5b9ad">SAGE</button>
-    <button class="color-option" type="button" data-color="cyan" aria-pressed="false" style="--option-accent:#00d9ff">CYAN</button>
-    <button class="color-option" type="button" data-color="blue" aria-pressed="false" style="--option-accent:#367cff">BLUE</button>
-    <button class="color-option" type="button" data-color="purple" aria-pressed="false" style="--option-accent:#b45aff">PURPLE</button>
-    <button class="color-option" type="button" data-color="red" aria-pressed="false" style="--option-accent:#ff3b48">RED</button>
-    <button class="color-option" type="button" data-color="white" aria-pressed="false" style="--option-accent:#ffffff">WHITE</button>
-  </div>
-  <div class="matrix-status">
-    MATRIX STATUS: <strong id="matrixStatus">ACTIVE</strong>
-    &nbsp;//&nbsp;
-    GLOBAL THEME: <strong id="matrixColorName">GREEN MATRIX</strong>
-  </div>
-</section>
-
-<div class="hint">
-  SHORTCUT: ← → NAVIGATE &nbsp; | &nbsp; C COPY &nbsp; | &nbsp; G GENESIS
-  <br>CTRL + K COMMAND CONSOLE &nbsp; | &nbsp; ESC CLOSE
-</div>
-
-</section>
-</main>
-
-<div class="scanlines"></div>
-<div class="clock" id="localClock">SYSTEM TIME --:--:-- WIB</div>
-<div class="toast" id="toast">SYSTEM MESSAGE</div>
-
-<div class="modal" id="genesisModal" role="dialog" aria-modal="true" aria-label="Genesis Core">
-  <div class="modal-card">
-    <div class="modal-heading">₿ GENESIS CORE // BLOCK 0</div>
-    <p>Blok Genesis adalah blok pertama dalam blockchain Bitcoin. Blok ini ditambang oleh Satoshi Nakamoto dan menjadi titik awal jaringan Bitcoin.</p>
-    <div class="data-label">BLOCK HEIGHT</div><div class="hash">0 — GENESIS BLOCK</div>
-    <div class="data-label">BLOCK HASH</div>
-    <div class="hash" id="genesisHash">000000000019d6689c085ae165831e934ff763ae46a2c1a6a2b3f1b60a8ce26f</div>
-    <div class="data-label">COINBASE MESSAGE</div>
-    <div class="hash">The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</div>
-    <div class="data-label">BLOCK REWARD</div><div class="hash">50 BTC — NOT SPENDABLE</div>
-    <div class="data-label">PROTOCOL</div><div class="hash">PROOF OF WORK // SHA-256</div>
-    <div class="data-label">HISTORICAL NOTE</div>
-    <p>Pesan dalam coinbase merujuk pada judul berita The Times tanggal 3 Januari 2009. Pesan tersebut sering dipahami sebagai komentar terhadap sistem perbankan dan kondisi ekonomi ketika Bitcoin lahir.</p>
-    <div class="modal-actions">
-      <button id="copyHash" type="button">[ COPY BLOCK HASH ]</button>
-      <button class="modal-close" data-close="genesisModal" type="button">[ CLOSE ]</button>
+<!-- MODALS -->
+<div class="modal" id="genesisModal" role="dialog" aria-modal="true" aria-label="Genesis Core Block 0">
+  <div class="holo-card modal-box">
+    <div class="modal-top"><h3>₿ GENESIS CORE // BLOCK 0</h3><button class="x-btn" type="button" data-close="genesisModal" aria-label="Tutup">✕</button></div>
+    <p>Blok pertama jaringan Bitcoin yang ditambang oleh Satoshi Nakamoto pada 3 Januari 2009.</p>
+    <div class="kv"><small>BLOCK HASH</small><div id="genesisHash">000000000019d6689c085ae165831e934ff763ae46a2c1a6a2b3f1b60a8ce26f</div></div>
+    <div class="kv"><small>COINBASE MESSAGE</small><div>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</div></div>
+    <div class="kv"><small>REWARD / CONSENSUS</small><div>50 BTC (tidak dapat dibelanjakan) · PoW SHA-256</div></div>
+    <div class="modal-act">
+      <button class="btn-holo-sec" id="copyHash" type="button">Salin Hash</button>
+      <button class="btn-holo-pri" type="button" data-close="genesisModal">Tutup</button>
     </div>
   </div>
 </div>
 
 <div class="modal" id="consoleModal" role="dialog" aria-modal="true" aria-label="Command Console">
-  <div class="modal-card">
-    <div class="modal-heading">ROOT ACCESS // COMMAND CONSOLE</div>
-    <p>Terminal interaktif MASFERDBITCOIN. Masukkan perintah untuk mengendalikan arsip dan sistem.</p>
-    <input class="console-input" id="commandInput" placeholder="ketik help lalu tekan Enter..." autocomplete="off" spellcheck="false">
-    <div class="console-output" id="consoleOutput">GENESIS TERMINAL READY.
-Type help to view available commands.</div>
-    <div class="console-help">ARCHIVE: help, next, prev, random, copy, genesis, music, stop, status, matrix, clear, secret, about<br>LINKS: bitcoin, terminal, simulasi, blog &nbsp;|&nbsp; THEME: theme &lt;matrix|orange|green|cyan|blue|purple|red|white&gt;</div>
-    <div class="modal-actions">
-      <button id="runCommand" type="button">[ EXECUTE ]</button>
-      <button class="modal-close" data-close="consoleModal" type="button">[ CLOSE ]</button>
+  <div class="holo-card modal-box">
+    <div class="modal-top"><h3>&gt;_ COMMAND CONSOLE</h3><button class="x-btn" type="button" data-close="consoleModal" aria-label="Tutup">✕</button></div>
+    <input class="cmd-in" id="cmdIn" type="text" placeholder="help, hub, archive, about, bitcoin, terminal, simulasi, blog..." autocomplete="off" spellcheck="false" maxlength="64" aria-label="Perintah konsol">
+    <div class="cmd-out" id="cmdOut"></div>
+    <div class="modal-act">
+      <button class="btn-holo-sec" type="button" data-close="consoleModal">Tutup</button>
+      <button class="btn-holo-pri" id="cmdRun" type="button">Execute</button>
     </div>
   </div>
 </div>
 
 <div class="modal" id="secretModal" role="dialog" aria-modal="true" aria-label="Unknown Signal">
-  <div class="modal-card">
-    <div class="modal-heading">⚠ UNKNOWN SIGNAL // TRANSMISSION 001</div>
-    <p>Sebuah pesan tersembunyi ditemukan di dalam sistem. Tidak ada identitas pengirim yang dapat diverifikasi.</p>
-    <div class="secret-message">
-      "The network is not controlled by one person.
-      It survives because no single person needs to control it."
-      <br><br>— A MESSAGE FROM THE NETWORK
-    </div>
-    <p>Bitcoin tidak membutuhkan satu pusat komando. Setiap node memverifikasi aturan yang sama. Kepercayaan digantikan oleh verifikasi.</p>
-    <div class="data-label">TRANSMISSION STATUS</div>
-    <div class="hash">SIGNAL DECODED // ORIGIN UNKNOWN</div>
-    <div class="modal-actions">
-      <button id="secretCopy" type="button">[ COPY MESSAGE ]</button>
-      <button class="modal-close" data-close="secretModal" type="button">[ CLOSE ]</button>
+  <div class="holo-card modal-box">
+    <div class="modal-top"><h3>⚠ UNKNOWN SIGNAL // 001</h3><button class="x-btn" type="button" data-close="secretModal" aria-label="Tutup">✕</button></div>
+    <div class="secret-box">"The network is not controlled by one person. It survives because no single person needs to control it."</div>
+    <p>Bitcoin berjalan tanpa pusat kendali. Setiap node memverifikasi aturan yang sama secara independen.</p>
+    <div class="modal-act">
+      <button class="btn-holo-sec" id="secretCopy" type="button">Salin Pesan</button>
+      <button class="btn-holo-pri" type="button" data-close="secretModal">Tutup</button>
     </div>
   </div>
 </div>
 
+<div class="modal" id="secModal" role="dialog" aria-modal="true" aria-label="Audit Keamanan">
+  <div class="holo-card modal-box">
+    <div class="modal-top"><h3>◈ KEAMANAN // MASFERDBTC</h3><button class="x-btn" type="button" data-close="secModal" aria-label="Tutup">✕</button></div>
+    <div class="kv"><small>DOMAIN RESMI</small><div>Pastikan tautan ekosistem hanya mengarah ke masferdbtc.github.io dan masferdbitcoin.blogspot.com untuk menghindari situs tiruan.</div></div>
+    <div class="kv"><small>TANPA KONEKSI WALLET</small><div>Situs ini tidak pernah meminta seed phrase, kunci privat, atau koneksi dompet kripto apa pun.</div></div>
+    <div class="kv"><small>PRIVASI</small><div>Tanpa pelacak pihak ketiga maupun cookie lintas situs. Preferensi tema dan kutipan tersimpan lokal di browser Anda.</div></div>
+    <div class="modal-act"><button class="btn-holo-pri" type="button" data-close="secModal">Tutup</button></div>
+  </div>
+</div>
+
+<div class="modal" id="jumpModal" role="dialog" aria-modal="true" aria-label="Indeks Cepat Arsip Satoshi">
+  <div class="holo-card modal-box">
+    <div class="modal-top"><h3>◈ INDEKS CEPAT // 01–47</h3><button class="x-btn" type="button" data-close="jumpModal" aria-label="Tutup">✕</button></div>
+    <p>Pilih nomor untuk langsung melompat ke catatan arsip. Angka oranye menandakan kutipan tersimpan.</p>
+    <div class="jump-grid" id="jumpGrid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
+(() => {
 "use strict";
 
-const $=id=>document.getElementById(id);
-const prefersReducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const pool="01₿#$%&ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const $ = (id) => document.getElementById(id);
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function notify(message){
-  const toast=$("toast");
-  toast.textContent=message;
-  toast.classList.add("show");
-  clearTimeout(notify.timer);
-  notify.timer=setTimeout(()=>toast.classList.remove("show"),2100);
+/* ---------- SECURITY ---------- */
+const ALLOWED_URLS = new Set([
+  "https://masferdbtc.github.io/",
+  "https://masferdbtc.github.io/bitcoin/",
+  "https://masferdbtc.github.io/terminal/",
+  "https://masferdbtc.github.io/simulasi/",
+  "https://masferdbitcoin.blogspot.com/"
+]);
+function safeOpen(url) {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "https:" || !ALLOWED_URLS.has(u.href)) return false;
+    const w = window.open(u.href, "_blank", "noopener,noreferrer");
+    if (w) w.opener = null;
+    return true;
+  } catch { return false; }
 }
+const sGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const sSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
-async function copyText(text){
-  try{
-    if(navigator.clipboard&&window.isSecureContext){
-      await navigator.clipboard.writeText(text);
-    }else{
-      const area=document.createElement("textarea");
-      area.value=text;area.style.position="fixed";area.style.opacity="0";
-      document.body.appendChild(area);area.select();
-      const success=document.execCommand("copy");area.remove();
-      if(!success)throw new Error("Copy failed");
+let toastT = null;
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = String(msg).slice(0, 90);
+  el.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove("show"), 1800);
+}
+async function copy(text) {
+  const s = String(text);
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(s);
+    else {
+      const t = document.createElement("textarea");
+      t.value = s; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(t); t.select();
+      if (!document.execCommand("copy")) throw 0;
+      t.remove();
     }
-    notify("DATA COPIED TO CLIPBOARD");
-  }catch(error){notify("COPY NOT AVAILABLE")}
+    toast("TERSALIN // CLIPBOARD");
+  } catch { toast("CLIPBOARD TIDAK TERSEDIA"); }
 }
 
-/* GLOBAL THEME ENGINE */
-const themes={
-  matrix:{name:"GREEN MATRIX",main:"#00ff88",secondary:"#00c468",rgb:"0,255,136",orange:"#f7931a",head:"#e6fff3"},
-  green:{name:"MUTED SAGE",main:"#a5b9ad",secondary:"#789487",rgb:"165,185,173",orange:"#d6a56c",head:"#e5eee8"},
-  cyan:{name:"CYBER CYAN",main:"#00d9ff",secondary:"#009fce",rgb:"0,217,255",orange:"#f7931a",head:"#ffffff"},
-  blue:{name:"ELECTRIC BLUE",main:"#367cff",secondary:"#174dc1",rgb:"54,124,255",orange:"#ffb84d",head:"#e6f0ff"},
-  purple:{name:"PURPLE VOID",main:"#b45aff",secondary:"#792bd0",rgb:"180,90,255",orange:"#ffb45e",head:"#ffffff"},
-  orange:{name:"BITCOIN ORANGE",main:"#f7931a",secondary:"#c66a00",rgb:"247,147,26",orange:"#ffbd66",head:"#fff2d9"},
-  red:{name:"BLOOD RED",main:"#ff3b48",secondary:"#c51e2d",rgb:"255,59,72",orange:"#ffb16b",head:"#ffe3e3"},
-  white:{name:"PURE WHITE",main:"#ffffff",secondary:"#aeb9b5",rgb:"255,255,255",orange:"#f7931a",head:"#ffffff"}
-};
-
-let matrixColor="matrix";
-
-function selectMatrixColor(color){
-  const theme=themes[color];
-  if(!theme)return;
-  matrixColor=color;
-  const root=document.documentElement;
-  root.style.setProperty("--g",theme.main);
-  root.style.setProperty("--g2",theme.secondary);
-  root.style.setProperty("--accent-rgb",theme.rgb);
-  root.style.setProperty("--line","rgba("+theme.rgb+",.30)");
-  root.style.setProperty("--o",theme.orange);
-  root.style.setProperty("--panel","rgba(5,8,10,.97)");
-  $("matrixColorName").textContent=theme.name;
-
-  document.querySelectorAll(".color-option").forEach(button=>{
-    const active=button.dataset.color===color;
-    button.classList.toggle("active",active);
-    button.setAttribute("aria-pressed",String(active));
-  });
-
-  try{localStorage.setItem("mfb_theme_v4",color)}catch(e){}
-  notify("GLOBAL THEME: "+theme.name);
-}
-
-function selectMatrixColorSilent(color){
-  const theme=themes[color];
-  if(!theme)return;
-  matrixColor=color;
-  const root=document.documentElement;
-  root.style.setProperty("--g",theme.main);
-  root.style.setProperty("--g2",theme.secondary);
-  root.style.setProperty("--accent-rgb",theme.rgb);
-  root.style.setProperty("--line","rgba("+theme.rgb+",.30)");
-  root.style.setProperty("--o",theme.orange);
-  root.style.setProperty("--panel","rgba(4,10,8,.93)");
-  $("matrixColorName").textContent=theme.name;
-  document.querySelectorAll(".color-option").forEach(button=>{
-    const active=button.dataset.color===color;
-    button.classList.toggle("active",active);
-    button.setAttribute("aria-pressed",String(active));
-  });
-}
-
-try{
-  const savedTheme=localStorage.getItem("mfb_theme_v4");
-  if(savedTheme&&themes[savedTheme])selectMatrixColorSilent(savedTheme);
-}catch(e){}
-
-document.querySelectorAll(".color-option").forEach(button=>{
-  button.addEventListener("click",()=>selectMatrixColor(button.dataset.color));
-});
-
-
-/* MATRIX RAIN ENGINE — OPTIMIZED & VIVID */
-const canvas=$("matrix");
-const ctx=canvas.getContext("2d",{alpha:false});
-let matrixWidth=0,matrixHeight=0;
-
-let matrixDrops=[],matrixColumns=0;
-let matrixFrame=null,matrixEnabled=true,matrixStarted=false;
-let matrixFont=16;
-let lastMatrixFrame=0;
-
-const matrixChars="010110101101₿$#<>/{}[]();:=+-*";
-
-function resizeMatrix(){
-  matrixWidth=window.innerWidth;
-  matrixHeight=window.innerHeight;
-  matrixFont=matrixWidth<600?18:20;
-
-  canvas.width=matrixWidth;
-  canvas.height=matrixHeight;
-  canvas.style.width=matrixWidth+"px";
-  canvas.style.height=matrixHeight+"px";
-
-  ctx.setTransform(1,0,0,1,0,0);
-  matrixColumns=Math.ceil(matrixWidth/matrixFont);
-
-  const maxRows=Math.ceil(matrixHeight/matrixFont);
-  matrixDrops=Array.from({length:matrixColumns},()=>Math.random()*maxRows);
-
-  ctx.fillStyle="#000";
-  ctx.fillRect(0,0,matrixWidth,matrixHeight);
-}
-
-function drawMatrix(timestamp){
-  if(!matrixEnabled||!matrixStarted||document.hidden){
-    matrixFrame=null;
-    return;
-  }
-
-  if(timestamp-lastMatrixFrame<33){
-    matrixFrame=requestAnimationFrame(drawMatrix);
-    return;
-  }
-  lastMatrixFrame=timestamp;
-
-  const theme=themes[matrixColor];
-
-  ctx.fillStyle="rgba(0,0,0,.085)";
-  ctx.fillRect(0,0,matrixWidth,matrixHeight);
-
-  ctx.font="400 "+matrixFont+"px monospace";
-  ctx.textBaseline="top";
-
-  for(let i=0;i<matrixColumns;i++){
-    const x=i*matrixFont;
-    const y=Math.floor(matrixDrops[i])*matrixFont;
-    const character=matrixChars[Math.floor(Math.random()*matrixChars.length)];
-    const isHead=Math.random()>.90;
-
-    ctx.fillStyle=isHead?theme.head:theme.main;
-    ctx.fillText(character,x,y);
-
-    if(y>matrixHeight&&Math.random()>.975){
-      matrixDrops[i]=Math.random()*-10;
-    }
-    matrixDrops[i]+=.55+Math.random()*.42;
-  }
-
-  matrixFrame=requestAnimationFrame(drawMatrix);
-}
-
-function startMatrixRain(){
-  if(!matrixEnabled||prefersReducedMotion||matrixStarted)return;
-  matrixStarted=true;
-  lastMatrixFrame=0;
-  const maxRows=Math.ceil(matrixHeight/matrixFont);
-  matrixDrops=Array.from({length:matrixColumns},()=>Math.random()*maxRows);
-  ctx.fillStyle="#000";
-  ctx.fillRect(0,0,matrixWidth,matrixHeight);
-  matrixFrame=requestAnimationFrame(drawMatrix);
-}
-
-function restartMatrix(){
-  if(matrixFrame)cancelAnimationFrame(matrixFrame);
-  matrixFrame=null;
-  if(matrixStarted&&matrixEnabled&&!prefersReducedMotion&&!document.hidden){
-    lastMatrixFrame=0;
-    matrixFrame=requestAnimationFrame(drawMatrix);
-  }
-}
-
-function toggleMatrix(){
-  matrixEnabled=!matrixEnabled;
-  if(matrixEnabled){
-    $("matrixStatus").textContent="ACTIVE";
-    resizeMatrix();
-    if(matrixStarted)restartMatrix();
-    notify("MATRIX RAIN ENABLED");
-  }else{
-    $("matrixStatus").textContent="DISABLED";
-    if(matrixFrame)cancelAnimationFrame(matrixFrame);
-    matrixFrame=null;
-    ctx.fillStyle="#000";
-    ctx.fillRect(0,0,matrixWidth,matrixHeight);
-    notify("MATRIX RAIN DISABLED");
-  }
-}
-
-let matrixResizeTimer=null;
-window.addEventListener("resize",()=>{
-  clearTimeout(matrixResizeTimer);
-  matrixResizeTimer=setTimeout(()=>{
-    resizeMatrix();
-    restartMatrix();
-  },120);
-},{passive:true});
-
-document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden){
-    if(matrixStarted&&matrixEnabled)restartMatrix();
-    if(!prefersReducedMotion&&!starFrame)starFrame=requestAnimationFrame(drawStars);
-    if(audioOn&&analyser&&!vizFrame)vizFrame=requestAnimationFrame(updateViz);
-  }
-});
-
-resizeMatrix();
-
-
-/* STAR FIELD — THROTTLED & LIGHTWEIGHT */
-const starCanvas=$("stars");
-const starCtx=starCanvas.getContext("2d");
-let starWidth=0,starHeight=0,starList=[],starFrame=null,lastStarFrame=0;
-
-function resizeStars(){
-  starWidth=window.innerWidth;
-  starHeight=window.innerHeight;
-  starCanvas.width=starWidth;
-  starCanvas.height=starHeight;
-  starCanvas.style.width=starWidth+"px";
-  starCanvas.style.height=starHeight+"px";
-  starCtx.setTransform(1,0,0,1,0,0);
-
-  const count=Math.min(55,Math.floor(starWidth/16));
-  starList=Array.from({length:count},()=>({
-    x:Math.random()*starWidth,y:Math.random()*starHeight,
-    size:Math.random()*1.3+.4,alpha:Math.random()*.4+.12,
-    speed:Math.random()*.35+.08
-  }));
-}
-
-function drawStars(timestamp){
-  if(document.hidden){starFrame=null;return}
-  if(timestamp-lastStarFrame<66){
-    starFrame=requestAnimationFrame(drawStars);
-    return;
-  }
-  lastStarFrame=timestamp;
-  starCtx.clearRect(0,0,starWidth,starHeight);
-  for(let i=0;i<starList.length;i++){
-    const star=starList[i];
-    star.alpha+=star.speed*.015;
-    if(star.alpha>.55||star.alpha<.10)star.speed*=-1;
-    starCtx.fillStyle="rgba(165,240,195,"+star.alpha+")";
-    starCtx.fillRect(star.x,star.y,star.size,star.size);
-  }
-  starFrame=requestAnimationFrame(drawStars);
-}
-
-resizeStars();
-let starResizeTimer=null;
-window.addEventListener("resize",()=>{
-  clearTimeout(starResizeTimer);
-  starResizeTimer=setTimeout(resizeStars,140);
-},{passive:true});
-if(!prefersReducedMotion)starFrame=requestAnimationFrame(drawStars);
-
-/* BOOT SEQUENCE */
-const bootLines=[
-  "INITIALIZING GENESIS PROTOCOL...",
-  "LOADING BITCOIN ARCHIVE...",
-  "VERIFYING SYSTEM INTEGRITY...",
-  "CONNECTING TO MEMORY POOL...",
-  "LOADING SATOSHI MESSAGE DATABASE...",
-  "PREPARING GLOBAL THEME ENGINE...",
-  "INITIALIZING AUDIO ENVIRONMENT...",
-  "ALL SYSTEMS OPERATIONAL."
-];
-
-let bootIndex=0;
-
-function bootSequence(){
-  if(bootIndex<bootLines.length){
-    $("bootText").textContent="> "+bootLines[bootIndex];
-    const percent=Math.round(((bootIndex+1)/bootLines.length)*100);
-    $("bootBar").style.width=percent+"%";
-    $("bootFoot").textContent="SYSTEM STARTUP // "+percent+"%";
-    bootIndex++;
-    if(!bootSkipped)bootTimer=setTimeout(bootSequence,prefersReducedMotion?20:240);
-  }else{
-    setTimeout(()=>{
-      $("boot").classList.add("hide");
-      setTimeout(startMatrixRain,850);
-    },prefersReducedMotion?0:450);
-  }
-}
-
-let bootTimer=setTimeout(bootSequence,250);
-let bootSkipped=false;
-function skipBoot(){
-  if(bootSkipped)return;
-  bootSkipped=true;
-  clearTimeout(bootTimer);
-  bootIndex=bootLines.length;
-  $("bootBar").style.width="100%";
-  $("bootFoot").textContent="SYSTEM STARTUP // 100%";
-  $("boot").classList.add("hide");
-  setTimeout(startMatrixRain,300);
-}
-if($("bootSkip"))$("bootSkip").addEventListener("click",skipBoot);
-
-/* BRAND DECODING */
-function decode(el,text,duration=1800){
-  const start=performance.now(),length=text.length;
-  function frame(now){
-    const progress=Math.min(1,(now-start)/duration);
-    const completed=Math.floor(progress*length);
-    let output="";
-    for(let i=0;i<length;i++){
-      if(text[i]===" ")output+=" ";
-      else output+=i<completed?text[i]:pool[Math.floor(Math.random()*pool.length)];
-    }
-    el.textContent=output;
-    if(progress<1)requestAnimationFrame(frame);
-    else el.textContent=text;
-  }
-  requestAnimationFrame(frame);
-}
-
-document.querySelectorAll("[data-decode]").forEach((el,index)=>{
-  setTimeout(()=>decode(el,el.dataset.decode,2200),500+index*400);
-});
-
-
-/* SATOSHI ARCHIVE — 47 RECORDS */
-const messages=[
+/* ---------- DATA: 47 ARSIP SATOSHI ---------- */
+const MESSAGES = [
 {label:"THE PHILOSOPHY // CODE OVER WORDS",text:"Gagasan ini sangat menarik dari sudut pandang libertarian jika kita bisa menjelaskannya dengan tepat. Namun, saya lebih mahir dalam kode daripada kata-kata.",date:"14 NOVEMBER 2008",source:"CRYPTOGRAPHY MAILING LIST"},
 {label:"THE PHILOSOPHY // THE LIMITS OF WORDS",text:"Menulis deskripsi tentang hal ini untuk khalayak umum sangatlah sulit. Tidak ada sesuatu yang bisa dijadikan pembanding.",date:"05 JULI 2010",source:"BITCOINTALK FORUM"},
 {label:"THE PHILOSOPHY // NO TIME TO CONVINCE",text:"Jika Anda tidak percaya kepada saya atau tidak memahaminya, saya tidak punya waktu untuk mencoba meyakinkan Anda. Maaf.",date:"29 JULI 2010",source:"BITCOINTALK FORUM"},
@@ -1105,678 +1175,846 @@ const messages=[
 {label:"THE NETWORK // THE LAST PUBLIC POST",text:"Saya telah menambahkan beberapa batasan DoS dan menghapus safe mode. Versi 0.3.19 telah dirilis.",date:"12 DESEMBER 2010",source:"BITCOINTALK FORUM"}
 ];
 
+const CONTEXTS = [
+  "Satoshi menanggapi pertanyaan di milis kriptografi tentang filosofi politik di balik Bitcoin, menegaskan fokusnya pada kode nyata dibanding retorika.",
+  "Saat popularitas Bitcoin mulai naik di 2010, Satoshi mengakui sulitnya menjelaskan konsep uang terdesentralisasi kepada masyarakat awam.",
+  "Balasan singkat dan tegas Satoshi kepada Dan Larimer dalam debat soal kecepatan konfirmasi transaksi 10 menit di BitcoinTalk.",
+  "Ditulis seminggu setelah jaringan Bitcoin meluncur, menggambarkan sikap rendah hati Satoshi terhadap potensi adopsi jangka panjang.",
+  "Salah satu email pribadi terakhir Satoshi kepada pengembang Mike Hearn sebelum ia mundur sepenuhnya dari kepemimpinan proyek.",
+  "Pengumuman bersejarah pertama kepada komunitas kriptografi saat Satoshi merilis whitepaper Bitcoin versi awal.",
+  "Kalimat pembuka whitepaper Bitcoin yang merangkum visi inti: pembayaran daring langsung tanpa perantara keuangan.",
+  "Penjelasan masalah kepercayaan dalam sistem pembayaran digital yang dipecahkan oleh kriptografi dan konsensus jaringan.",
+  "Satoshi membedakan sifat final transaksi Bitcoin dari chargeback kartu kredit tradisional yang rawan disalahgunakan.",
+  "Ringkasan empat pilar utama Bitcoin yang dikirim sehari setelah publikasi whitepaper untuk menjawab keraguan anggota milis.",
+  "Perbandingan ketahanan arsitektur desentralisasi murni terhadap sensor dan penutupan paksa dibanding layanan terpusat.",
+  "Refleksi Satoshi mengenai efek jaringan: nilai uang digital tumbuh seiring kepercayaan kolektif para penggunanya.",
+  "Pengumuman resmi rilis perangkat lunak Bitcoin v0.1 untuk Windows yang membuka era jaringan Bitcoin mainnet.",
+  "Surat kepada kriptografer Wei Dai (pencipta b-money) saat menjelaskan fokus awal Bitcoin pada fondasi uang dan transaksi.",
+  "Catatan ekonomi Satoshi mengenai hubungan antara suplai tetap, pertumbuhan adopsi, dan potensi apresiasi nilai.",
+  "Konfirmasi aturan kelangkaan absolut Bitcoin: maksimal 21 juta koin dengan jadwal pengurangan subsidi berkala.",
+  "Pandangan Satoshi tentang hubungan biaya energi penambangan dengan harga pasar wajar sebuah komoditas digital.",
+  "Penjelasan mekanisme transaksi coinbase yang secara bersamaan memberi imbalan penambang dan mendistribusikan koin baru.",
+  "Analisis teori permainan: secara ekonomi lebih menguntungkan bagi pemilik hashrate besar untuk bersikap jujur daripada menyerang.",
+  "Fungsi penyesuaian tingkat kesulitan (difficulty adjustment) setiap 2.016 blok agar laju penerbitan blok tetap stabil.",
+  "Proyeksi jangka panjang Satoshi mengenai transisi keamanan jaringan dari subsidi blok menuju biaya transaksi pasar.",
+  "Penjelasan awal bahwa biaya transaksi sukarela dapat menggantikan subsidi koin baru di masa depan.",
+  "Komentar Satoshi tentang konsekuensi kunci privat yang hilang secara permanen terhadap kelangkaan suplai yang beredar.",
+  "Tanggapan Satoshi terhadap kritik konsumsi listrik Proof-of-Work dibandingkan nilai utilitas jaringan moneter global.",
+  "Klarifikasi Satoshi bahwa Bitcoin bukan sekuritas atau saham penghasil dividen, melainkan aset langka menyerupai komoditas.",
+  "Definisi ringkas blockchain di P2P Foundation sebagai buku besar global yang diperbarui melalui konsensus terbuka.",
+  "Penjelasan bagaimana rantai Proof-of-Work menyepakati urutan waktu transaksi global tanpa jam atau server pusat.",
+  "Semakin banyak blok baru ditambahkan di atas sebuah transaksi, semakin tidak praktis secara komputasi untuk mengubahnya.",
+  "Prinsip pemilihan rantai terpanjang berdasarkan akumulasi daya komputasi terbesar, bukan jumlah identitas atau akun.",
+  "Mekanisme resolusi alami saat dua penambang menemukan blok berbeda hampir bersamaan di berbagai belahan dunia.",
+  "Aturan ketat validasi node: bukti kerja saja tidak cukup jika blok memuat transaksi curang atau tidak sah.",
+  "Konsep SPV yang memungkinkan dompet ringan memverifikasi transaksi tanpa mengunduh seluruh riwayat blockchain.",
+  "Penjelasan pra-rilis bahwa verifikasi pembayaran ringan cukup bergantung pada header blok dan bukti Merkle.",
+  "Alasan Satoshi merilis kode Bitcoin sebagai perangkat lunak terbuka agar komunitas dapat mengauditnya secara mandiri.",
+  "Gambaran panjangnya proses pengembangan dan pengujian pribadi Satoshi sebelum Bitcoin pertama kali diperkenalkan ke publik.",
+  "Pernyataan terkenal Satoshi bahwa fondasi protokol inti Bitcoin dirancang untuk tetap stabil dan sulit diubah secara sepihak.",
+  "Visi Satoshi mengenai fleksibilitas skrip Bitcoin yang memungkinkan fitur lanjutan seperti multisig dan kontrak berjaminan.",
+  "Batas kekuasaan penyerang: meski punya kekuatan komputasi besar, ia tidak bisa memalsukan tanda tangan atau mencetak koin ilegal.",
+  "Analogi Satoshi tentang mahalnya biaya energi yang harus dikeluarkan untuk membalikkan transaksi lama di blockchain.",
+  "Bagaimana konfirmasi blok mencegah satu koin dibelanjakan dua kali ke dua penerima yang berbeda.",
+  "Penegasan bahwa node penuh bertindak sebagai penjaga aturan konsensus dan akan menolak blok cacat dari penambang mana pun.",
+  "Peringatan bahwa Bitcoin bersifat pseudonim, bukan sepenuhnya anonim jika identitas dunia nyata terhubung ke alamat publik.",
+  "Rekomendasi praktik privasi dasar dalam whitepaper dengan memisahkan pasangan kunci untuk setiap transaksi baru.",
+  "Saran untuk menghindari penggunaan ulang alamat Bitcoin guna memperkecil jejak keterkaitan antartransaksi di buku besar publik.",
+  "Peringatan Satoshi agar tidak menanamkan pesan pribadi secara permanen di blockchain karena sifatnya yang terbuka selamanya.",
+  "Respons Satoshi saat media arus utama mulai menyoroti Bitcoin pasca diskusi donasi WikiLeaks di penghujung 2010.",
+  "Postingan publik terakhir Satoshi Nakamoto di forum BitcoinTalk setelah merilis pembaruan keamanan v0.3.19."
+];
 
-let current=0,typingToken=0,audioOn=false,activeCategory="ALL";
-let filteredIndices=messages.map((_,i)=>i);
-const quoteEl=$("quote"),labelEl=$("quoteLabel"),dateEl=$("quoteDate");
-const terminalEl=$("terminalText"),progressEl=$("progress"),archiveCount=$("archiveCount");
-
-function getFilteredList(){
-  return filteredIndices.length?filteredIndices:messages.map((_,i)=>i);
-}
-
-function showMessage(index){
-  const list=getFilteredList();
-  let pos=list.indexOf((index+messages.length)%messages.length);
-  if(pos===-1){
-    pos=((index%list.length)+list.length)%list.length;
+/* ---------- DATA: 5 EKOSISTEM (100% AKURAT SESUAI SITUS LIVE) ---------- */
+const ECOSYSTEM = [
+  {
+    rank:"01", cat:"PORTAL", name:"MasFerdBTC", role:"Hub & Arsip Genesis",
+    url:"https://masferdbtc.github.io/",
+    label:"PORTAL // HUB & ARSIP GENESIS",
+    quote:"Gerbang utama ekosistem MasFerdBTC — antarmuka hologram, Arsip Satoshi Nakamoto (47 catatan), dan Genesis Core 3D.",
+    desc:"Menghubungkan seluruh modul ekosistem MasFerdBTC secara instan tanpa delay dengan pencarian arsip, penyimpanan favorit lokal, dan Command Console.",
+    features:[
+      ["Arsip Satoshi","47 kutipan (2008–2011) dengan filter, pencarian & bookmark."],
+      ["Genesis Core","Geodesik 3D interaktif Blok 0, hash & pesan coinbase."],
+      ["Console ⌘K","Perintah cepat untuk navigasi, tema, FX & audio."],
+      ["Audio & Tema","Genesis Symphony 128-step & 8 tema hologram."]
+    ]
+  },
+  {
+    rank:"02", cat:"LIVE DATA", name:"Bitcoin Hub", role:"MarketCap & On-Chain",
+    url:"https://masferdbtc.github.io/bitcoin/",
+    label:"LIVE DATA // MARKETCAP — RUMAH BITCOIN",
+    quote:"Dashboard pasar, on-chain, dan alat portofolio khusus Bitcoin dengan data real-time multi-provider tanpa API key.",
+    desc:"Tersusun dalam 3 tab utama (Pasar & Grafik, On-Chain, dan Portofolio & Alat) untuk memantau harga BTC/USD & BTC/IDR, siklus halving hingga 2140, serta pencatatan DCA lokal.",
+    features:[
+      ["Pasar & Grafik","Grafik harga, RSI-14, SMA-7, EMA-12, Fear & Greed & order book."],
+      ["On-Chain","Suplai 21 juta, halving, biaya mempool & difficulty retarget."],
+      ["Studio PNG","4 kartu snapshot 1200×675 siap unduh + ekspor CSV/JSON."],
+      ["Portofolio Lokal","Jurnal DCA, PnL, Moscow Time, paritas emas & alarm harga."]
+    ]
+  },
+  {
+    rank:"03", cat:"LIVE DATA", name:"Bitcoin Terminal", role:"Mainnet Explorer",
+    url:"https://masferdbtc.github.io/terminal/",
+    label:"LIVE DATA // MAINNET BLOCK EXPLORER",
+    quote:"Block explorer jaringan utama Bitcoin bergaya CLI: Don’t Trust. Verify.",
+    desc:"Memverifikasi tinggi blok, TXID, dan alamat Bitcoin langsung melalui edge cache dengan fallback otomatis ke Mempool.space dan Blockstream.info.",
+    features:[
+      ["Query Console","Cari Block Height, TXID, atau alamat (shortcut '/')."],
+      ["Halving Radar","Target blok 1.050.000 & subsidi berikutnya 1,5625 BTC."],
+      ["Latest Blocks","Feed 10 blok terbaru lengkap dengan hash & jumlah TX."],
+      ["Mempool Monitor","TX pending, vBytes & rekomendasi biaya prioritas."]
+    ]
+  },
+  {
+    rank:"04", cat:"SANDBOX", name:"Simulasi Lab", role:"Visual Cyber Lab V7.0",
+    url:"https://masferdbtc.github.io/simulasi/",
+    label:"SANDBOX // VISUAL CYBER LAB V7.0",
+    quote:"12 modul praktik lokal untuk memahami alur teknis Bitcoin tanpa jaringan mainnet dan tanpa BTC asli.",
+    desc:"Lingkungan sandbox otomatis tersimpan di browser untuk mempraktikkan perjalanan transaksi dari Wallet hingga blok terkonfirmasi.",
+    features:[
+      ["Transaksi","Dashboard, Panduan, Wallet, UTXO Lab & TX Builder."],
+      ["Konsensus","Mempool, Mining Proof-of-Work & Blockchain view."],
+      ["Analisis","TX Analyzer, Security, Network & History aktivitas."],
+      ["Aman Lokal","Tanpa koneksi jaringan & tanpa kunci privat asli."]
+    ]
+  },
+  {
+    rank:"05", cat:"EDUKASI", name:"Bitcoin Blog", role:"Masferd – Mengenal Bitcoin",
+    url:"https://masferdbitcoin.blogspot.com/",
+    label:"EDUKASI // LITERASI DARI NOL",
+    quote:"Memahami Bitcoin, dimulai dari nol — bahasa sederhana, analogi sehari-hari, dan arsip sejarah.",
+    desc:"Kurikulum bertahap berbahasa Indonesia dilengkapi FAQ, Kamus Bitcoin, pita harga TradingView, serta arsip komunikasi Satoshi Nakamoto (2008–2011).",
+    features:[
+      ["5 Kategori","Mengenal, Dasar-Dasar, Cara Kerja, Keamanan & Risiko."],
+      ["Referensi","FAQ pemula & Kamus Bitcoin ringkas."],
+      ["Arsip Sejarah","Komunikasi lengkap Satoshi Nakamoto (2008–2011)."],
+      ["Lanjutan","Tautan Whitepaper, Bitcoin Core, Dev Guide & Mempool."]
+    ]
   }
-  current=list[pos];
-  const message=messages[current],token=++typingToken;
-  labelEl.textContent=message.label;
-  dateEl.textContent=message.date+" // "+message.source;
-  terminalEl.textContent="archive_record_"+String(current+1).padStart(2,"0")+".exe";
-  const catTag=activeCategory==="ALL"?"":" ["+activeCategory.replace("THE ","")+"]";
-  archiveCount.textContent="ARCHIVE "+String(pos+1).padStart(2,"0")+" / "+String(list.length).padStart(2,"0")+catTag;
-  progressEl.style.width=((pos+1)/list.length*100)+"%";
-  quoteEl.textContent="";
-  const fullText="“"+message.text+"”";
+];
 
-  if(prefersReducedMotion){quoteEl.textContent=fullText;return}
-  const start=performance.now(),duration=1500;
-  let lastTick=0;
+/* ---------- THEMES ---------- */
+const THEMES = {
+  matrix:{name:"GREEN MATRIX",main:"#00ffaa",rgb:"0,255,170",head:"#e8fff7",o:"#f7931a",c:"#38f6ff"},
+  orange:{name:"BITCOIN ORANGE",main:"#f7931a",rgb:"247,147,26",head:"#fff3df",o:"#ffbd66",c:"#00ffaa"},
+  cyan:  {name:"CYBER CYAN",main:"#38f6ff",rgb:"56,246,255",head:"#ebfeff",o:"#f7931a",c:"#00ffaa"},
+  blue:  {name:"ELECTRIC BLUE",main:"#3b82f6",rgb:"59,130,246",head:"#edf4ff",o:"#ffb84d",c:"#38f6ff"},
+  purple:{name:"PURPLE VOID",main:"#c06bff",rgb:"192,107,255",head:"#f7eeff",o:"#ffb45e",c:"#38f6ff"},
+  red:   {name:"BLOOD RED",main:"#ff4757",rgb:"255,71,87",head:"#ffedf0",o:"#ffb16b",c:"#ff9aa2"},
+  green: {name:"MUTED SAGE",main:"#a5b9ad",rgb:"165,185,173",head:"#f1f6f3",o:"#e0a96d",c:"#8be0d1"},
+  white: {name:"PURE WHITE",main:"#f3fbff",rgb:"243,251,255",head:"#ffffff",o:"#f7931a",c:"#9eeeff"}
+};
+let themeKey = "matrix";
+function setTheme(k, showToast = true) {
+  if (!Object.prototype.hasOwnProperty.call(THEMES, k)) return;
+  themeKey = k;
+  const t = THEMES[k];
+  const r = document.documentElement.style;
+  r.setProperty("--g", t.main);
+  r.setProperty("--g-rgb", t.rgb);
+  r.setProperty("--g-head", t.head);
+  r.setProperty("--o", t.o);
+  r.setProperty("--c", t.c);
+  document.querySelectorAll(".sw").forEach((b) => b.classList.toggle("active", b.dataset.color === k));
+  sSet("mfb_theme_v7", k);
+  if (showToast) toast("HOLO THEME: " + t.name);
+}
+const savedT = sGet("mfb_theme_v7") || sGet("mfb_theme_v6") || sGet("mfb_theme_v5");
+if (savedT && Object.prototype.hasOwnProperty.call(THEMES, savedT)) setTheme(savedT, false);
+document.querySelectorAll(".sw").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.color)));
 
-  function frame(now){
-    if(token!==typingToken)return;
-    const p=Math.min(1,(now-start)/duration);
-    const visible=Math.floor(p*fullText.length);
-    if(audioOn&&visible>lastTick&&visible%5===0){typingTick();lastTick=visible}
-    let output="";
-    for(let i=0;i<fullText.length;i++){
-      if(i<visible)output+=fullText[i];
-      else if(fullText[i]===" ")output+=" ";
-      else output+=pool[Math.floor(Math.random()*pool.length)];
+/* ---------- VOLUMETRIC PARALLAX MATRIX RAIN (DEFAULT ON & VIVID) ---------- */
+const mc = $("matrixCanvas");
+const mctx = mc.getContext("2d", { alpha: false });
+const GLYPHS = "0101101₿◈∑Ξ#/<>{}[]";
+let fxOn = true, fxRaf = null, lastFx = 0, mw = 0, mh = 0, dpr = 1;
+let drops = [], pointerX = -999, pointerY = -999;
+
+function initMatrix() {
+  dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  mw = window.innerWidth; mh = window.innerHeight;
+  mc.width = Math.floor(mw * dpr); mc.height = Math.floor(mh * dpr);
+  mc.style.width = mw + "px"; mc.style.height = mh + "px";
+  mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  mctx.fillStyle = "#020508"; mctx.fillRect(0, 0, mw, mh);
+
+  drops = [];
+  const layers = [
+    { size: 11, step: 26, speed: 0.42, alpha: 0.24 },
+    { size: 15, step: 24, speed: 0.72, alpha: 0.52 },
+    { size: 19, step: 42, speed: 1.05, alpha: 0.85 }
+  ];
+  layers.forEach((L, li) => {
+    const cols = Math.ceil(mw / L.step);
+    for (let i = 0; i < cols; i++) {
+      drops.push({
+        x: i * L.step + (li * 7),
+        y: Math.random() * mh,
+        size: L.size,
+        speed: L.speed * (0.7 + Math.random() * 0.6),
+        alpha: L.alpha,
+        front: li === 2
+      });
     }
-    quoteEl.textContent=output;
-    if(p<1)requestAnimationFrame(frame);
-    else{
-      quoteEl.textContent=fullText;
-      terminalEl.textContent=message.date+" // RECORD "+String(current+1).padStart(2,"0");
-    }
-  }
-  requestAnimationFrame(frame);
-}
-
-showMessage(0);
-
-function nextMessage(){
-  const list=getFilteredList();
-  const pos=list.indexOf(current);
-  showMessage(list[(pos+1)%list.length]);systemSound();
-}
-function previousMessage(){
-  const list=getFilteredList();
-  const pos=list.indexOf(current);
-  showMessage(list[(pos-1+list.length)%list.length]);systemSound();
-}
-function randomMessage(){
-  const list=getFilteredList();
-  let next=current;
-  while(next===current&&list.length>1)next=list[Math.floor(Math.random()*list.length)];
-  showMessage(next);systemSound();
-}
-
-function setCategory(cat){
-  activeCategory=cat;
-  filteredIndices=cat==="ALL"
-    ? messages.map((_,i)=>i)
-    : messages.map((m,i)=>m.label.startsWith(cat)?i:-1).filter(i=>i!==-1);
-  document.querySelectorAll(".filter-chip").forEach(btn=>{
-    const active=btn.dataset.cat===cat;
-    btn.classList.toggle("active",active);
-    btn.setAttribute("aria-pressed",String(active));
   });
-  showMessage(filteredIndices[0]||0);
-  systemSound();
 }
 
-document.querySelectorAll(".filter-chip").forEach(btn=>{
-  btn.addEventListener("click",()=>setCategory(btn.dataset.cat));
+function drawMatrix(ts) {
+  if (!fxOn || RM || document.hidden) { fxRaf = null; return; }
+  if (ts - lastFx >= 34) {
+    lastFx = ts;
+    const t = THEMES[themeKey];
+    mctx.fillStyle = "rgba(2,5,8,0.095)";
+    mctx.fillRect(0, 0, mw, mh);
+    mctx.textBaseline = "top";
+
+    for (let i = 0; i < drops.length; i++) {
+      const d = drops[i];
+      const ch = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      const dx = d.x - pointerX, dy = d.y - pointerY;
+      const near = (dx * dx + dy * dy) < 15000;
+
+      mctx.font = (d.front ? "700 " : "500 ") + d.size + "px ui-monospace,monospace";
+      if (near) {
+        mctx.fillStyle = t.o;
+      } else if (d.front && Math.random() > 0.6) {
+        mctx.fillStyle = t.head;
+      } else {
+        mctx.fillStyle = "rgba(" + t.rgb + "," + d.alpha + ")";
+      }
+      mctx.fillText(ch, d.x, d.y);
+
+      d.y += d.size * d.speed * 0.68;
+      if (d.y > mh + 20 && Math.random() > 0.94) d.y = -d.size * (1 + Math.random() * 6);
+    }
+  }
+  fxRaf = requestAnimationFrame(drawMatrix);
+}
+
+function toggleFx() {
+  fxOn = !fxOn;
+  document.body.classList.toggle("fx-off", !fxOn);
+  $("btnFxTop").classList.toggle("on", fxOn);
+  $("btnFxTop").setAttribute("aria-pressed", String(fxOn));
+  if (fxOn) { initMatrix(); if (!fxRaf) fxRaf = requestAnimationFrame(drawMatrix); toast("MATRIX FX: ON"); }
+  else { if (fxRaf) cancelAnimationFrame(fxRaf); fxRaf = null; toast("MATRIX FX: OFF"); }
+}
+$("btnFxTop").addEventListener("click", toggleFx);
+window.addEventListener("pointermove", (e) => { pointerX = e.clientX; pointerY = e.clientY; }, { passive: true });
+window.addEventListener("pointerleave", () => { pointerX = -999; pointerY = -999; }, { passive: true });
+let rzT = null;
+window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (fxOn) initMatrix(); }, 150); }, { passive: true });
+initMatrix();
+if (!RM) fxRaf = requestAnimationFrame(drawMatrix);
+
+/* ---------- 3D HOLOGRAPHIC WIREFRAME GEODESIC CORE (ZERO DEPS) ---------- */
+const hCanvas = $("holo3d");
+const hctx = hCanvas.getContext("2d");
+const PHI = (1 + Math.sqrt(5)) / 2;
+const rawVerts = [
+  [-1, PHI, 0],[1, PHI, 0],[-1,-PHI, 0],[1,-PHI, 0],
+  [0,-1, PHI],[0, 1, PHI],[0,-1,-PHI],[0, 1,-PHI],
+  [PHI, 0,-1],[PHI, 0, 1],[-PHI, 0,-1],[-PHI, 0, 1]
+].map(([x, y, z]) => {
+  const len = Math.hypot(x, y, z);
+  return [x / len, y / len, z / len];
+});
+const edges = [];
+for (let i = 0; i < rawVerts.length; i++) {
+  for (let j = i + 1; j < rawVerts.length; j++) {
+    const dist = Math.hypot(rawVerts[i][0]-rawVerts[j][0], rawVerts[i][1]-rawVerts[j][1], rawVerts[i][2]-rawVerts[j][2]);
+    if (dist < 1.1) edges.push([i, j]);
+  }
+}
+
+let hAngle = 0, hTiltX = 0.28, hTiltY = 0, hRaf = null;
+window.addEventListener("pointermove", (e) => {
+  hTiltY = ((e.clientX / Math.max(window.innerWidth, 1)) - 0.5) * 0.65;
+  hTiltX = 0.25 + ((e.clientY / Math.max(window.innerHeight, 1)) - 0.5) * 0.5;
+}, { passive: true });
+
+function drawHolo3D() {
+  if (document.hidden || activeView !== "hub") { hRaf = null; return; }
+  const W = hCanvas.width, H = hCanvas.height, cx = W / 2, cy = H / 2, R = 92;
+  const t = THEMES[themeKey];
+  hctx.clearRect(0, 0, W, H);
+  hAngle += 0.008;
+
+  const cosY = Math.cos(hAngle + hTiltY), sinY = Math.sin(hAngle + hTiltY);
+  const cosX = Math.cos(hTiltX), sinX = Math.sin(hTiltX);
+
+  const proj = rawVerts.map(([x, y, z]) => {
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+    const persp = 3.2 / (3.2 - z2);
+    return [cx + x1 * R * persp, cy + y2 * R * persp, z2];
+  });
+
+  // Outer dual orbital ring
+  hctx.save();
+  hctx.translate(cx, cy);
+  hctx.rotate(hAngle * 0.6);
+  hctx.strokeStyle = "rgba(" + t.rgb + ",0.28)";
+  hctx.lineWidth = 1;
+  hctx.beginPath(); hctx.ellipse(0, 0, 108, 42, 0.35, 0, Math.PI * 2); hctx.stroke();
+  hctx.rotate(-hAngle * 1.1);
+  hctx.strokeStyle = "rgba(247,147,26,0.32)";
+  hctx.beginPath(); hctx.ellipse(0, 0, 102, 34, -0.5, 0, Math.PI * 2); hctx.stroke();
+  hctx.restore();
+
+  // Wireframe edges
+  hctx.lineWidth = 1.1;
+  for (let i = 0; i < edges.length; i++) {
+    const a = proj[edges[i][0]], b = proj[edges[i][1]];
+    const depth = (a[2] + b[2]) * 0.5;
+    const al = Math.max(0.14, Math.min(0.85, (depth + 1.2) * 0.42));
+    hctx.strokeStyle = "rgba(" + t.rgb + "," + al.toFixed(2) + ")";
+    hctx.beginPath(); hctx.moveTo(a[0], a[1]); hctx.lineTo(b[0], b[1]); hctx.stroke();
+  }
+  // Nodes
+  for (let i = 0; i < proj.length; i++) {
+    const p = proj[i];
+    hctx.fillStyle = p[2] > 0.15 ? t.o : t.head;
+    hctx.beginPath(); hctx.arc(p[0], p[1], p[2] > 0 ? 2.6 : 1.7, 0, Math.PI * 2); hctx.fill();
+  }
+  hRaf = requestAnimationFrame(drawHolo3D);
+}
+if (!RM) hRaf = requestAnimationFrame(drawHolo3D);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    if (fxOn && !fxRaf && !RM) fxRaf = requestAnimationFrame(drawMatrix);
+    if (activeView === "hub" && !hRaf && !RM) hRaf = requestAnimationFrame(drawHolo3D);
+  }
 });
 
-$("next").addEventListener("click",nextMessage);
-$("previous").addEventListener("click",previousMessage);
-$("random").addEventListener("click",randomMessage);
-$("copyQuote").addEventListener("click",()=>{
-  const m=messages[current];
-  copyText("“"+m.text+"”\n— SATOSHI NAKAMOTO\n"+m.date+"\n"+m.source);
+/* ---------- NAVIGATION (INSTANT 0ms) ---------- */
+const VIEWS = new Set(["hub", "archive", "about"]);
+let activeView = "hub";
+function writeHash(hashVal, push = false) {
+  try {
+    if (location.hash === hashVal) return;
+    if (push) history.pushState(null, "", hashVal);
+    else history.replaceState(null, "", hashVal);
+  } catch {}
+}
+function setView(v, syncHash = true, push = true) {
+  if (!VIEWS.has(v)) v = "hub";
+  activeView = v;
+  document.querySelectorAll(".view").forEach((el) => el.classList.toggle("active", el.id === "view-" + v));
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    const a = b.dataset.nav === v;
+    b.classList.toggle("active", a);
+    if (a) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  $("mobNav").classList.remove("open");
+  $("mobToggle").setAttribute("aria-expanded", "false");
+  if (syncHash) {
+    const nextHash = v === "archive" ? "#archive/" + (aIdx + 1) : (v === "about" ? "#about/" + (abIdx + 1) : "#hub");
+    writeHash(nextHash, push);
+  }
+  if (v === "hub" && !hRaf && !RM && !document.hidden) hRaf = requestAnimationFrame(drawHolo3D);
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", (e) => {
+  const n = e.target.closest("[data-nav]");
+  if (n && VIEWS.has(n.dataset.nav)) { e.preventDefault(); setView(n.dataset.nav); }
 });
-
-/* WIB CLOCK */
-function getWIBTime(){
-  return new Intl.DateTimeFormat("en-GB",{
-    timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false
-  }).format(new Date());
-}
-function updateClock(){
-  const time=getWIBTime();
-  $("clock").textContent=time+" WIB";
-  $("localClock").textContent="SYSTEM TIME "+time+" WIB";
-}
-const GENESIS_MS=Date.UTC(2009,0,3,18,15,5);
-function updateUptime(){
-  const el=$("uptimeVal");
-  if(!el)return;
-  let diff=Math.max(0,Math.floor((Date.now()-GENESIS_MS)/1000));
-  const years=Math.floor(diff/(365.2425*86400));
-  diff-=Math.floor(years*365.2425*86400);
-  const days=Math.floor(diff/86400);diff%=86400;
-  const hrs=String(Math.floor(diff/3600)).padStart(2,"0");diff%=3600;
-  const mins=String(Math.floor(diff/60)).padStart(2,"0");
-  const secs=String(diff%60).padStart(2,"0");
-  el.textContent=years+"Y "+days+"D "+hrs+":"+mins+":"+secs;
-}
-updateClock();
-updateUptime();
-setInterval(()=>{updateClock();updateUptime()},1000);
-
-/* MODALS */
-const genesisModal=$("genesisModal"),consoleModal=$("consoleModal"),secretModal=$("secretModal");
-function openModal(modal){modal.classList.add("open");document.body.style.overflow="hidden"}
-function closeModal(modal){
-  modal.classList.remove("open");
-  if(!document.querySelector(".modal.open"))document.body.style.overflow="";
-}
-function triggerShockwave(){
-  const sw=$("shockwave");
-  if(!sw)return;
-  sw.classList.remove("pulse");
-  void sw.offsetWidth;
-  sw.classList.add("pulse");
-}
-function openGenesis(){triggerShockwave();openModal(genesisModal);systemSound()}
-
-$("genesisButton").addEventListener("click",openGenesis);
-$("genesisButton").addEventListener("keydown",event=>{
-  if(event.key==="Enter"||event.key===" "){event.preventDefault();openGenesis()}
+$("mobToggle").addEventListener("click", () => {
+  const o = $("mobNav").classList.toggle("open");
+  $("mobToggle").setAttribute("aria-expanded", String(o));
 });
-$("copyHash").addEventListener("click",()=>copyText($("genesisHash").textContent));
+const h0 = location.hash.slice(1).toLowerCase();
+if (VIEWS.has(h0)) setView(h0, false);
 
-document.querySelectorAll("[data-close]").forEach(button=>{
-  button.addEventListener("click",()=>closeModal($(button.dataset.close)));
-});
-[genesisModal,consoleModal,secretModal].forEach(modal=>{
-  modal.addEventListener("click",event=>{if(event.target===modal)closeModal(modal)});
-});
+/* ---------- ARSIP SATOSHI ---------- */
+let bookmarks = new Set();
+try {
+  const raw = sGet("mfb_bookmarks_v5");
+  if (raw) {
+    const arr = JSON.parse(raw);
+    if (Array.isArray(arr)) arr.forEach((n) => { if (Number.isInteger(n) && n >= 0 && n < MESSAGES.length) bookmarks.add(n); });
+  }
+} catch {}
+function syncBm() {
+  sSet("mfb_bookmarks_v5", JSON.stringify([...bookmarks]));
+  $("bmCount").textContent = String(bookmarks.size);
+  $("bmHub").textContent = String(bookmarks.size);
+}
 
-/* AUDIO ENGINE — SINGLE 128-STEP INSTRUMENTAL SYMPHONY */
-let audioCtx=null,masterGain=null,analyser=null,vizData=null,vizFrame=null,noiseBuffer=null,musicTimer=null,musicStep=0;
-let volumeLevel=1.0;
+const SCRAMBLE_CHARS = "01₿#$%&<>+=-*ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const scrambleTokens = new WeakMap();
+function scrambleText(el, target, duration = 380) {
+  if (!el) return;
+  const tok = (scrambleTokens.get(el) || 0) + 1;
+  scrambleTokens.set(el, tok);
+  if (RM) { el.textContent = target; return; }
+  const start = performance.now();
+  const len = target.length;
+  function step(now) {
+    if (scrambleTokens.get(el) !== tok) return;
+    const p = Math.min(1, (now - start) / duration);
+    const rev = Math.floor(p * len);
+    let out = "";
+    for (let i = 0; i < len; i++) {
+      const ch = target[i];
+      if (i < rev || ch === " " || ch === "\n" || ch === "“" || ch === "”") out += ch;
+      else out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+    }
+    el.textContent = out;
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(step);
+}
 
-const volumeSlider=$("volume"),volumeValue=$("volumeValue");
-const soundButton=$("sound"),audioStatus=$("audioStatus");
+/* ---------- HERO TYPEWRITER GREETING & DIRECTIONS ---------- */
+const TERM_MESSAGES = [
+  "Selamat datang di MasFerdBTC — Don't Trust. Verify.",
+  "Klik simbol ₿ untuk inspeksi Genesis Core (Block 0).",
+  "Jelajahi 47 catatan & konteks Satoshi di tab Arsip Satoshi.",
+  "Buka tab About untuk melihat seluruh 5 tautan ekosistem.",
+  "Tekan Ctrl+K kapan saja untuk membuka Command Console cepat.",
+  "Ganti warna hologram di panel HOLO atau nyalakan Genesis Symphony."
+];
+let tmIdx = 0, tmChar = 0, tmDeleting = false, tmTimer = null;
+function runTermTyper() {
+  const el = $("termLine");
+  if (!el) return;
+  const msg = TERM_MESSAGES[tmIdx];
+  if (RM) {
+    el.textContent = msg;
+    tmIdx = (tmIdx + 1) % TERM_MESSAGES.length;
+    tmTimer = setTimeout(runTermTyper, 3600);
+    return;
+  }
+  if (!tmDeleting) {
+    tmChar++;
+    el.textContent = msg.slice(0, tmChar);
+    if (tmChar >= msg.length) {
+      tmDeleting = true;
+      tmTimer = setTimeout(runTermTyper, 2200);
+    } else {
+      tmTimer = setTimeout(runTermTyper, 32 + Math.floor(Math.random() * 20));
+    }
+  } else {
+    tmChar -= 2;
+    el.textContent = msg.slice(0, Math.max(0, tmChar));
+    if (tmChar <= 0) {
+      tmDeleting = false;
+      tmChar = 0;
+      tmIdx = (tmIdx + 1) % TERM_MESSAGES.length;
+      tmTimer = setTimeout(runTermTyper, 320);
+    } else {
+      tmTimer = setTimeout(runTermTyper, 18);
+    }
+  }
+}
+runTermTyper();
 
-// 128-step (16-bar) structured 4-movement instrumental composition in A minor / C major
-const SYMPHONY={
-  name:"GENESIS SYMPHONY",
-  tempo:175, // ~85.7 BPM 16th-note pulse for sweeping, cinematic feel
-  steps:128,
-  melody:[
-    // MOVEMENT I: AWAKENING (Bars 1-4: Am - F - C - G)
-    329.63,0,392.00,0, 440.00,0,523.25,493.88,
-    392.00,0,349.23,0, 329.63,0,293.66,0,
-    261.63,0,329.63,0, 392.00,0,440.00,392.00,
-    329.63,0,293.66,0, 246.94,0,293.66,0,
-
-    // MOVEMENT II: ASCENSION (Bars 5-8: F - G - Em - Am)
-    349.23,0,440.00,523.25, 587.33,0,523.25,440.00,
-    392.00,0,493.88,587.33, 659.25,0,587.33,523.25,
-    493.88,0,587.33,659.25, 783.99,0,659.25,587.33,
-    523.25,0,440.00,493.88, 523.25,0,0,0,
-
-    // MOVEMENT III: SOVEREIGNTY (Bars 9-12: Dm - G - C - F -> E)
-    587.33,0,659.25,0, 783.99,659.25,587.33,523.25,
-    659.25,0,783.99,0, 880.00,783.99,659.25,587.33,
-    783.99,0,659.25,587.33, 523.25,0,659.25,0,
-    698.46,0,659.25,587.33, 523.25,493.88,440.00,0,
-
-    // MOVEMENT IV: ETERNAL RESOLUTION (Bars 13-16: F - C - Dm - Am)
-    523.25,0,440.00,0, 392.00,0,349.23,0,
-    329.63,0,392.00,0, 440.00,392.00,329.63,0,
-    293.66,0,349.23,440.00, 392.00,0,329.63,293.66,
-    220.00,0,261.63,329.63, 440.00,0,0,0
-  ],
-  arp:[
-    // Flowing harp/piano arpeggio pattern synced per 8-step bar
-    220.00,261.63,329.63,440.00, 329.63,261.63,329.63,440.00,
-    174.61,220.00,261.63,349.23, 261.63,220.00,261.63,349.23,
-    130.81,196.00,261.63,329.63, 261.63,196.00,261.63,329.63,
-    196.00,246.94,293.66,392.00, 293.66,246.94,293.66,392.00,
-
-    174.61,220.00,349.23,440.00, 349.23,220.00,349.23,440.00,
-    196.00,246.94,392.00,493.88, 392.00,246.94,392.00,493.88,
-    164.81,196.00,246.94,329.63, 246.94,196.00,246.94,329.63,
-    220.00,261.63,329.63,523.25, 329.63,261.63,329.63,440.00,
-
-    146.83,220.00,293.66,349.23, 293.66,220.00,293.66,440.00,
-    196.00,246.94,293.66,392.00, 293.66,246.94,392.00,493.88,
-    130.81,196.00,261.63,329.63, 261.63,196.00,329.63,392.00,
-    174.61,220.00,261.63,349.23, 164.81,246.94,329.63,493.88,
-
-    174.61,220.00,261.63,349.23, 261.63,220.00,261.63,349.23,
-    130.81,196.00,261.63,329.63, 261.63,196.00,261.63,329.63,
-    146.83,220.00,293.66,349.23, 196.00,246.94,293.66,392.00,
-    220.00,261.63,329.63,440.00, 329.63,261.63,220.00,0
-  ],
-  bass:[
-    // Deep, steady cello/sub foundation
-    110.00,0,0,0, 110.00,0,0,0,  87.31,0,0,0,  87.31,0,0,0,
-     65.41,0,0,0,  65.41,0,0,0,  98.00,0,0,0,  98.00,0,0,0,
-
-     87.31,0,0,87.31, 98.00,0,0,0,  98.00,0,0,98.00, 110.00,0,0,0,
-     82.41,0,0,82.41, 82.41,0,0,0, 110.00,0,98.00,0,  82.41,0,0,0,
-
-     73.42,0,73.42,0,  87.31,0,98.00,0,  98.00,0,98.00,0, 123.47,0,98.00,0,
-     65.41,0,65.41,0,  82.41,0,98.00,0,  87.31,0,87.31,0,  82.41,0,82.41,0,
-
-     87.31,0,0,0,  87.31,0,0,0,  65.41,0,0,0,  65.41,0,0,0,
-     73.42,0,0,0,  98.00,0,0,0, 110.00,0,0,0,  55.00,0,0,0
-  ],
-  chords:[
-    [220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23],
-    [130.81,196.00,261.63,329.63],[196.00,246.94,293.66,392.00],
-    [174.61,220.00,261.63,440.00],[196.00,246.94,392.00,493.88],
-    [164.81,196.00,246.94,329.63],[220.00,261.63,329.63,523.25],
-    [146.83,220.00,293.66,349.23],[196.00,246.94,293.66,392.00],
-    [130.81,196.00,261.63,329.63],[174.61,220.00,261.63,349.23],
-    [174.61,220.00,261.63,349.23],[130.81,196.00,261.63,329.63],
-    [146.83,220.00,293.66,392.00],[220.00,261.63,329.63,440.00]
-  ],
-  kick:[1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
-  snare:[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-  hat:[1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0],
-  leadVol:.25,
-  arpVol:.13,
-  bassVol:.34,
-  padVol:.11,
-  drumVol:.32
+let aCat = "ALL", aQuery = "", onlyBm = false, aList = MESSAGES.map((_, i) => i), aIdx = 0;
+function filterArch() {
+  const q = aQuery.trim().toLowerCase();
+  aList = MESSAGES.map((m, i) => {
+    const okC = aCat === "ALL" || m.label.startsWith(aCat);
+    const okB = !onlyBm || bookmarks.has(i);
+    const okQ = !q || m.text.toLowerCase().includes(q) || m.date.toLowerCase().includes(q) || m.source.toLowerCase().includes(q) || m.label.toLowerCase().includes(q);
+    return okC && okB && okQ ? i : -1;
+  }).filter((i) => i !== -1);
+}
+function showArch(idx) {
+  filterArch();
+  if (!aList.length) {
+    $("quoteLabel").textContent = "NO MATCH";
+    $("quote").textContent = "Tidak ada kutipan yang cocok.";
+    $("quoteDate").textContent = "";
+    $("archCount").textContent = "00 / 00";
+    $("archBar").style.width = "0%";
+    return;
+  }
+  let p = aList.indexOf(idx); if (p === -1) p = 0;
+  aIdx = aList[p];
+  const m = MESSAGES[aIdx];
+  const fullQ = "“" + m.text + "”";
+  $("quoteLabel").textContent = m.label;
+  $("quoteDate").textContent = m.date + " · " + m.source;
+  $("quoteCtx").textContent = CONTEXTS[aIdx] || "";
+  $("quoteCtxWrap").style.display = CONTEXTS[aIdx] ? "block" : "none";
+  $("archCount").textContent = String(p + 1).padStart(2, "0") + " / " + String(aList.length).padStart(2, "0");
+  $("archBar").style.width = (((p + 1) / aList.length) * 100).toFixed(1) + "%";
+  $("spotLabel").textContent = m.label.split("//")[0].trim();
+  $("spotDate").textContent = m.date;
+  scrambleText($("quote"), fullQ, 380);
+  scrambleText($("spotQuote"), fullQ, 320);
+  const isBm = bookmarks.has(aIdx);
+  $("btnBmCurrent").textContent = isBm ? "★ Tersimpan" : "☆ Simpan";
+  $("btnBmCurrent").classList.toggle("active", isBm);
+  $("btnBmCurrent").setAttribute("aria-pressed", String(isBm));
+}
+const nextArch = () => { filterArch(); if (aList.length) showArch(aList[(aList.indexOf(aIdx) + 1) % aList.length]); };
+const prevArch = () => { filterArch(); if (aList.length) showArch(aList[(aList.indexOf(aIdx) - 1 + aList.length) % aList.length]); };
+const randArch = () => {
+  filterArch(); if (!aList.length) return;
+  let k = aIdx; if (aList.length > 1) while (k === aIdx) k = aList[Math.floor(Math.random() * aList.length)];
+  showArch(k);
 };
 
-function updateAudioStatus(message){
-  audioStatus.innerHTML="AUDIO: <strong>"+message+"</strong>";
+$("nextBtn").addEventListener("click", nextArch);
+$("prevBtn").addEventListener("click", prevArch);
+$("randBtn").addEventListener("click", randArch);
+$("spotRandom").addEventListener("click", randArch);
+$("copyBtn").addEventListener("click", () => {
+  const m = MESSAGES[aIdx];
+  if (m) copy("“" + m.text + "”\n— SATOSHI NAKAMOTO\n" + m.date + "\n" + m.source);
+});
+$("archiveSearch").addEventListener("input", (e) => { aQuery = String(e.target.value).slice(0, 80); showArch(aIdx); });
+document.querySelectorAll("#archiveFilters [data-cat]").forEach((b) => {
+  b.addEventListener("click", () => {
+    aCat = b.dataset.cat;
+    document.querySelectorAll("#archiveFilters [data-cat]").forEach((x) => {
+      x.classList.toggle("active", x === b); x.setAttribute("aria-selected", String(x === b));
+    });
+    showArch(0);
+  });
+});
+$("btnFilterBm").addEventListener("click", () => {
+  onlyBm = !onlyBm;
+  $("btnFilterBm").classList.toggle("active", onlyBm);
+  $("btnFilterBm").setAttribute("aria-pressed", String(onlyBm));
+  showArch(aIdx);
+});
+$("btnBmCurrent").addEventListener("click", () => {
+  if (bookmarks.has(aIdx)) { bookmarks.delete(aIdx); toast("DIHAPUS DARI TERSIMPAN"); }
+  else { bookmarks.add(aIdx); toast("DISIMPAN LOKAL"); }
+  syncBm(); showArch(aIdx);
+});
+$("btnZen").addEventListener("click", () => {
+  const on = document.body.classList.toggle("zen-mode");
+  $("btnZen").classList.toggle("active", on);
+  $("btnZen").setAttribute("aria-pressed", String(on));
+});
+syncBm(); showArch(0);
+
+/* ---------- ABOUT (GAYA ARSIP SATOSHI) ---------- */
+let abCat = "ALL", abList = ECOSYSTEM.map((_, i) => i), abIdx = 0;
+function filterAb() {
+  abList = ECOSYSTEM.map((r, i) => (abCat === "ALL" || r.cat === abCat) ? i : -1).filter((i) => i !== -1);
 }
-
-function initAudio(){
-  if(audioCtx)return;
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass)throw new Error("Web Audio API unavailable");
-
-  audioCtx=new AudioContextClass();
-
-  const compressor=audioCtx.createDynamicsCompressor();
-  compressor.threshold.value=-16;
-  compressor.knee.value=18;
-  compressor.ratio.value=8;
-  compressor.attack.value=.004;
-  compressor.release.value=.16;
-
-  masterGain=audioCtx.createGain();
-  masterGain.gain.value=volumeLevel*2.4;
-
-  analyser=audioCtx.createAnalyser();
-  analyser.fftSize=64;
-  analyser.smoothingTimeConstant=0.78;
-  vizData=new Uint8Array(analyser.frequencyBinCount);
-
-  masterGain.connect(compressor);
-  compressor.connect(analyser);
-  analyser.connect(audioCtx.destination);
-
-  const bufferSize=audioCtx.sampleRate*0.35;
-  noiseBuffer=audioCtx.createBuffer(1,bufferSize,audioCtx.sampleRate);
-  const output=noiseBuffer.getChannelData(0);
-  for(let i=0;i<bufferSize;i++)output[i]=Math.random()*2-1;
-}
-
-function setVolume(value){
-  volumeLevel=Number(value)/100;
-  volumeValue.textContent=value+"%";
-  try{localStorage.setItem("mfb_volume_v4",String(value))}catch(e){}
-  if(masterGain&&audioCtx){
-    masterGain.gain.setTargetAtTime(volumeLevel*2.4,audioCtx.currentTime,.05);
-  }
-}
-
-volumeSlider.addEventListener("input",event=>setVolume(event.target.value));
-
-function playNote(frequency,duration=.25,type="sawtooth",level=.14,cutoff=2400,q=1.2){
-  if(!audioOn||!audioCtx||!masterGain||!frequency)return;
-  const now=audioCtx.currentTime;
-  const osc=audioCtx.createOscillator();
-  const filter=audioCtx.createBiquadFilter();
-  const env=audioCtx.createGain();
-
-  osc.type=type;
-  osc.frequency.setValueAtTime(frequency,now);
-  filter.type="lowpass";
-  filter.frequency.setValueAtTime(cutoff,now);
-  filter.frequency.exponentialRampToValueAtTime(Math.max(220,cutoff*0.45),now+duration);
-  filter.Q.value=q;
-
-  env.gain.setValueAtTime(.0001,now);
-  env.gain.exponentialRampToValueAtTime(Math.max(level,.001),now+.014);
-  env.gain.exponentialRampToValueAtTime(.0001,now+duration);
-
-  osc.connect(filter);
-  filter.connect(env);
-  env.connect(masterGain);
-  osc.start(now);
-  osc.stop(now+duration+.04);
-}
-
-function playKick(vol=.42){
-  if(!audioOn||!audioCtx||!masterGain)return;
-  const now=audioCtx.currentTime;
-  const osc=audioCtx.createOscillator();
-  const env=audioCtx.createGain();
-  osc.type="sine";
-  osc.frequency.setValueAtTime(140,now);
-  osc.frequency.exponentialRampToValueAtTime(42,now+.12);
-  env.gain.setValueAtTime(vol,now);
-  env.gain.exponentialRampToValueAtTime(.001,now+.24);
-  osc.connect(env);
-  env.connect(masterGain);
-  osc.start(now);
-  osc.stop(now+.26);
-}
-
-function playSnare(vol=.28){
-  if(!audioOn||!audioCtx||!masterGain||!noiseBuffer)return;
-  const now=audioCtx.currentTime;
-  const src=audioCtx.createBufferSource();
-  src.buffer=noiseBuffer;
-  const filter=audioCtx.createBiquadFilter();
-  filter.type="bandpass";
-  filter.frequency.setValueAtTime(1800,now);
-  const env=audioCtx.createGain();
-  env.gain.setValueAtTime(vol,now);
-  env.gain.exponentialRampToValueAtTime(.001,now+.13);
-  src.connect(filter);
-  filter.connect(env);
-  env.connect(masterGain);
-  src.start(now);
-  src.stop(now+.15);
-}
-
-function playHat(vol=.14){
-  if(!audioOn||!audioCtx||!masterGain||!noiseBuffer)return;
-  const now=audioCtx.currentTime;
-  const src=audioCtx.createBufferSource();
-  src.buffer=noiseBuffer;
-  const filter=audioCtx.createBiquadFilter();
-  filter.type="highpass";
-  filter.frequency.setValueAtTime(6800,now);
-  const env=audioCtx.createGain();
-  env.gain.setValueAtTime(vol,now);
-  env.gain.exponentialRampToValueAtTime(.001,now+.045);
-  src.connect(filter);
-  filter.connect(env);
-  env.connect(masterGain);
-  src.start(now);
-  src.stop(now+.06);
-}
-
-function playPiano(freq,dur,vol){
-  if(!audioOn||!audioCtx||!masterGain||!freq)return;
-  playNote(freq,dur*1.75,"triangle",vol,3000,0.85);
-  playNote(freq*2,dur*0.95,"sine",vol*0.26,3800,0.6);
-}
-
-function playStringPad(chord,dur,vol){
-  if(!audioOn||!audioCtx||!masterGain)return;
-  chord.forEach((f,idx)=>{
-    const detune=idx%2===0?1.003:0.997;
-    playNote(f*detune,dur,"sawtooth",vol*0.38,1100,0.7);
-    playNote(f,dur*1.12,"triangle",vol*0.52,1350,0.6);
+function renderDir() {
+  const d = $("aboutDir"); d.replaceChildren();
+  ECOSYSTEM.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "dir-btn" + (i === abIdx ? " active" : "");
+    const sm = document.createElement("small"); sm.textContent = r.rank + " · " + r.cat;
+    const ti = document.createElement("b"); ti.textContent = r.name;
+    const ro = document.createElement("span"); ro.textContent = r.role;
+    b.append(sm, ti, ro);
+    b.addEventListener("click", () => {
+      if (abCat !== "ALL" && r.cat !== abCat) {
+        abCat = "ALL";
+        document.querySelectorAll("#aboutFilters [data-acat]").forEach((x) => {
+          const act = x.dataset.acat === "ALL";
+          x.classList.toggle("active", act); x.setAttribute("aria-selected", String(act));
+        });
+      }
+      showAb(i);
+    });
+    d.appendChild(b);
   });
 }
-
-function updateViz(){
-  if(!audioOn||!analyser||document.hidden){vizFrame=null;return}
-  analyser.getByteFrequencyData(vizData);
-  const bars=document.querySelectorAll("#vizBars .viz-bar");
-  for(let i=0;i<bars.length;i++){
-    const v=vizData[i%vizData.length]/255;
-    bars[i].style.height=Math.max(4,Math.round(v*22))+"px";
-  }
-  vizFrame=requestAnimationFrame(updateViz);
+function showAb(idx) {
+  filterAb();
+  let p = abList.indexOf(idx); if (p === -1) p = 0;
+  abIdx = abList[p];
+  const r = ECOSYSTEM[abIdx];
+  $("aboutLabel").textContent = r.label;
+  $("aboutQuote").textContent = "“" + r.quote + "”";
+  $("aboutDesc").textContent = r.desc;
+  $("aboutUrl").textContent = r.url;
+  $("aboutOpen").setAttribute("href", r.url);
+  $("aboutOpen").textContent = "Buka " + r.name + " ↗";
+  $("aboutCount").textContent = String(p + 1).padStart(2, "0") + " / " + String(abList.length).padStart(2, "0");
+  $("aboutBar").style.width = (((p + 1) / abList.length) * 100).toFixed(1) + "%";
+  const fg = $("aboutFeatures"); fg.replaceChildren();
+  r.features.forEach(([k, v]) => {
+    const c = document.createElement("div"); c.className = "about-cell";
+    const s = document.createElement("strong"); s.textContent = k;
+    const sp = document.createElement("span"); sp.textContent = v;
+    c.append(s, sp); fg.appendChild(c);
+  });
+  renderDir();
 }
+const nextAb = () => { filterAb(); showAb(abList[(abList.indexOf(abIdx) + 1) % abList.length]); };
+const prevAb = () => { filterAb(); showAb(abList[(abList.indexOf(abIdx) - 1 + abList.length) % abList.length]); };
+$("aboutNext").addEventListener("click", nextAb);
+$("aboutPrev").addEventListener("click", prevAb);
+$("aboutRand").addEventListener("click", () => {
+  filterAb();
+  let k = abIdx;
+  if (abList.length > 1) while (k === abIdx) k = abList[Math.floor(Math.random() * abList.length)];
+  showAb(k);
+});
+$("aboutCopyUrl").addEventListener("click", () => copy(ECOSYSTEM[abIdx].url));
+$("aboutCopyAll").addEventListener("click", () => {
+  copy("MASFERDBTC ECOSYSTEM\n\n" + ECOSYSTEM.map((r) => `${r.rank}. ${r.name} (${r.url})\n   ${r.quote}`).join("\n\n"));
+});
+document.querySelectorAll("#aboutFilters [data-acat]").forEach((b) => {
+  b.addEventListener("click", () => {
+    abCat = b.dataset.acat;
+    document.querySelectorAll("#aboutFilters [data-acat]").forEach((x) => {
+      x.classList.toggle("active", x === b); x.setAttribute("aria-selected", String(x === b));
+    });
+    showAb(0);
+  });
+});
+showAb(0);
 
-function resetViz(){
-  if(vizFrame)cancelAnimationFrame(vizFrame);
-  vizFrame=null;
-  document.querySelectorAll("#vizBars .viz-bar").forEach(b=>b.style.height="4px");
+/* ---------- CLOCK & UPTIME ---------- */
+const GENESIS_MS = Date.UTC(2009, 0, 3, 18, 15, 5);
+const wibFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+function tickClock() {
+  $("clockWib").textContent = wibFmt.format(new Date());
+  let d = Math.max(0, Math.floor((Date.now() - GENESIS_MS) / 1000));
+  const y = Math.floor(d / (365.2425 * 86400)); d -= Math.floor(y * 365.2425 * 86400);
+  const dy = Math.floor(d / 86400); d %= 86400;
+  const h = String(Math.floor(d / 3600)).padStart(2, "0"); d %= 3600;
+  const m = String(Math.floor(d / 60)).padStart(2, "0");
+  const s = String(d % 60).padStart(2, "0");
+  $("uptimeVal").textContent = `${y}Y ${dy}D ${h}:${m}:${s}`;
 }
+tickClock();
+setInterval(tickClock, 1000);
 
-function musicTick(){
-  if(!audioOn||!audioCtx)return;
-  const s=musicStep%SYMPHONY.steps;
-  const bar=Math.floor(s/8);
-  const beat=s%16;
-  const dur=(SYMPHONY.tempo/1000)*1.35;
-
-  // Dynamic intensity across the 4 movements
-  const isIntro=s<32;
-  const isAscend=s>=32&&s<64;
-  const isClimax=s>=64&&s<96;
-  const intensity=isIntro?0.48:(isAscend?0.78:(isClimax?1.0:0.55));
-
-  // 1. Main expressive melody (piano + soaring octave cello/lead in climax)
-  const lead=SYMPHONY.melody[s];
-  if(lead){
-    playPiano(lead,dur*1.45,SYMPHONY.leadVol*(isClimax?1.08:1.0));
-    if(isClimax)playNote(lead*0.5,dur*1.3,"sawtooth",SYMPHONY.leadVol*0.42,1850,1.1);
-  }
-
-  // 2. Shimmering harp arpeggio layer
-  const arp=SYMPHONY.arp[s];
-  if(arp)playNote(arp,dur*0.95,"sine",SYMPHONY.arpVol*(isIntro?0.85:1.0),3400,0.6);
-
-  // 3. Warm bass foundation
-  const bass=SYMPHONY.bass[s];
-  if(bass)playNote(bass,dur*2.1,"triangle",SYMPHONY.bassVol,640,1.0);
-
-  // 4. Lush evolving string pad on each bar change (every 8 steps)
-  if(s%8===0){
-    const chord=SYMPHONY.chords[bar%SYMPHONY.chords.length];
-    playStringPad(chord,(SYMPHONY.tempo/1000)*8.6,SYMPHONY.padVol*(isClimax?1.15:1.0));
-  }
-
-  // 5. Gentle cinematic percussion entering gradually
-  if(SYMPHONY.kick[beat])playKick(SYMPHONY.drumVol*intensity);
-  if(SYMPHONY.snare[beat]&&s>=32&&s<112)playSnare(SYMPHONY.drumVol*0.58*intensity);
-  if(SYMPHONY.hat[beat]&&s>=16)playHat(SYMPHONY.drumVol*0.28*intensity);
-
-  musicStep++;
-}
-
-function startMusic(){
-  if(!audioOn||musicTimer)return;
-  musicStep=0;
-  musicTick();
-  musicTimer=setInterval(musicTick,SYMPHONY.tempo);
-  if(!vizFrame)vizFrame=requestAnimationFrame(updateViz);
-}
-
-function stopMusic(){
-  if(musicTimer){clearInterval(musicTimer);musicTimer=null}
-  resetViz();
-}
-
-function systemSound(){
-  if(!audioOn||!audioCtx)return;
-  playNote(880,.12,"sine",.14,3200,0.8);
-  setTimeout(()=>{if(audioOn)playNote(1174.66,.18,"sine",.11,3200,0.8)},95);
-}
-
-function typingTick(){
-  if(!audioOn||!audioCtx)return;
-  playNote(700+Math.random()*500,.035,"square",.025,2400,0.7);
-}
-
-function updateMusicButton(){
-  soundButton.textContent=audioOn?"[ MUSIC: ON ]":"[ MUSIC: OFF ]";
-  soundButton.setAttribute("aria-pressed",String(audioOn));
-}
-
-async function enableMusic(){
-  try{
-    initAudio();
-    if(audioCtx.state==="suspended")await audioCtx.resume();
-    if(audioCtx.state!=="running")throw new Error("Audio context not running");
-
-    audioOn=true;
-    updateMusicButton();
-    setVolume(volumeSlider.value);
-    startMusic();
-    updateAudioStatus("PLAYING // 128-STEP INSTRUMENTAL");
-    return true;
-  }catch(error){
-    audioOn=false;
-    updateMusicButton();
-    updateAudioStatus("CLICK TO PLAY");
-    return false;
+/* ---------- MODALS ---------- */
+let prevFocus = null;
+function openM(id) { prevFocus = document.activeElement; $(id).classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeM(id) {
+  $(id).classList.remove("open");
+  if (!document.querySelector(".modal.open")) {
+    document.body.style.overflow = "";
+    if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
   }
 }
+document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeM(b.dataset.close)));
+document.querySelectorAll(".modal").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) closeM(m.id); }));
 
-async function toggleMusic(){
-  if(!audioOn){
-    const success=await enableMusic();
-    if(success)notify("GENESIS SYMPHONY PLAYING");
-    else notify("BROWSER BLOCKED AUDIO");
-  }else{
-    audioOn=false;
-    stopMusic();
-    updateMusicButton();
-    updateAudioStatus("PAUSED");
-    notify("MUSIC STOPPED");
+$("genesisButton").addEventListener("click", () => openM("genesisModal"));
+$("footGenesis").addEventListener("click", () => openM("genesisModal"));
+$("copyHash").addEventListener("click", () => copy($("genesisHash").textContent));
+$("footSignal").addEventListener("click", () => openM("secretModal"));
+$("secretCopy").addEventListener("click", () => copy('"The network is not controlled by one person. It survives because no single person needs to control it."'));
+$("footSec").addEventListener("click", () => openM("secModal"));
+
+/* ---------- AUDIO (GENESIS SYMPHONY 128-STEP) ---------- */
+let audioOn = false, ac = null, mg = null, mTimer = null, mStep = 0, vol = 0.45;
+const sv = sGet("mfb_volume_v5");
+if (sv !== null && Number.isFinite(Number(sv))) {
+  const c = Math.max(0, Math.min(100, Math.round(Number(sv))));
+  $("volume").value = String(c); $("volVal").textContent = c + "%"; vol = c / 100;
+}
+const SYM = {
+  tempo:175,
+  mel:[329.63,0,392,0,440,0,523.25,493.88,392,0,349.23,0,329.63,0,293.66,0,261.63,0,329.63,0,392,0,440,392,329.63,0,293.66,0,246.94,0,293.66,0,349.23,0,440,523.25,587.33,0,523.25,440,392,0,493.88,587.33,659.25,0,587.33,523.25,493.88,0,587.33,659.25,783.99,0,659.25,587.33,523.25,0,440,493.88,523.25,0,0,0,587.33,0,659.25,0,783.99,659.25,587.33,523.25,659.25,0,783.99,0,880,783.99,659.25,587.33,783.99,0,659.25,587.33,523.25,0,659.25,0,698.46,0,659.25,587.33,523.25,493.88,440,0,523.25,0,440,0,392,0,349.23,0,329.63,0,392,0,440,392,329.63,0,293.66,0,349.23,440,392,0,329.63,293.66,220,0,261.63,329.63,440,0,0,0],
+  bass:[110,0,0,0,110,0,0,0,87.31,0,0,0,87.31,0,0,0,65.41,0,0,0,65.41,0,0,0,98,0,0,0,98,0,0,0,87.31,0,0,87.31,98,0,0,0,98,0,0,98,110,0,0,0,82.41,0,0,82.41,82.41,0,0,0,110,0,98,0,82.41,0,0,0,73.42,0,73.42,0,87.31,0,98,0,98,0,98,0,123.47,0,98,0,65.41,0,65.41,0,82.41,0,98,0,87.31,0,87.31,0,82.41,0,82.41,0,87.31,0,0,0,87.31,0,0,0,65.41,0,0,0,65.41,0,0,0,73.42,0,0,0,98,0,0,0,110,0,0,0,55,0,0,0]
+};
+function note(f, d, type, lvl) {
+  if (!audioOn || !ac || !mg || !f) return;
+  const now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, now);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(lvl, now + 0.014);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+  o.connect(g); g.connect(mg); o.start(now); o.stop(now + d + 0.02);
+}
+function tickAudio() {
+  if (!audioOn || document.hidden) return;
+  const s = mStep % 128;
+  if (SYM.mel[s]) note(SYM.mel[s], 0.28, "triangle", 0.2);
+  if (SYM.bass[s]) note(SYM.bass[s], 0.34, "sine", 0.24);
+  mStep++;
+}
+function syncAudio() {
+  $("btnSound").textContent = audioOn ? "♪ Symphony: ON" : "♪ Symphony: OFF";
+  $("btnSound").classList.toggle("active", audioOn);
+  $("btnSound").setAttribute("aria-pressed", String(audioOn));
+  $("btnSoundTop").classList.toggle("on", audioOn);
+  $("btnSoundTop").setAttribute("aria-pressed", String(audioOn));
+  document.body.classList.toggle("audio-playing", audioOn);
+  if ($("btnSoundMob")) {
+    $("btnSoundMob").textContent = audioOn ? "♪ Symphony: ON" : "♪ Symphony: OFF";
+    $("btnSoundMob").classList.toggle("on", audioOn);
+    $("btnSoundMob").setAttribute("aria-pressed", String(audioOn));
   }
 }
-
-soundButton.addEventListener("click",toggleMusic);
-
-/* AUDIO AUTOSTART */
-let audioAttempted=false,audioUnlocked=false;
-
-async function attemptAutomaticMusic(){
-  if(audioAttempted)return;
-  audioAttempted=true;
-  const success=await enableMusic();
-  if(success){
-    audioUnlocked=true;
-    updateAudioStatus("PLAYING // 128-STEP INSTRUMENTAL");
-  }else{
-    updateAudioStatus("TAP ANYWHERE TO PLAY");
+async function toggleAudio() {
+  if (audioOn) {
+    audioOn = false; clearInterval(mTimer); mTimer = null; syncAudio(); return;
   }
-}
-
-function unlockAudioOnInteraction(){
-  if(audioUnlocked||audioOn)return;
-  enableMusic().then(success=>{
-    if(success){
-      audioUnlocked=true;
-      updateAudioStatus("PLAYING // 128-STEP INSTRUMENTAL");
-      notify("AUDIO SYSTEM UNLOCKED");
+  try {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ac = new AC(); mg = ac.createGain(); mg.gain.value = vol; mg.connect(ac.destination);
     }
-  });
+    if (ac.state === "suspended") await ac.resume();
+    audioOn = true; mStep = 0; tickAudio(); mTimer = setInterval(tickAudio, SYM.tempo);
+    syncAudio(); toast("GENESIS SYMPHONY: ON");
+  } catch { toast("AUDIO TIDAK TERSEDIA"); }
 }
-
-window.addEventListener("load",()=>setTimeout(attemptAutomaticMusic,500));
-["pointerdown","keydown","touchstart"].forEach(eventName=>{
-  document.addEventListener(eventName,unlockAudioOnInteraction,{once:true,passive:true});
+$("btnSound").addEventListener("click", toggleAudio);
+$("btnSoundTop").addEventListener("click", toggleAudio);
+$("volume").addEventListener("input", (e) => {
+  const c = Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)));
+  vol = c / 100; $("volVal").textContent = c + "%"; sSet("mfb_volume_v5", String(c));
+  if (mg && ac) mg.gain.setTargetAtTime(vol, ac.currentTime, 0.04);
 });
 
-/* COMMAND CONSOLE */
-const commandInput=$("commandInput"),consoleOutput=$("consoleOutput");
-
-function openConsole(){
-  openModal(consoleModal);
-  setTimeout(()=>commandInput.focus(),120);
-}
-
-function executeCommand(){
-  const cmd=commandInput.value.trim().toLowerCase();
-  let output="";
-
-  const ecosystemLinks={
-    bitcoin:"https://masferdbtc.github.io/bitcoin/",
-    terminal:"https://masferdbtc.github.io/terminal/",
-    simulasi:"https://masferdbtc.github.io/simulasi/",
-    blog:"https://masferdbitcoin.blogspot.com/"
+/* ---------- CONSOLE ---------- */
+const cOut = $("cmdOut"), cIn = $("cmdIn");
+cOut.textContent = "MasFerdBTC console siap. Ketik help.";
+function openCmd() { openM("consoleModal"); setTimeout(() => cIn.focus(), 40); }
+function execCmd() {
+  const cmd = String(cIn.value).trim().toLowerCase().slice(0, 64);
+  cIn.value = "";
+  const links = {
+    bitcoin: "https://masferdbtc.github.io/bitcoin/",
+    terminal: "https://masferdbtc.github.io/terminal/",
+    simulasi: "https://masferdbtc.github.io/simulasi/",
+    blog: "https://masferdbitcoin.blogspot.com/"
   };
-
-  if(ecosystemLinks[cmd]){
-    window.open(ecosystemLinks[cmd],"_blank","noopener,noreferrer");
-    consoleOutput.textContent="OPENING "+cmd.toUpperCase()+" // "+ecosystemLinks[cmd];
-    commandInput.value="";
+  if (Object.prototype.hasOwnProperty.call(links, cmd)) {
+    cOut.textContent = safeOpen(links[cmd]) ? "Membuka " + links[cmd] : "Diblokir";
     return;
   }
+  if (cmd.startsWith("theme ")) {
+    const k = cmd.slice(6).trim();
+    if (Object.prototype.hasOwnProperty.call(THEMES, k)) { setTheme(k); cOut.textContent = "Tema -> " + THEMES[k].name; }
+    else cOut.textContent = "Pilihan: " + Object.keys(THEMES).join(", ");
+    return;
+  }
+  if (cmd === "help") cOut.textContent = "hub, archive, about, next, prev, random, genesis, music, fx, security, secret, bitcoin, terminal, simulasi, blog, theme <nama>";
+  else if (cmd === "hub" || cmd === "archive" || cmd === "about") { closeM("consoleModal"); setView(cmd); }
+  else if (cmd === "next") { setView("archive"); nextArch(); cOut.textContent = "OK"; }
+  else if (cmd === "prev") { setView("archive"); prevArch(); cOut.textContent = "OK"; }
+  else if (cmd === "random") { setView("archive"); randArch(); cOut.textContent = "OK"; }
+  else if (cmd === "genesis") { closeM("consoleModal"); openM("genesisModal"); }
+  else if (cmd === "security") { closeM("consoleModal"); openM("secModal"); }
+  else if (cmd === "secret") { closeM("consoleModal"); openM("secretModal"); }
+  else if (cmd === "music") { toggleAudio(); cOut.textContent = "Audio toggled."; }
+  else if (cmd === "fx") { toggleFx(); cOut.textContent = "FX toggled."; }
+  else cOut.textContent = "Perintah tidak dikenal: " + (cmd || "(kosong)");
+}
+$("btnCmdTop").addEventListener("click", openCmd);
+$("footCmd").addEventListener("click", openCmd);
+$("btnSoundMob").addEventListener("click", () => { $("mobNav").classList.remove("open"); $("mobToggle").setAttribute("aria-expanded", "false"); toggleAudio(); });
+$("btnCmdMob").addEventListener("click", () => { $("mobNav").classList.remove("open"); $("mobToggle").setAttribute("aria-expanded", "false"); openCmd(); });
+$("cmdRun").addEventListener("click", execCmd);
+cIn.addEventListener("keydown", (e) => { if (e.key === "Enter") execCmd(); });
 
-  if(cmd.startsWith("theme ")){
-    const target=cmd.replace("theme ","").trim();
-    if(themes[target]){
-      selectMatrixColor(target);
-      consoleOutput.textContent="GLOBAL THEME SWITCHED TO: "+themes[target].name;
-    }else{
-      consoleOutput.textContent="UNKNOWN THEME: "+target+"\nOptions: "+Object.keys(themes).join(", ");
+/* ---------- SHORTCUTS & KONAMI ---------- */
+const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+let kp = 0;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { document.querySelectorAll(".modal.open").forEach((m) => closeM(m.id)); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); return; }
+  const tag = document.activeElement?.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === KONAMI[kp]) { kp++; if (kp === KONAMI.length) { kp = 0; openM("secretModal"); } } else kp = 0;
+  if (e.key === "ArrowRight") activeView === "about" ? nextAb() : nextArch();
+  else if (e.key === "ArrowLeft") activeView === "about" ? prevAb() : prevArch();
+  else if (e.key.toLowerCase() === "c") copy("“" + MESSAGES[aIdx].text + "”\n— SATOSHI NAKAMOTO");
+  else if (e.key.toLowerCase() === "g") openM("genesisModal");
+  else if (e.key.toLowerCase() === "a") setView("about");
+});
+
+/* ---------- SHARE, DEEP LINK & JUMP INDEX ---------- */
+$("archCountBtn").addEventListener("click", () => {
+  const g = $("jumpGrid");
+  g.replaceChildren();
+  MESSAGES.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "jump-num" + (bookmarks.has(i) ? " bm" : "") + (i === aIdx ? " cur" : "");
+    b.textContent = String(i + 1).padStart(2, "0");
+    b.setAttribute("aria-label", "Buka arsip nomor " + (i + 1));
+    b.addEventListener("click", () => {
+      if (aCat !== "ALL" || onlyBm || aQuery) {
+        aCat = "ALL"; onlyBm = false; aQuery = "";
+        $("archiveSearch").value = "";
+        $("btnFilterBm").classList.remove("active");
+        $("btnFilterBm").setAttribute("aria-pressed", "false");
+        document.querySelectorAll("#archiveFilters [data-cat]").forEach((x) => {
+          const act = x.dataset.cat === "ALL";
+          x.classList.toggle("active", act); x.setAttribute("aria-selected", String(act));
+        });
+      }
+      showArch(i);
+      writeHash("#archive/" + (i + 1), false);
+      closeM("jumpModal");
+    });
+    g.appendChild(b);
+  });
+  openM("jumpModal");
+});
+
+$("shareBtn").addEventListener("click", async () => {
+  const m = MESSAGES[aIdx];
+  if (!m) return;
+  const deepUrl = "https://masferdbtc.github.io/#archive/" + (aIdx + 1);
+  const text = "“" + m.text + "” — Satoshi Nakamoto (" + m.date + ")";
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "MasFerdBTC — Arsip Satoshi #" + (aIdx + 1), text, url: deepUrl });
+      return;
+    } catch {}
+  }
+  copy(text + "\n" + deepUrl);
+});
+
+/* ---------- SWIPE GESTURES (MOBILE ARCHIVE & ABOUT) ---------- */
+function bindSwipe(selector, onLeft, onRight) {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  let sx = 0, sy = 0, active = false;
+  el.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    if (e.target.closest("input,button,a")) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; active = true;
+  }, { passive: true });
+  el.addEventListener("touchend", (e) => {
+    if (!active || e.changedTouches.length !== 1) return;
+    active = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) onLeft(); else onRight();
     }
-    commandInput.value="";
-    return;
-  }
-
-  switch(cmd){
-    case "help":
-      output="ARCHIVE COMMANDS:\nnext, prev, random, copy, genesis, music, stop, status, secret, matrix, clear, about\n\nECOSYSTEM LINKS (VERIFIED PRIORITY):\n1. bitcoin  - Command Center (36 panel live)\n2. terminal - Mainnet Explorer & Halving Radar\n3. simulasi - Visual Cyber Lab (12 modul sandbox)\n4. blog     - Literasi Dasar & Kamus Bitcoin\n\nTHEME:\ntheme <matrix|orange|green|cyan|blue|purple|red|white>";
-      break;
-    case "next":nextMessage();output="Loading next archive record...";break;
-    case "prev":previousMessage();output="Loading previous archive record...";break;
-    case "random":randomMessage();output="Random archive selected.";break;
-    case "copy":
-      copyText("“"+messages[current].text+"”\n— SATOSHI NAKAMOTO\n"+messages[current].date);
-      output="Copy request sent.";break;
-    case "genesis":openGenesis();output="Opening Genesis Core...";break;
-    case "music":toggleMusic();output="Music control toggled.";break;
-    case "stop":
-      audioOn=false;stopMusic();updateMusicButton();updateAudioStatus("PAUSED");
-      output="Audio sequencer stopped.";break;
-    case "status":
-      output="SYSTEM: ONLINE\nECOSYSTEM MODULES: 4\nARCHIVE: "+(current+1)+" / "+messages.length+" (FILTER: "+activeCategory+")"+
-      "\nAUDIO: "+(audioOn?"PLAYING":"PAUSED")+
-      "\nTRACK: "+SYMPHONY.name+" (128-STEP INSTRUMENTAL)"+
-      "\nVOLUME: "+volumeSlider.value+"%"+
-      "\nMATRIX: "+(matrixEnabled?"ACTIVE":"STANDBY")+
-      "\nGLOBAL THEME: "+themes[matrixColor].name+
-      "\nTIMEZONE: UTC+7 WIB\nNETWORK DATA: NOT CONNECTED";break;
-    case "secret":openModal(secretModal);output="Unknown transmission decoded.";break;
-    case "matrix":toggleMatrix();output="Matrix visual state changed.";break;
-    case "about":
-      output="MASFERDBITCOIN GENESIS COMMAND CENTER\nIndependent Bitcoin knowledge interface.\nEcosystem modules: 4 (Bitcoin Hub, Terminal, Simulasi, Blog)\nArchive records: "+messages.length+
-      "\nAudio track: Genesis Symphony (128-step 4-movement instrumental)\nGlobal themes: 8 (Default: Green Matrix)\nNetwork connection: none\nPrinciple: DON'T TRUST. VERIFY.";break;
-    case "clear":consoleOutput.textContent="CONSOLE CLEARED.";commandInput.value="";return;
-    default:output="UNKNOWN COMMAND: "+(cmd||"(empty)")+"\nType help to see available commands.";
-  }
-
-  consoleOutput.textContent=output;
-  commandInput.value="";
+  }, { passive: true });
 }
+bindSwipe("#view-archive .dossier", nextArch, prevArch);
+bindSwipe("#view-about .dossier", nextAb, prevAb);
 
-$("runCommand").addEventListener("click",executeCommand);
-commandInput.addEventListener("keydown",event=>{if(event.key==="Enter")executeCommand()});
-
-/* EASTER EGG */
-function revealSecret(){
-  document.body.classList.toggle("secret-mode");
-  openModal(secretModal);
-  systemSound();
-  notify("UNKNOWN SIGNAL DECODED");
+/* ---------- HASHCHANGE & DEEP-LINK SYNC ---------- */
+function applyHashRoute() {
+  const raw = location.hash.replace(/^#/, "").toLowerCase();
+  const [route, sub] = raw.split("/");
+  const n = Number(sub);
+  if (route === "archive") {
+    if (Number.isInteger(n) && n >= 1 && n <= MESSAGES.length) showArch(n - 1);
+    setView("archive", false);
+  } else if (route === "about") {
+    if (Number.isInteger(n) && n >= 1 && n <= ECOSYSTEM.length) showAb(n - 1);
+    setView("about", false);
+  } else if (route === "hub" || !route) {
+    setView("hub", false);
+  }
 }
+window.addEventListener("hashchange", applyHashRoute);
+applyHashRoute();
 
-$("secretButton").addEventListener("click",revealSecret);
-$("secretCopy").addEventListener("click",()=>{
-  copyText('"The network is not controlled by one person. It survives because no single person needs to control it."\n— A MESSAGE FROM THE NETWORK');
-});
-
-/* KONAMI CODE */
-const secretSequence=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
-let secretPosition=0;
-
-document.addEventListener("keydown",event=>{
-  if(event.key===secretSequence[secretPosition]){
-    secretPosition++;
-    if(secretPosition===secretSequence.length){secretPosition=0;revealSecret()}
-  }else{secretPosition=0}
-});
-
-/* KEYBOARD SHORTCUTS */
-document.addEventListener("keydown",event=>{
-  const active=document.activeElement;
-  const typing=active&&(active.tagName==="INPUT"||active.tagName==="TEXTAREA"||active.tagName==="SELECT");
-
-  if(event.key==="Escape"){
-    closeModal(genesisModal);closeModal(consoleModal);closeModal(secretModal);return;
-  }
-  if(typing)return;
-
-  if(event.ctrlKey&&event.key.toLowerCase()==="k"){
-    event.preventDefault();openConsole();return;
-  }
-  if(event.key==="ArrowRight")nextMessage();
-  if(event.key==="ArrowLeft")previousMessage();
-  if(event.key.toLowerCase()==="c"){
-    copyText("“"+messages[current].text+"”\n— SATOSHI NAKAMOTO\n"+messages[current].date);
-  }
-  if(event.key.toLowerCase()==="g")openGenesis();
-});
-
-/* INITIAL STATE */
-consoleOutput.textContent='GENESIS TERMINAL READY.\nType "help" to view available commands.';
-try{
-  const savedVol=localStorage.getItem("mfb_volume_v4");
-  if(savedVol!==null){volumeSlider.value=savedVol}
-}catch(e){}
-setVolume(volumeSlider.value);
-updateMusicButton();
-updateAudioStatus("READY // GENESIS SYMPHONY");
+})();
 </script>
 </body>
 </html>
