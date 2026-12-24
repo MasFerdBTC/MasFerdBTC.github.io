@@ -473,6 +473,7 @@ body.fx-off .tele::before{animation:none!important}
 }
 .arch-head h2{margin:0;font-size:clamp(26px,3.6vw,36px);font-weight:900;letter-spacing:-.03em}
 .arch-head p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
+.arch-head .arch-note{max-width:68ch;margin-top:8px;font-size:12px;line-height:1.6;color:var(--ink-3)}
 
 .arch-tools{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
@@ -868,7 +869,7 @@ footer.foot{
         <div class="spot-top"><span style="display:inline-flex;align-items:center;gap:8px"><i class="spot-radar" aria-hidden="true"></i><span id="spotLabel"></span></span><span id="spotDate"></span></div>
         <div class="spot-q" id="spotQuote"></div>
         <div class="spot-foot">
-          <strong>— SATOSHI NAKAMOTO</strong>
+          <strong>SUMBER GAGASAN: SATOSHI NAKAMOTO</strong>
           <button class="chip" type="button" data-nav="archive">Buka Semua (47) →</button>
         </div>
       </div>
@@ -902,6 +903,7 @@ footer.foot{
             <div>
               <h2>Arsip Satoshi Nakamoto</h2>
               <p>47 catatan publik, email, forum, dan whitepaper (2008–2011).</p>
+              <p class="arch-note">Catatan editorial: teks berbahasa Indonesia merupakan terjemahan atau parafrasa, bukan transkrip verbatim. Entri bertanda PARAFRASE adalah ringkasan gagasan. Label sumber menunjukkan jenis arsip; tautan sumber primer per entri belum seluruhnya tersedia.</p>
             </div>
           </div>
           <button class="chip" id="btnZen" type="button" aria-pressed="false">◎ Mode Fokus</button>
@@ -932,7 +934,7 @@ footer.foot{
             <div class="d-cat" id="quoteLabel"></div>
             <div class="d-quote" id="quote" aria-live="polite"></div>
             <div class="d-context" id="quoteCtxWrap"><strong>KONTEKS</strong><span id="quoteCtx"></span></div>
-            <div class="d-author">— SATOSHI NAKAMOTO</div>
+            <div class="d-author">SUMBER GAGASAN: SATOSHI NAKAMOTO</div>
             <div class="d-date" id="quoteDate"></div>
             <button class="d-count-btn" id="archCountBtn" type="button" title="Loncat ke nomor arsip"><span id="archCount">01 / 47</span> ▾</button>
             <div class="d-ctrl">
@@ -1020,7 +1022,7 @@ footer.foot{
   <div class="holo-card modal-box">
     <div class="modal-top"><h3>₿ GENESIS CORE // BLOCK 0</h3><button class="x-btn" type="button" data-close="genesisModal" aria-label="Tutup">✕</button></div>
     <p>Blok pertama jaringan Bitcoin yang ditambang oleh Satoshi Nakamoto pada 3 Januari 2009.</p>
-    <div class="kv"><small>BLOCK HASH</small><div id="genesisHash">000000000019d6689c085ae165831e934ff763ae46a2c1a6a2b3f1b60a8ce26f</div></div>
+    <div class="kv"><small>BLOCK HASH</small><div id="genesisHash">000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f</div></div>
     <div class="kv"><small>COINBASE MESSAGE</small><div>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</div></div>
     <div class="kv"><small>REWARD / CONSENSUS</small><div>50 BTC (tidak dapat dibelanjakan) · PoW SHA-256</div></div>
     <div class="modal-act">
@@ -1067,7 +1069,7 @@ footer.foot{
 <div class="modal" id="jumpModal" role="dialog" aria-modal="true" aria-label="Indeks Cepat Arsip Satoshi">
   <div class="holo-card modal-box">
     <div class="modal-top"><h3>◈ INDEKS CEPAT // 01–47</h3><button class="x-btn" type="button" data-close="jumpModal" aria-label="Tutup">✕</button></div>
-    <p>Pilih nomor untuk langsung melompat ke catatan arsip. Angka oranye menandakan kutipan tersimpan.</p>
+    <p>Pilih nomor untuk langsung melompat ke catatan arsip. Angka oranye menandakan catatan tersimpan.</p>
     <div class="jump-grid" id="jumpGrid"></div>
   </div>
 </div>
@@ -1631,14 +1633,21 @@ function showArch(idx) {
     $("quoteLabel").textContent = "NO MATCH";
     $("quote").textContent = "Tidak ada kutipan yang cocok.";
     $("quoteDate").textContent = "";
+    $("quoteCtx").textContent = "";
+    $("quoteCtxWrap").style.display = "none";
+    $("spotLabel").textContent = "ARSIP";
+    $("spotDate").textContent = "";
+    $("spotQuote").textContent = "Tidak ada catatan yang cocok.";
     $("archCount").textContent = "00 / 00";
     $("archBar").style.width = "0%";
+    ["prevBtn","nextBtn","randBtn","btnBmCurrent","copyBtn","shareBtn"].forEach((id) => { $(id).disabled = true; });
     return;
   }
+  ["prevBtn","nextBtn","randBtn","btnBmCurrent","copyBtn","shareBtn"].forEach((id) => { $(id).disabled = false; });
   let p = aList.indexOf(idx); if (p === -1) p = 0;
   aIdx = aList[p];
   const m = MESSAGES[aIdx];
-  const fullQ = "“" + m.text + "”";
+  const fullQ = m.text;
   $("quoteLabel").textContent = m.label;
   $("quoteDate").textContent = m.date + " · " + m.source;
   $("quoteCtx").textContent = CONTEXTS[aIdx] || "";
@@ -1668,7 +1677,7 @@ $("randBtn").addEventListener("click", randArch);
 $("spotRandom").addEventListener("click", randArch);
 $("copyBtn").addEventListener("click", () => {
   const m = MESSAGES[aIdx];
-  if (m) copy("“" + m.text + "”\n— SATOSHI NAKAMOTO\n" + m.date + "\n" + m.source);
+  if (m) copy("Catatan editorial tentang gagasan Satoshi Nakamoto\n" + m.text + "\n" + m.date + " · " + m.source + "\nTerjemahan/parafrasa editorial; bukan transkrip verbatim.");
 });
 $("archiveSearch").addEventListener("input", (e) => { aQuery = String(e.target.value).slice(0, 80); showArch(aIdx); });
 document.querySelectorAll("#archiveFilters [data-cat]").forEach((b) => {
